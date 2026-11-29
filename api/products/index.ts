@@ -425,12 +425,13 @@ export default async function handler(req: AuthenticatedRequest, res: VercelResp
 
     // ============ GET /api/products (list) ============
     const {
-      category, cat, categories, search, featured, isHot, active,
+      category, cat, categories, search, featured, isHot, active, source,
       limit = "100", page = "1", sort,
     } = req.query as Record<string, string>;
 
     const query: any = {};
     if (active !== "all") query.active = { $ne: false };
+    if (source) query.supplier = String(source).slice(0, 40);
 
     // ---- Registry-driven category filter (`cat` = category slug or alias) ----
     // Resolves through the `categories` registry (Section 3 core decision):

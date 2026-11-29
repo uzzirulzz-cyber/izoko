@@ -192,6 +192,14 @@
       "destination": "/api/payments?rapid=1"
     },
     {
+      "source": "/webhooks/electronic-first",
+      "destination": "/api/payments?ef=1"
+    },
+    {
+      "source": "/api/webhooks/electronic-first",
+      "destination": "/api/payments?ef=1"
+    },
+    {
       "source": "/api/rapid/webhook",
       "destination": "/api/payments?rapid=1"
     },
@@ -245,6 +253,14 @@
     },
     {
       "source": "/crm/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/live-tv",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/live-tv/:path*",
       "destination": "/index.html"
     },
     {

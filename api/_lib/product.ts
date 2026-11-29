@@ -145,6 +145,16 @@ export function formatProduct(doc: any) {
     ...(rest.productKind ? { productKind: String(rest.productKind) } : {}),
     ...(rest.backorder ? { backorder: rest.backorder } : {}),
     ...(rest.deliveryEstimate ? { deliveryEstimate: String(rest.deliveryEstimate) } : {}),
+    // ---- Supplier (Electronic First) provenance ----
+    // Surfaced read-only so the storefront can show a supplier collection and
+    // customers can see where a digital key is fulfilled from.
+    ...(rest.supplier ? {
+      supplier: String(rest.supplier),
+      supplierProductId: rest.supplierProductId ? String(rest.supplierProductId) : undefined,
+      supplierAvailable: rest.supplierAvailable !== false,
+      supplierStatus: rest.supplierStatus ? String(rest.supplierStatus) : undefined,
+      supplierFulfillment: rest.supplierFulfillment ? String(rest.supplierFulfillment) : undefined,
+    } : {}),
     ...(Array.isArray(rest.galleryMeta) && rest.galleryMeta.length ? { galleryMeta: rest.galleryMeta } : {}),
     // ≤600px card thumbnail URL (perf task §7): derived at save time from the
     // media/image route; the card renders it instead of the full-size original.

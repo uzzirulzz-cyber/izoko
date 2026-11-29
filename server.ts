@@ -311,12 +311,13 @@ async function startServer() {
       const db = await getDb();
       const col = db.collection("products");
 
-      const { category, search, featured, isHot, active, limit = "100", page = "1", sort } = req.query;
+      const { category, search, featured, isHot, active, source, limit = "100", page = "1", sort } = req.query;
 
       const query: any = {};
       if (active !== "all") {
         query.active = { $ne: false };
       }
+      if (source) query.supplier = String(source).slice(0, 40);
       if (category && category !== "all" && category !== "All Products") {
         query.category = { $regex: new RegExp(`^${category}$`, "i") };
       }

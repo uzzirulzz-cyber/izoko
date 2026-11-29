@@ -77,6 +77,9 @@ const CRMApp = lazy(() =>
 const ServicesPage = lazy(() =>
   import('./components/services/ServicesPage').then((m) => ({ default: m.ServicesPage }))
 )
+const LiveTVPage = lazy(() =>
+  import('./components/LiveTVPage').then((m) => ({ default: m.LiveTVPage }))
+)
 const ServiceDetailPage = lazy(() =>
   import('./components/services/ServiceDetailPage').then((m) => ({ default: m.ServiceDetailPage }))
 )
@@ -116,6 +119,22 @@ const WhyChoosePlayBeat = lazy(() =>
 )
 const LevelUpCta = lazy(() =>
   import('./components/StorefrontShowcaseSections').then((m) => ({ default: m.LevelUpCta }))
+)
+
+const ElectronicFirstShowcase = lazy(() =>
+  import('./components/ElectronicFirstShowcase').then((m) => ({ default: m.ElectronicFirstShowcase }))
+)
+const DigitalSubscriptionsSection = lazy(() =>
+  import('./components/DigitalSubscriptionsSection').then((m) => ({ default: m.DigitalSubscriptionsSection }))
+)
+const BusinessProductsSection = lazy(() =>
+  import('./components/BusinessProductsSection').then((m) => ({ default: m.BusinessProductsSection }))
+)
+const LiveTVSection = lazy(() =>
+  import('./components/LiveTVSection').then((m) => ({ default: m.LiveTVSection }))
+)
+const FlashDealsBanner = lazy(() =>
+  import('./components/FlashDealsBanner').then((m) => ({ default: m.FlashDealsBanner }))
 )
 // --- hidden overlays / floating widgets (code-split, null fallback) ---
 const AuthModal = lazy(() =>
@@ -261,6 +280,7 @@ const SEO_PRESET_BY_ROUTE: Record<string, (typeof SEO_PRESETS)[string]> = {
   'web-hosting': SEO_PRESETS['web-hosting'],
   'digital-marketing': SEO_PRESETS['digital-marketing'],
   web3: SEO_PRESETS.web3,
+  'live-tv': SEO_PRESETS['live-tv'],
   'smart-projectors': SEO_PRESETS['smart-projectors'],
   'smart-4k-projectors': SEO_PRESETS['smart-4k-projectors'],
   'ai-subscriptions': SEO_PRESETS['ai-subscriptions'],
@@ -421,6 +441,7 @@ type Route =
   | 'web-hosting'
   | 'digital-marketing'
   | 'web3'
+  | 'live-tv'
   | 'notfound'
 
 const POLICY_ROUTES: Route[] = ['privacy', 'terms', 'refund-policy', 'shipping-policy', 'warranty', 'contact', 'compare', 'about']
@@ -609,6 +630,7 @@ function parseRoute(): Route {
   if (path === 'services/request' || path.startsWith('services/request/')) return 'service-request'
   if (path === 'services/portfolio' || path.startsWith('services/portfolio/')) return 'services-portfolio'
   if (path === 'services') return 'services'
+  if (path === 'live-tv' || path.startsWith('live-tv/')) return 'live-tv'
   if (path === 'services/build' || path.startsWith('services/build/')) return 'service-build'
   if (path === 'services/demos') return 'service-demos'
   if (path === 'services/company') return 'service-company'
@@ -654,6 +676,7 @@ function routeToPath(route: Route): string {
   if (route === 'service-package') return window.location.pathname || '/services'
   if (route === 'service-demo') return window.location.pathname || '/services'
   if (route === 'services') return '/services'
+  if (route === 'live-tv') return '/live-tv'
   // Category slug URLs keep their /category/:slug address
   if (route === 'category') return window.location.pathname || '/category'
   if (route === 'account') return '/account'
@@ -1918,6 +1941,12 @@ export function App() {
     return [...list.filter((p) => !isStand(p)), ...list.filter(isStand)]
   }, [visibleProducts])
 
+  // Electronic First collection — only real synced supplier products.
+  const electronicFirstProducts = useMemo(
+    () => visibleProducts.filter((p) => p.supplier === 'electronic_first').slice(0, 12),
+    [visibleProducts]
+  )
+
   // Cart Subtotal & Total Count
   const cartTotal = useMemo(() => {
     return cart.reduce((acc, item) => acc + item.unitPrice * item.quantity, 0)
@@ -2240,6 +2269,11 @@ export function App() {
       {isServicesSectionRoute && (
         <Suspense fallback={ROUTE_FALLBACK}>
           <ServicesPage />
+        </Suspense>
+      )}
+      {route === 'live-tv' && (
+        <Suspense fallback={ROUTE_FALLBACK}>
+          <LiveTVPage />
         </Suspense>
       )}
       {route === 'service-detail' && (
@@ -2666,6 +2700,99 @@ export function App() {
                 </div>
               </div>
             </section>
+          )}
+
+          {/* Electronic First supplier collection — real synced products only */}
+          {selectedCategory === 'all' && !searchQuery && electronicFirstProducts.length > 0 && (
+            <DeferredSection>
+              <ElectronicFirstShowcase
+                products={electronicFirstProducts}
+                currency={selectedCurrency}
+                onAddToCart={handleAddToCart}
+                onQuickView={handleQuickViewWithTracking}
+                onToggleWishlist={handleToggleWishlist}
+                isWishlisted={isWishlisted}
+                onInstantBuy={handleInstantBuy}
+                onViewAll={() => {
+                  const el = document.getElementById('electronic-first-collection')
+                  el?.scrollIntoView({ behavior: 'smooth' })
+                }}
+              />
+            </DeferredSection>
+          )}
+
+          {/* Special Offers & Promotions — Flash Deals */}
+          {selectedCategory === 'all' && !searchQuery && (
+            <LazySection>
+              <FlashDealsBanner
+                products={visibleProducts}
+                currency={selectedCurrency}
+                onQuickView={handleQuickViewWithTracking}
+                onAddToCart={handleAddToCart}
+              />
+            </LazySection>
+          )}
+
+          {/* Digital Subscriptions section */}
+          {selectedCategory === 'all' && !searchQuery && (
+            <LazySection>
+              <DigitalSubscriptionsSection
+                products={visibleProducts.filter((p) =>
+                  ['Streaming', 'Subscriptions', 'AI & Productivity'].includes(p.category) ||
+                  /netflix|spotify|chatgpt|perplexity|grammarly|adobe|canva|nordvpn|expressvpn|disney|prime|hulu|apple|xbox|playstation|steam/i.test(
+                    `${p.name} ${(p.tags || []).join(' ')} ${p.category}`
+                  )
+                ).slice(0, 12)}
+                currency={selectedCurrency}
+                onAddToCart={handleAddToCart}
+                onQuickView={handleQuickViewWithTracking}
+                onToggleWishlist={handleToggleWishlist}
+                isWishlisted={isWishlisted}
+                onInstantBuy={handleInstantBuy}
+                onViewAll={() => {
+                  setSelectedCategory('Subscriptions')
+                  const el = document.getElementById('subscriptions')
+                  el?.scrollIntoView({ behavior: 'smooth' })
+                }}
+              />
+            </LazySection>
+          )}
+
+          {/* Business Products section */}
+          {selectedCategory === 'all' && !searchQuery && (
+            <LazySection>
+              <BusinessProductsSection
+                products={visibleProducts.filter((p) =>
+                  p.category === 'Software' ||
+                  p.category === 'Business' ||
+                  /microsoft|office|adobe|creative|cloud|vps|hosting|domain|ssl|cpanel/i.test(
+                    `${p.name} ${(p.tags || []).join(' ')} ${p.category}`
+                  )
+                ).slice(0, 12)}
+                currency={selectedCurrency}
+                onAddToCart={handleAddToCart}
+                onQuickView={handleQuickViewWithTracking}
+                onToggleWishlist={handleToggleWishlist}
+                isWishlisted={isWishlisted}
+                onInstantBuy={handleInstantBuy}
+                onViewAll={() => {
+                  setSelectedCategory('Software')
+                  const el = document.getElementById('business-products')
+                  el?.scrollIntoView({ behavior: 'smooth' })
+                }}
+              />
+            </LazySection>
+          )}
+
+          {/* PlayBeat Live TV section */}
+          {selectedCategory === 'all' && !searchQuery && (
+            <LazySection>
+              <LiveTVSection
+                onWatchNow={() => {
+                  navigate('live-tv')
+                }}
+              />
+            </LazySection>
           )}
 
           {/* Premium Access banner + Stats bar (design PDF sections) — below fold */}

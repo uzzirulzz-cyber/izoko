@@ -23,7 +23,8 @@ import crypto from "crypto";
 import { ObjectId } from "mongodb";
 import { getDb } from "../_lib/mongo.js";
 import { handleOptions, jsonOk, jsonError, requireUser } from "../_lib/auth.js";
-import { handleRapidGatewayWebhook } from "../_lib/rapidWebhook.js";
+import { handleRapidGatewayWebhook, captureRawBody } from "../_lib/rapidWebhook.js";
+import { processEfWebhook } from "../_lib/electronicFirst.js";
 import { createRapidPayment } from "../_lib/rapidClient.js";
 import { PUBLIC_SITE_URL } from "../_lib/config.js";
 import { getRapidConfig } from "../_lib/gatewayConfig.js";
@@ -165,6 +166,43 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   // ---- /methods + /coupon routes (checkout catalog & coupon validation) ----
   if (await handleMethodsAndCoupon(req, res)) return;
+
+  // Electronic First supplier webhook: supplier callbacks arrive server-to-
+  // server with no user session — authenticated by HMAC signature inside the
+  // handler (fail-closed). Hosted inside this function because the Hobby plan
+  // caps deployments at 12 serverless functions.
+  //   - query ?ef=1  → the /webhooks/electronic-first rewrite
+  //   - route "electronic-first" → direct /api/payments/electronic-first calls
+  if (route === "electronic-first" || url.searchParams.get("ef") === "1") {
+    if (req.method !== "POST") return jsonError(res, "Method not allowed", 405);
+    try {
+      const db = await getDb();
+      const captured = await captureRawBody(req as any);
+      const rawBody = captured.candidates[0] || "";
+      if (!rawBody) return jsonError(res, "Empty webhook body.", 400);
+      const result = await processEfWebhook(db, rawBody, req.headers as Record<string, any>);
+      if (result.ok) {
+        return jsonOk(res, {
+          success: true,
+          duplicate: Boolean(result.duplicate),
+          eventId: result.eventId,
+          eventType: result.eventType,
+          matched: Boolean(result.matched),
+          orderNumber: result.orderNumber || null,
+          status: result.status || null,
+          keysDelivered: result.keysDelivered || 0,
+        });
+      }
+      return res.status(result.httpStatus || 400).json({
+        success: false,
+        error: result.error || "Webhook rejected.",
+        eventId: result.eventId || null,
+      });
+    } catch (err: any) {
+      console.error("electronic-first webhook error:", err?.message);
+      return jsonError(res, "Webhook processing failed.", 500);
+    }
+  }
 
   // Rapid Gateway webhook: gateway callbacks arrive server-to-server with no
   // user session — they are authenticated by HMAC signature inside the handler

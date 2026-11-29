@@ -22,6 +22,7 @@ import { ensureInvoiceForOrder } from "./invoice.js";
 import { sendEmail, orderPaidEmail, isEmailConfigured } from "./email.js";
 import { sendOrderNotification } from "./whatsapp.js";
 import { sendMetaPurchase } from "./metaCapi.js";
+import { submitSupplierOrderForPaidOrder } from "./electronicFirst.js";
 
 export interface FulfillmentResult {
   ok: boolean;
@@ -284,6 +285,32 @@ export async function fulfillPaidOrder(
     meta: { eventId: opts.eventId, keysEnsured, emailStatus, invoiceNumber },
     source: opts.source.startsWith("webhook") ? "webhook" : "system",
   });
+
+  // ---- 9. Electronic First automated supplier order (best-effort) ----
+  // Only runs for catalogue lines that were synced from Electronic First.
+  // Idempotent via supplier_orders (unique supplier + orderNumber), so a
+  // webhook retry can never place a second supplier order. Failures are
+  // recorded on the order and retryable from Admin → Electronic First.
+  try {
+    const supplier = await submitSupplierOrderForPaidOrder(db, freshOrder, {
+      actor: `system:${opts.source}`,
+    });
+    if (supplier && !supplier.skipped) {
+      await ordersCol.updateOne(
+        { _id: new ObjectId(order._id) },
+        {
+          $set: {
+            "fulfillment.supplier": "electronic_first",
+            "fulfillment.supplierStatus": supplier.status || (supplier.ok ? "submitted" : "failed"),
+            "fulfillment.supplierOrderId": supplier.supplierOrderId || null,
+            "fulfillment.supplierError": supplier.error || null,
+          },
+        }
+      );
+    }
+  } catch (supplierErr: any) {
+    console.error("fulfillment: electronic first order submission failed:", supplierErr?.message);
+  }
 
   return { ok: true, invoiceNumber, emailSent, emailStatus, notificationCreated, keysEnsured };
 }

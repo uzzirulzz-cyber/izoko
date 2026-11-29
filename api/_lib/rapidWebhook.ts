@@ -63,7 +63,7 @@ const MAX_TIMESTAMP_SKEW = 300; // seconds — Rapid docs: reject if > 5 minutes
 //      byte equality is NOT guaranteed; delivery is fully logged for diagnosis
 //      and Rapid's retry schedule allows a fix + redelivery)
 // ---------------------------------------------------------------------------
-async function captureRawBody(
+export async function captureRawBody(
   req: VercelRequest
 ): Promise<{ candidates: string[]; via: string }> {
   if (typeof req.body === "string" && req.body.length > 0) {

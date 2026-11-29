@@ -118,6 +118,13 @@ import { getMetaCapiStatus } from "../_lib/metaCapi.js";
 import { growthStatus } from '../_lib/growthStatus.js';
 import { createRapidPayment } from "../_lib/rapidClient.js";
 import { CMS_DEFAULTS } from "../cms/index.js";
+import { describeEfStatus, saveEfConfig } from "../_lib/supplierConfig.js";
+import {
+  testEfConnection,
+  syncEfProducts,
+  efOverview,
+  submitSupplierOrderForPaidOrder,
+} from "../_lib/electronicFirst.js";
 import { sitemapStats } from "../_lib/sitemap.js";
 import { getAppRelease, setAppRelease, semverGte, APP_RELEASE_FALLBACK } from "../_lib/appRelease.js";
 import {
@@ -497,6 +504,291 @@ export default async function handler(req: AuthenticatedRequest, res: VercelResp
       await writeAudit(db, { actor: verifyAdmin(req), action: "licenses.assign", targetType: "order", targetId: order.orderNumber, detail: `Assigned ${result.assigned} supplier keys; ${result.missing} units awaiting delivery` });
       return jsonOk(res, { success: true, assigned: result.assigned, missing: result.missing });
     } catch (err: any) { return jsonError(res, err.message, 500); }
+  }
+
+  // ============ ELECTRONIC FIRST SUPPLIER INTEGRATION ============
+  // Supplier credentials are write-only in the UI; reads return masked values.
+  // Configuration + connection tests require Administrator authority.
+  if (route === "ef/status" && req.method === "GET") {
+    if (!requirePermission(req, res, "inventory")) return;
+    try {
+      const [status, overview] = await Promise.all([describeEfStatus(), efOverview(db)]);
+      return jsonOk(res, { success: true, ...status, overview });
+    } catch (err: any) {
+      return jsonError(res, err?.message || "Electronic First status could not be loaded.", 500);
+    }
+  }
+
+  if (route === "ef/settings" && req.method === "PUT") {
+    const actor = requireAuthority(req, res, "admin");
+    if (!actor) return;
+    try {
+      const body = req.body || {};
+      const patch: any = {};
+      for (const key of [
+        "apiKey", "webhookSecret", "apiBase", "authHeader", "authScheme",
+        "markupPercent", "fxRate", "supplierCurrency", "storeCurrency",
+        "enabled", "autoSync", "autoFulfill", "autoDeactivateMissing",
+        "maxProducts", "endpoints", "clear",
+      ]) {
+        if (body[key] !== undefined) patch[key] = body[key];
+      }
+      await saveEfConfig(patch, actor?.email || "admin");
+      await writeAudit(db, {
+        actor,
+        action: "supplier.settings_update",
+        targetType: "supplier",
+        targetId: "electronic_first",
+        detail: "Electronic First connection settings updated",
+        meta: { fields: Object.keys(patch).filter((k) => k !== "apiKey" && k !== "webhookSecret") },
+      });
+      const [status, overview] = await Promise.all([describeEfStatus(), efOverview(db)]);
+      return jsonOk(res, { success: true, message: "Electronic First settings saved.", ...status, overview });
+    } catch (err: any) {
+      return jsonError(res, err?.message || "Settings could not be saved.", 400);
+    }
+  }
+
+  if (route === "ef/test" && req.method === "POST") {
+    const actor = requireAuthority(req, res, "admin");
+    if (!actor) return;
+    try {
+      const result = await testEfConnection(db, actor?.email || "admin");
+      return jsonOk(res, { success: Boolean(result.ok), result });
+    } catch (err: any) {
+      return jsonError(res, err?.message || "Connection test failed.", 500);
+    }
+  }
+
+  if (route === "ef/sync" && req.method === "POST") {
+    const actor = requireAuthority(req, res, "admin");
+    if (!actor) return;
+    try {
+      const mode = req.body?.mode === "quick" ? "quick" : "full";
+      const result = await syncEfProducts(db, { mode, actor: actor?.email || "admin" });
+      return jsonOk(res, {
+        success: result.ok,
+        message: result.ok
+          ? `Synchronised ${result.fetched} products (${result.created} new, ${result.updated} updated).`
+          : result.error || "Synchronisation completed with errors.",
+        result,
+      });
+    } catch (err: any) {
+      return jsonError(res, err?.message || "Synchronisation failed.", 500);
+    }
+  }
+
+  if (route === "ef/products" && req.method === "GET") {
+    if (!requirePermission(req, res, "inventory")) return;
+    try {
+      const q = new URL(req.url || "", "http://localhost").searchParams;
+      const page = Math.max(1, parseInt(q.get("page") || "1", 10) || 1);
+      const limit = Math.min(100, Math.max(1, parseInt(q.get("limit") || "25", 10) || 25));
+      const search = String(q.get("q") || "").trim().slice(0, 80);
+      const filter: any = { supplier: "electronic_first" };
+      if (search) {
+        const re = new RegExp(search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
+        filter.$or = [{ name: re }, { sku: re }, { supplierProductId: re }, { supplierSku: re }];
+      }
+      const [items, total] = await Promise.all([
+        db.collection("products")
+          .find(filter)
+          .project({
+            name: 1, slug: 1, sku: 1, price: 1, currency: 1, active: 1, category: 1,
+            image: 1, supplierProductId: 1, supplierSku: 1, supplierPrice: 1,
+            supplierCurrency: 1, supplierAvailable: 1, supplierStatus: 1,
+            supplierUpdatedAt: 1, supplierPricingError: 1, stock: 1, status: 1,
+          })
+          .sort({ name: 1 })
+          .skip((page - 1) * limit)
+          .limit(limit)
+          .toArray(),
+        db.collection("products").countDocuments(filter),
+      ]);
+      return jsonOk(res, {
+        success: true,
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit) || 1,
+        products: items.map((p: any) => ({
+          id: String(p._id),
+          name: p.name,
+          slug: p.slug,
+          sku: p.sku,
+          category: p.category,
+          image: p.image,
+          price: p.price,
+          currency: p.currency,
+          active: p.active !== false,
+          stock: p.stock,
+          status: p.status,
+          supplierProductId: p.supplierProductId,
+          supplierSku: p.supplierSku,
+          supplierPrice: p.supplierPrice,
+          supplierCurrency: p.supplierCurrency,
+          supplierAvailable: p.supplierAvailable,
+          supplierStatus: p.supplierStatus,
+          supplierUpdatedAt: p.supplierUpdatedAt,
+          supplierPricingError: p.supplierPricingError || null,
+        })),
+      });
+    } catch (err: any) {
+      return jsonError(res, err?.message || "Supplier products could not be loaded.", 500);
+    }
+  }
+
+  if (route === "ef/product-toggle" && req.method === "POST") {
+    const actor = requireAuthority(req, res, "admin");
+    if (!actor) return;
+    try {
+      const productId = String(req.body?.productId || "");
+      const active = req.body?.active !== false;
+      if (!ObjectId.isValid(productId)) return jsonError(res, "Invalid product id.", 400);
+      const result = await db.collection("products").updateOne(
+        { _id: new ObjectId(productId), supplier: "electronic_first" },
+        { $set: { active, updatedAt: new Date() } }
+      );
+      if (!result.matchedCount) return jsonError(res, "Supplier product not found.", 404);
+      await writeAudit(db, {
+        actor,
+        action: active ? "supplier.product_enable" : "supplier.product_disable",
+        targetType: "product",
+        targetId: productId,
+        detail: `Electronic First product ${active ? "enabled" : "disabled"}`,
+      });
+      return jsonOk(res, { success: true, active });
+    } catch (err: any) {
+      return jsonError(res, err?.message || "Product visibility could not be updated.", 500);
+    }
+  }
+
+  if (route === "ef/orders" && req.method === "GET") {
+    if (!requirePermission(req, res, "orders")) return;
+    try {
+      const q = new URL(req.url || "", "http://localhost").searchParams;
+      const page = Math.max(1, parseInt(q.get("page") || "1", 10) || 1);
+      const limit = Math.min(100, Math.max(1, parseInt(q.get("limit") || "25", 10) || 25));
+      const status = String(q.get("status") || "").trim();
+      const search = String(q.get("q") || "").trim().slice(0, 80);
+      const filter: any = { supplier: "electronic_first" };
+      if (status && status !== "all") filter.status = status;
+      if (search) {
+        const re = new RegExp(search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
+        filter.$or = [{ orderNumber: re }, { supplierOrderId: re }];
+      }
+      const [rows, total] = await Promise.all([
+        db.collection("supplier_orders")
+          .find(filter)
+          .sort({ updatedAt: -1, createdAt: -1 })
+          .skip((page - 1) * limit)
+          .limit(limit)
+          .toArray(),
+        db.collection("supplier_orders").countDocuments(filter),
+      ]);
+      const orderNumbers = rows.map((r: any) => r.orderNumber).filter(Boolean);
+      const orders = orderNumbers.length
+        ? await db.collection("orders")
+            .find({ orderNumber: { $in: orderNumbers } })
+            .project({ orderNumber: 1, customerName: 1, customerEmail: 1, totalAmount: 1, currency: 1, paymentStatus: 1, status: 1 })
+            .toArray()
+        : [];
+      const byNumber = new Map(orders.map((o: any) => [o.orderNumber, o]));
+      return jsonOk(res, {
+        success: true,
+        page,
+        limit,
+        total,
+        totalPages: Math.ceil(total / limit) || 1,
+        orders: rows.map((r: any) => {
+          const order: any = byNumber.get(r.orderNumber) || null;
+          return {
+            id: String(r._id),
+            orderNumber: r.orderNumber,
+            supplierOrderId: r.supplierOrderId || null,
+            status: r.status,
+            supplierStatus: r.supplierStatus || null,
+            error: r.error || null,
+            items: Array.isArray(r.items) ? r.items : [],
+            submittedAt: r.submittedAt || null,
+            updatedAt: r.updatedAt || r.createdAt || null,
+            customerName: order?.customerName || null,
+            customerEmail: order?.customerEmail || null,
+            totalAmount: order?.totalAmount ?? null,
+            currency: order?.currency || null,
+            paymentStatus: order?.paymentStatus || null,
+            orderStatus: order?.status || null,
+          };
+        }),
+      });
+    } catch (err: any) {
+      return jsonError(res, err?.message || "Supplier orders could not be loaded.", 500);
+    }
+  }
+
+  if (route === "ef/orders/retry" && req.method === "POST") {
+    const actor = requireAuthority(req, res, "admin");
+    if (!actor) return;
+    try {
+      const orderNumber = String(req.body?.orderNumber || "").trim();
+      if (!orderNumber) return jsonError(res, "orderNumber is required.", 400);
+      const order = await db.collection("orders").findOne({ orderNumber });
+      if (!order) return jsonError(res, "Order not found.", 404);
+      if (order.paymentStatus !== "paid" && order.status !== "completed") {
+        return jsonError(res, "Supplier submission requires a verified paid order.", 409);
+      }
+      const result = await submitSupplierOrderForPaidOrder(db, order, {
+        actor: actor?.email || "admin",
+        force: true,
+      });
+      await writeAudit(db, {
+        actor,
+        action: "supplier.order_retry",
+        targetType: "order",
+        targetId: orderNumber,
+        detail: result.ok ? `Supplier order resubmitted (${result.status})` : `Supplier retry failed: ${result.error}`,
+      });
+      return jsonOk(res, { success: Boolean(result.ok), result });
+    } catch (err: any) {
+      return jsonError(res, err?.message || "Supplier retry failed.", 500);
+    }
+  }
+
+  if (route === "ef/logs" && req.method === "GET") {
+    if (!requirePermission(req, res, "audit")) return;
+    try {
+      const [syncLogs, apiLogs, webhookEvents] = await Promise.all([
+        db.collection("supplier_sync_logs").find({ supplier: "electronic_first" }).sort({ at: -1 }).limit(30).toArray(),
+        db.collection("supplier_api_logs").find({ supplier: "electronic_first" }).sort({ at: -1 }).limit(50).toArray(),
+        db.collection("supplier_webhook_events")
+          .find({ supplier: "electronic_first" })
+          .project({ rawBody: 0, headers: 0 })
+          .sort({ receivedAt: -1 })
+          .limit(50)
+          .toArray(),
+      ]);
+      return jsonOk(res, {
+        success: true,
+        syncLogs: syncLogs.map((l: any) => ({
+          id: String(l._id), mode: l.mode, ok: l.ok, fetched: l.fetched, created: l.created,
+          updated: l.updated, skipped: l.skipped, deactivated: l.deactivated, errors: l.errors || [],
+          error: l.error || null, actor: l.actor, at: l.at || l.startedAt,
+        })),
+        apiLogs: apiLogs.map((l: any) => ({
+          id: String(l._id), action: l.action, ok: l.ok, status: l.status, latencyMs: l.latencyMs,
+          path: l.path, error: l.error, actor: l.actor, at: l.at,
+        })),
+        webhookEvents: webhookEvents.map((e: any) => ({
+          id: String(e._id), eventId: e.eventId, eventType: e.eventType, status: e.status,
+          signatureOk: e.signatureOk, orderNumber: e.orderNumber || null,
+          supplierOrderId: e.supplierOrderId || null, mappedStatus: e.mappedStatus || null,
+          keysDelivered: e.keysDelivered || 0, error: e.error || null,
+          receivedAt: e.receivedAt, processedAt: e.processedAt || null,
+        })),
+      });
+    } catch (err: any) {
+      return jsonError(res, err?.message || "Supplier logs could not be loaded.", 500);
+    }
   }
 
   // ============ GET /api/admin/stats ============

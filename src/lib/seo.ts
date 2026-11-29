@@ -377,6 +377,12 @@ export const SEO_PRESETS: Record<string, RouteSeo> = {
       'Web3 services, crypto top-ups and digital-asset tooling — the next generation of internet services at PlayBeat Digital.',
     path: '/web3',
   },
+  'live-tv': {
+    title: 'PlayBeat Live TV — 7,985+ Free Live Channels, No Login',
+    description:
+      'Watch 7,985+ free-to-air live TV channels — news, sports, cinema, music and more. No account, no subscription, no ads. Stream directly in your browser on PlayBeat TV.',
+    path: '/live-tv',
+  },
   invoice: {
     title: 'Invoice — PlayBeat Digital',
     description: '',

@@ -124,6 +124,7 @@ import { CmsPanel } from './admin/CmsPanel'
 import { AnalyticsPanel } from './admin/AnalyticsPanel'
 import { OrdersLogPanel } from './admin/OrdersLogPanel'
 import { GatewayPanel } from './admin/GatewayPanel'
+import { ElectronicFirstPanel } from './admin/ElectronicFirstPanel'
 import { BusinessAnalyticsPanel } from './admin/BusinessAnalyticsPanel'
 import { WhatsAppPanel } from './admin/WhatsAppPanel'
 import { ProfileSettingsPanel } from './admin/ProfileSettingsPanel'
@@ -871,6 +872,7 @@ export const AdminInsightsView: React.FC<AdminInsightsViewProps> = ({
     gateway: 'Payment Gateway', backup: 'Backup & Vault', messages: 'Messages', support: 'Support',
     'orders-log': 'Orders Log', inventory: 'Inventory', coupons: 'Coupons', campaigns: 'Campaigns',
     iptv: 'PlayBeat.live', business: 'Business Analytics', crm: 'CRM Workspace', chatgpt: 'ChatGPT Workspace', whatsapp: 'WhatsApp Business', profile: 'Profile & Settings', health: 'System Health', 'audit-log': 'Audit Log', vault: 'License Vault',
+    'electronic-first': 'Electronic First',
   }
   const pageTitle = NAV_TITLE_MAP[activeNav] || activeNav.replace(/-/g, ' ').replace(/\b\w/g, (c: string) => c.toUpperCase())
   // Revenue sparkline + period delta — from the live /api/admin/revenue-chart series
@@ -1771,6 +1773,31 @@ export const AdminInsightsView: React.FC<AdminInsightsViewProps> = ({
                       }).length}
                     </span>
                   )}
+                </button>
+              </div>
+
+              {/* SUPPLIERS */}
+              <div>
+                {!sidebarCollapsed && (
+                  <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-amber-300/90 px-3 mb-1.5 font-semibold">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_currentColor]"></span>
+                    Suppliers
+                  </div>
+                )}
+                <button
+                  onClick={() => setActiveNav('electronic-first')}
+                  className={`w-full flex items-center gap-2.5 px-3 py-2 ${
+                    activeNav === 'electronic-first' ? 'pa-nav-item--active' : 'pa-nav-item'
+                  }`}
+                  style={
+                    activeNav === 'electronic-first'
+                      ? ({ '--nav-a': '#fcd34d', '--nav-bg': 'rgba(245,158,11,0.09)', '--nav-edge': 'rgba(245,158,11,0.28)' } as React.CSSProperties)
+                      : undefined
+                  }
+                  title="Electronic First — product sync, supplier orders, webhooks"
+                >
+                  <Package className="w-4 h-4 text-amber-400" />
+                  {!sidebarCollapsed && <span>Electronic First</span>}
                 </button>
               </div>
 
@@ -3821,6 +3848,7 @@ export const AdminInsightsView: React.FC<AdminInsightsViewProps> = ({
             {/* VIEW: PAYMENT GATEWAY (Rapid) — config / tests / webhook logs.
                 IT-authority accounts land here exclusively. */}
             {activeNav === 'gateway' && <GatewayPanel onToast={triggerToast} />}
+            {activeNav === 'electronic-first' && <ElectronicFirstPanel onToast={triggerToast} />}
 
             {/* VIEW: ADMIN PROFILE SETTINGS (identity / security / preferences / activity) */}
             {activeNav === 'profile' && (

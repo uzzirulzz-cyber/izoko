@@ -145,6 +145,12 @@ export interface Product {
   backorder?: 'allow' | 'deny'
   deliveryEstimate?: string // human-readable, e.g. "within 2 minutes" / "2-4 days"
   galleryMeta?: { url: string; alt?: string; title?: string }[] // per-image alt/title (URLs only — never base64)
+  // ---- Supplier provenance (Electronic First) ----
+  supplier?: string
+  supplierProductId?: string
+  supplierAvailable?: boolean
+  supplierStatus?: string
+  supplierFulfillment?: string
   createdAt?: string | Date
   updatedAt?: string | Date
 }
