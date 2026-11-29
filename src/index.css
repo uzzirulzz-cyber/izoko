@@ -30,24 +30,24 @@
    ========================================================= */
 
 :root {
-  /* Premium dark palette (per UI upgrade spec) */
-  --navy-deep: #070B12;
-  --navy-surface: #0D131D;
-  --navy-card: #121A26;
-  --navy-elevated: #16202E;
-  --navy-border: rgba(255, 255, 255, 0.08);
-  --navy-border-hover: rgba(255, 255, 255, 0.14);
+  /* Deep blue premium palette — matches PlayBeat.digital reference design */
+  --blue-deep: #050814;
+  --blue-surface: #0A0E27;
+  --blue-card: #0F1733;
+  --blue-elevated: #131C41;
+  --blue-border: rgba(59, 130, 246, 0.18);
+  --blue-border-hover: rgba(59, 130, 246, 0.4);
   
   /* Text */
   --text-primary: #F5F7FA;
   --text-secondary: #AAB4C3;
   --text-muted: #6B7689;
   
-  /* Accents */
-  --gold-primary: #F5C542;
-  --gold-light: #FFD968;
+  /* Accents — gold/yellow CTAs + electric blue */
+  --gold-primary: #FFD43D;
+  --gold-light: #F6A700;
   --gold-dark: #D4A532;
-  --gold-glow: rgba(245, 197, 66, 0.25);
+  --gold-glow: rgba(255, 212, 61, 0.25);
   
   --electric-blue: #3B82F6;
   --electric-sky: #60A5FA;
@@ -362,17 +362,17 @@
   color: #BAE6FD;
 }
 
-/* 5) Bluer ambient canvas behind storefront sections */
+/* 5) Deep blue ambient canvas behind storefront sections */
 .pb-store {
   background:
-    radial-gradient(ellipse 90% 42% at 50% -8%, rgba(37, 99, 235, 0.14) 0%, transparent 62%),
-    radial-gradient(ellipse 60% 34% at 84% 4%, rgba(56, 189, 248, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 90% 42% at 50% -8%, rgba(59, 130, 235, 0.12) 0%, transparent 62%),
+    radial-gradient(ellipse 60% 34% at 84% 4%, rgba(99, 102, 241, 0.06) 0%, transparent 60%),
     #050814;
 }
 
-/* 6) Gold CTA — align gradient to the ref's flat vivid gold */
+/* 6) Gold CTA — vivid yellow CTAs matching reference design */
 .pb-store .btn-gold-gradient {
-  background: linear-gradient(135deg, #FDE047 0%, #FACC15 55%, #F59E0B 100%);
+  background: linear-gradient(135deg, #FFD43D 0%, #F6A700 55%, #D4A532 100%);
 }
 
 /* ── Hero 3D logo dynamics (PlayBeat 3D brand mark) ───────────────────────── */

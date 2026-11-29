@@ -38,6 +38,7 @@ The existing izoko codebase was inspected and preserved. No working production f
 | Business Products Section | `src/components/BusinessProductsSection.tsx` | Homepage section for business/enterprise software licenses and SaaS |
 | Flash Deals Banner (integrated) | `src/components/FlashDealsBanner.tsx` | Special offers/promotions countdown banner (already existed, now wired to homepage) |
 | Live TV Route | `src/App.tsx` | `/live-tv` SPA route + SEO preset + vercel.json rewrite |
+| Storefront theme restyle | `src/index.css`, `src/components/HeroBanner.tsx`, `src/components/CategoryNav.tsx` | Deep blue background (#050814), yellow/gold CTAs (#FFD43D/#F6A700), glowing blue borders, PlayBeat lightning logo hero, category pills matching reference design |
 
 ---
 
