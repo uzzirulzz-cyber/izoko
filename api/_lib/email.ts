@@ -110,6 +110,26 @@ export function orderPaidEmail(order: any, itemsHtml: string, keysHtml: string):
 }
 
 /**
+ * Email-verification email. The link is single-use and expires — the caller
+ * is responsible for embedding the real token and for reporting honestly when
+ * the provider refuses the send (the in-app notification is the fallback).
+ */
+export function emailVerificationEmail(name: string, verifyUrl: string, expiresInHours: number): string {
+  const safeName = String(name || "customer").replace(/[<>&"]/g, "");
+  const safeUrl = String(verifyUrl || "").replace(/"/g, "%22");
+  return WRAP(
+    "Verify your PlayBeat email address",
+    `<p style="margin:0 0 10px;">Hi ${safeName}, please confirm that this is the email address on your
+     PlayBeat Digital account. This lets us send you order receipts and delivery links reliably.</p>
+     <p style="margin:0 0 16px;"><a href="${safeUrl}" style="display:inline-block;background:#1a2129;color:#f5b52e;
+     font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px;">Verify my email</a></p>
+     <p style="margin:0 0 8px;font-size:13px;color:#5b6478;">This link can be used once and expires in
+     ${expiresInHours} hours. Your account works exactly as before until you confirm.</p>
+     <p style="margin:0;font-size:12px;color:#8b93a7;word-break:break-all;">If the button does not work, copy this link into your browser:<br/>${safeUrl}</p>`
+  );
+}
+
+/**
  * Password-reset email. The link is single-use and expires — the caller is
  * responsible for embedding the real token and for reporting honestly when
  * the provider refuses the send (the in-app notification is the fallback).

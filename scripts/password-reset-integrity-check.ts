@@ -210,6 +210,49 @@ const anonGuard = await requireUser({ headers: {} } as any, anonCheck.res, db as
 assert.equal(anonGuard, null);
 assert.equal(anonCheck.read().status, 401);
 
+// ---------------------------------------------------------------------------
+// 9 — email verification tokens live in their own collection and cannot be
+//     confused with password-reset tokens
+// ---------------------------------------------------------------------------
+const {
+  issueVerificationToken,
+  consumeVerificationToken,
+  VERIFICATION_TOKEN_TTL_MINUTES,
+} = await import('../api/_lib/emailVerification.js');
+
+const verification = await issueVerificationToken(db as any, account, '203.0.113.9');
+const verificationStored = db.collection('email_verification_tokens').docs[0];
+assert.ok(verificationStored, 'a verification token document must be persisted');
+assert.equal(verificationStored.tokenHash, hashResetToken(verification.token));
+assert.equal(
+  JSON.stringify(verificationStored).includes(verification.token),
+  false,
+  'the raw verification token must never be stored'
+);
+assert.ok(
+  verificationStored.expiresAt.getTime() <= Date.now() + (VERIFICATION_TOKEN_TTL_MINUTES + 1) * 60_000,
+  'verification links must expire within the documented TTL'
+);
+
+// A verification token must NOT redeem a password reset (separate stores).
+const crossed = await consumeResetToken(db as any, verification.token);
+assert.equal(crossed.ok, false, 'a verification token must not redeem a password reset');
+assert.equal(crossed.reason, 'not_found');
+
+const verified = await consumeVerificationToken(db as any, verification.token);
+assert.equal(verified.ok, true, 'the verification link must redeem once');
+const verifiedTwice = await consumeVerificationToken(db as any, verification.token);
+assert.equal(verifiedTwice.ok, false, 'a verification link must not redeem twice');
+assert.equal(verifiedTwice.reason, 'used');
+
+// Issuing a new verification link revokes the previous one.
+const vFirst = await issueVerificationToken(db as any, account, '203.0.113.9');
+const vSecond = await issueVerificationToken(db as any, account, '203.0.113.9');
+const vRevoked = await consumeVerificationToken(db as any, vFirst.token);
+assert.equal(vRevoked.ok, false, 'the previous confirmation link must stop working');
+assert.equal(vRevoked.reason, 'revoked');
+assert.equal((await consumeVerificationToken(db as any, vSecond.token)).ok, true);
+
 console.log(
-  'Password-reset integrity checks passed: hashed-at-rest tokens, single use, expiry, revocation, and session-epoch invalidation.'
+  'Password-reset integrity checks passed: hashed-at-rest tokens, single use, expiry, revocation, email-verification token isolation, and session-epoch invalidation.'
 );

@@ -16,41 +16,30 @@
 //   • A successful reset bumps the account's session epoch (authVersion),
 //     which invalidates every JWT issued before the reset — see
 //     requireUser() in api/_lib/auth.ts.
+//
+// The shared one-time-token primitives live in api/_lib/tokens.ts.
 
-import { createHash, randomBytes } from "crypto";
+import { OneTimeTokenStore, hashToken, generateToken, isTokenShape } from "./tokens.js";
 
 export const RESET_TOKEN_TTL_MINUTES = 30;
 
-const RESET_TOKEN_COLLECTION = "password_reset_tokens";
+export const RESET_TOKEN_COLLECTION = "password_reset_tokens";
+
+const store = new OneTimeTokenStore(RESET_TOKEN_COLLECTION);
 
 /** SHA-256 digest of the raw token — the only form we ever persist. */
 export function hashResetToken(raw: string): string {
-  return createHash("sha256").update(String(raw)).digest("hex");
+  return hashToken(raw);
 }
 
 /** 256 bits of cryptographic randomness, URL-safe. */
 export function generateResetToken(): string {
-  return randomBytes(32).toString("base64url");
+  return generateToken();
 }
 
 /** Shape guard — a malformed token never reaches the database. */
 export function isResetTokenShape(raw: string): boolean {
-  return /^[A-Za-z0-9_-]{32,128}$/.test(String(raw || ""));
-}
-
-let indexesReady = false;
-
-async function ensureIndexes(db: any): Promise<void> {
-  if (indexesReady) return;
-  try {
-    const col = db.collection(RESET_TOKEN_COLLECTION);
-    await col.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 });
-    await col.createIndex({ userId: 1 });
-    await col.createIndex({ tokenHash: 1 }, { unique: true, sparse: true });
-  } catch {
-    /* indexes may already exist (or the deployment forbids index creation) */
-  }
-  indexesReady = true;
+  return isTokenShape(raw);
 }
 
 export interface IssuedResetToken {
@@ -67,30 +56,7 @@ export async function issueResetToken(
   user: { _id: any; email?: string },
   requestIp?: string
 ): Promise<IssuedResetToken> {
-  await ensureIndexes(db);
-  const col = db.collection(RESET_TOKEN_COLLECTION);
-  const userId = String(user._id);
-
-  await col.updateMany(
-    { userId, usedAt: null, revokedAt: null },
-    { $set: { revokedAt: new Date() } }
-  );
-
-  const token = generateResetToken();
-  const expiresAt = new Date(Date.now() + RESET_TOKEN_TTL_MINUTES * 60_000);
-
-  await col.insertOne({
-    userId,
-    email: String(user.email || "").toLowerCase(),
-    tokenHash: hashResetToken(token),
-    createdAt: new Date(),
-    expiresAt,
-    usedAt: null,
-    revokedAt: null,
-    requestIp: String(requestIp || ""),
-  });
-
-  return { token, expiresAt };
+  return store.issue(db, user, RESET_TOKEN_TTL_MINUTES, requestIp);
 }
 
 export type ResetTokenLookup =
@@ -102,41 +68,13 @@ export type ResetTokenLookup =
  * tell the customer whether the link is still usable.
  */
 export async function peekResetToken(db: any, raw: string): Promise<ResetTokenLookup> {
-  if (!isResetTokenShape(raw)) return { ok: false, reason: "malformed" };
-  await ensureIndexes(db);
-  const doc = await db.collection(RESET_TOKEN_COLLECTION).findOne({ tokenHash: hashResetToken(raw) });
-  if (!doc) return { ok: false, reason: "not_found" };
-  if (doc.usedAt) return { ok: false, reason: "used" };
-  if (doc.revokedAt) return { ok: false, reason: "revoked" };
-  if (!doc.expiresAt || new Date(doc.expiresAt).getTime() <= Date.now()) {
-    return { ok: false, reason: "expired" };
-  }
-  return { ok: true, doc };
+  return store.peek(db, raw);
 }
 
 /**
  * Redeem a reset token. The conditional update is the single-use guarantee —
- * only one caller can ever match the document.
+ * only one concurrent request can ever match the document.
  */
 export async function consumeResetToken(db: any, raw: string): Promise<ResetTokenLookup> {
-  if (!isResetTokenShape(raw)) return { ok: false, reason: "malformed" };
-  await ensureIndexes(db);
-  const now = new Date();
-  const res: any = await db.collection(RESET_TOKEN_COLLECTION).findOneAndUpdate(
-    {
-      tokenHash: hashResetToken(raw),
-      usedAt: null,
-      revokedAt: null,
-      expiresAt: { $gt: now },
-    },
-    { $set: { usedAt: now } },
-    { returnDocument: "before" }
-  );
-  const doc = res?.tokenHash ? res : res?.value;
-  if (!doc) {
-    // Nothing matched — work out WHY so the caller can say something useful.
-    const why = await peekResetToken(db, raw);
-    return why.ok ? { ok: false, reason: "used" } : why;
-  }
-  return { ok: true, doc };
+  return store.consume(db, raw);
 }

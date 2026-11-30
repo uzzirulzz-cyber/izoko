@@ -59,6 +59,9 @@ const NotFound = lazy(() =>
 const ResetPasswordPage = lazy(() =>
   import('./components/ResetPasswordPage').then((m) => ({ default: m.ResetPasswordPage }))
 )
+const VerifyEmailPage = lazy(() =>
+  import('./components/VerifyEmailPage').then((m) => ({ default: m.VerifyEmailPage }))
+)
 const OrderResultPage = lazy(() =>
   import('./components/OrderResultPage').then((m) => ({ default: m.OrderResultPage }))
 )
@@ -306,6 +309,7 @@ const SEO_PRESET_BY_ROUTE: Record<string, (typeof SEO_PRESETS)[string]> = {
   account: SEO_PRESETS.account,
   order: SEO_PRESETS.order,
   'reset-password': SEO_PRESETS['reset-password'],
+  'verify-email': SEO_PRESETS['verify-email'],
   notfound: SEO_PRESETS.notfound,
 }
 import { Search, ArrowUpDown, CheckCircle, ArrowRight, Sparkles } from 'lucide-react'
@@ -447,6 +451,7 @@ type Route =
   | 'web3'
   | 'live-tv'
   | 'reset-password'
+  | 'verify-email'
   | 'notfound'
 
 const POLICY_ROUTES: Route[] = ['privacy', 'terms', 'refund-policy', 'shipping-policy', 'warranty', 'contact', 'compare', 'about']
@@ -639,6 +644,9 @@ function parseRoute(): Route {
   // Password-reset landing page — the emailed link points at
   // /reset-password?token=… (the token is read from the query string).
   if (path === 'reset-password' || path.startsWith('reset-password/')) return 'reset-password'
+  // Email-confirmation landing page — the emailed link points at
+  // /verify-email?token=… (the token is read from the query string).
+  if (path === 'verify-email' || path.startsWith('verify-email/')) return 'verify-email'
   if (path === 'services/build' || path.startsWith('services/build/')) return 'service-build'
   if (path === 'services/demos') return 'service-demos'
   if (path === 'services/company') return 'service-company'
@@ -686,6 +694,7 @@ function routeToPath(route: Route): string {
   if (route === 'services') return '/services'
   if (route === 'live-tv') return '/live-tv'
   if (route === 'reset-password') return '/reset-password'
+  if (route === 'verify-email') return '/verify-email'
   // Category slug URLs keep their /category/:slug address
   if (route === 'category') return window.location.pathname || '/category'
   if (route === 'account') return '/account'
@@ -2326,6 +2335,27 @@ export function App() {
       {route === 'reset-password' && (
         <Suspense fallback={ROUTE_FALLBACK}>
           <ResetPasswordPage
+            onNavigate={(path) => {
+              if (path === '/') {
+                navigate('storefront')
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+              } else if (path === '/account') {
+                navigate('account')
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+              } else {
+                navigatePath(path)
+              }
+            }}
+          />
+        </Suspense>
+      )}
+
+      {/* EMAIL CONFIRMATION — destination of the confirmation link
+          (/verify-email?token=…). The token is validated and redeemed by the
+          backend; verification is reported honestly and never gates access. */}
+      {route === 'verify-email' && (
+        <Suspense fallback={ROUTE_FALLBACK}>
+          <VerifyEmailPage
             onNavigate={(path) => {
               if (path === '/') {
                 navigate('storefront')

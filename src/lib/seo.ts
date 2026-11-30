@@ -480,4 +480,11 @@ export const SEO_PRESETS: Record<string, RouteSeo> = {
     path: '/reset-password',
     noindex: true,
   },
+  // Email-confirmation landing page — same reasoning as the reset page.
+  'verify-email': {
+    title: 'Confirm Your Email — PlayBeat Digital',
+    description: '',
+    path: '/verify-email',
+    noindex: true,
+  },
 }

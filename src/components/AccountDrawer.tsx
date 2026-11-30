@@ -19,6 +19,10 @@ import {
   RefreshCw,
   Truck,
   Bell,
+  MailCheck,
+  KeyRound,
+  Eye,
+  EyeOff,
 } from 'lucide-react'
 import { CurrencyCode, Product } from '../types'
 import { formatPrice } from '../lib/currency'
@@ -35,6 +39,7 @@ interface AccountDrawerProps {
     email: string
     phone?: string
     profile?: { phone?: string; city?: string; address?: string }
+    emailVerified?: boolean
   }
   currency: CurrencyCode
   onSignOut: () => void
@@ -588,6 +593,255 @@ const NotificationsTab: React.FC<{ user: { name: string; email: string } | null 
   )
 }
 
+/**
+ * SecurityTab — account security controls.
+ *
+ *   • Email confirmation: the customer can see whether the address on the
+ *     account has been confirmed and request a fresh confirmation link. The
+ *     status is read from /api/auth/me so it is always the server's truth.
+ *   • Password change: the current password must be proven. On success the
+ *     backend rotates the account's session epoch, so every other session is
+ *     signed out, and it returns a fresh token for this device.
+ */
+const SecurityTab: React.FC<{ user: { name: string; email: string } | null }> = ({ user }) => {
+  const [verified, setVerified] = useState<boolean | null>(null)
+  const [checking, setChecking] = useState(true)
+  const [resending, setResending] = useState(false)
+  const [resendNotice, setResendNotice] = useState('')
+
+  const [currentPassword, setCurrentPassword] = useState('')
+  const [newPassword, setNewPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+  const [showCurrent, setShowCurrent] = useState(false)
+  const [showNew, setShowNew] = useState(false)
+  const [showConfirm, setShowConfirm] = useState(false)
+  const [pwBusy, setPwBusy] = useState(false)
+  const [pwNotice, setPwNotice] = useState('')
+  const [pwError, setPwError] = useState('')
+
+  const authHeaders = useCallback(() => {
+    const token = localStorage.getItem('playbeat_user_token')
+    return token
+      ? { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }
+      : { 'Content-Type': 'application/json' }
+  }, [])
+
+  const loadVerification = useCallback(() => {
+    const token = localStorage.getItem('playbeat_user_token')
+    if (!token) {
+      setChecking(false)
+      return
+    }
+    setChecking(true)
+    fetch(`${API_BASE}/api/auth/me`, { headers: { Authorization: `Bearer ${token}` }, credentials: 'include' })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((d) => setVerified(Boolean(d?.user?.emailVerified)))
+      .catch(() => setVerified(null))
+      .finally(() => setChecking(false))
+  }, [])
+
+  useEffect(() => {
+    loadVerification()
+  }, [loadVerification])
+
+  const resendVerification = async () => {
+    setResending(true)
+    setResendNotice('')
+    try {
+      const res = await fetch(`${API_BASE}/api/auth/resend-verification`, {
+        method: 'POST',
+        headers: authHeaders(),
+        credentials: 'include',
+        body: JSON.stringify({}),
+      })
+      const data = await res.json()
+      if (!res.ok || !data.success) {
+        setResendNotice(data.error || 'Could not send the confirmation link — please try again.')
+      } else {
+        setResendNotice(data.message || 'If the address is not confirmed, a link has been issued.')
+      }
+    } catch (err: any) {
+      setResendNotice(err.message || 'Network error — please try again.')
+    } finally {
+      setResending(false)
+    }
+  }
+
+  const changePassword = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setPwError('')
+    setPwNotice('')
+    if (newPassword.length < 8) {
+      setPwError('Password must be at least 8 characters long.')
+      return
+    }
+    if (newPassword !== confirmPassword) {
+      setPwError('Passwords do not match — please re-enter them.')
+      return
+    }
+    setPwBusy(true)
+    try {
+      const res = await fetch(`${API_BASE}/api/auth/change-password`, {
+        method: 'POST',
+        headers: authHeaders(),
+        credentials: 'include',
+        body: JSON.stringify({ currentPassword, newPassword, confirmPassword }),
+      })
+      const data = await res.json()
+      if (!res.ok || !data.success) {
+        setPwError(data.error || 'Could not change the password — please try again.')
+        return
+      }
+      // The backend returns a token on the new session epoch — persist it so
+      // this device stays signed in.
+      if (data.token) localStorage.setItem('playbeat_user_token', data.token)
+      setCurrentPassword('')
+      setNewPassword('')
+      setConfirmPassword('')
+      setPwNotice(data.message || 'Password updated.')
+    } catch (err: any) {
+      setPwError(err.message || 'Network error — please try again.')
+    } finally {
+      setPwBusy(false)
+    }
+  }
+
+  return (
+    <div className="space-y-4">
+      {/* ---- Email confirmation ---- */}
+      <div className="p-4 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 space-y-3">
+        <div className="text-xs font-mono uppercase text-slate-400 tracking-wider flex items-center gap-2">
+          <MailCheck className="w-4 h-4 text-sky-400" /> Email Confirmation
+        </div>
+        <div className="flex items-start gap-2.5">
+          {checking ? (
+            <span className="text-[11px] text-slate-500">Checking…</span>
+          ) : verified ? (
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400">
+              <Check className="w-3.5 h-3.5" /> {user?.email} is confirmed
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-400">
+              <AlertCircle className="w-3.5 h-3.5" /> {user?.email} is not confirmed yet
+            </span>
+          )}
+        </div>
+        <p className="text-[11px] text-slate-400 leading-relaxed">
+          Confirming your address means order receipts and digital delivery links always reach you. Your account keeps
+          working either way.
+        </p>
+        {resendNotice && (
+          <p className="text-[11px] text-slate-300 bg-[var(--pb-card)] border border-slate-400/15 rounded-xl p-2.5 leading-relaxed">
+            {resendNotice}
+          </p>
+        )}
+        {verified !== true && (
+          <button
+            onClick={resendVerification}
+            disabled={resending}
+            className="w-full py-2 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-400/20 text-sky-300 text-xs font-semibold transition disabled:opacity-60"
+          >
+            {resending ? 'Sending…' : 'Send confirmation link'}
+          </button>
+        )}
+      </div>
+
+      {/* ---- Password change ---- */}
+      <form onSubmit={changePassword} autoComplete="off" className="p-4 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 space-y-3">
+        <div className="text-xs font-mono uppercase text-slate-400 tracking-wider flex items-center gap-2">
+          <KeyRound className="w-4 h-4 text-yellow-400" /> Change Password
+        </div>
+        {pwError && (
+          <div className="flex items-start gap-2 p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-[11px]">
+            <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+            <span className="font-medium">{pwError}</span>
+          </div>
+        )}
+        {pwNotice && (
+          <div className="flex items-start gap-2 p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px]">
+            <Check className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+            <span className="font-medium">{pwNotice}</span>
+          </div>
+        )}
+        <div>
+          <label className="block text-[10px] font-mono uppercase text-slate-400 mb-1 tracking-wider">Current password</label>
+          <div className="relative">
+            <input
+              type={showCurrent ? 'text' : 'password'}
+              required
+              value={currentPassword}
+              onChange={(e) => setCurrentPassword(e.target.value)}
+              autoComplete="current-password"
+              placeholder="••••••••"
+              className="w-full bg-[var(--pb-card)] border border-slate-400/20 rounded-xl pl-3 pr-9 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400 transition font-sans"
+            />
+            <button
+              type="button"
+              onClick={() => setShowCurrent(!showCurrent)}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+            >
+              {showCurrent ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+            </button>
+          </div>
+        </div>
+        <div>
+          <label className="block text-[10px] font-mono uppercase text-slate-400 mb-1 tracking-wider">New password</label>
+          <div className="relative">
+            <input
+              type={showNew ? 'text' : 'password'}
+              required
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              autoComplete="new-password"
+              placeholder="At least 8 characters"
+              className="w-full bg-[var(--pb-card)] border border-slate-400/20 rounded-xl pl-3 pr-9 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400 transition font-sans"
+            />
+            <button
+              type="button"
+              onClick={() => setShowNew(!showNew)}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+            >
+              {showNew ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+            </button>
+          </div>
+        </div>
+        <div>
+          <label className="block text-[10px] font-mono uppercase text-slate-400 mb-1 tracking-wider">Confirm new password</label>
+          <div className="relative">
+            <input
+              type={showConfirm ? 'text' : 'password'}
+              required
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              autoComplete="new-password"
+              placeholder="Re-enter your new password"
+              className="w-full bg-[var(--pb-card)] border border-slate-400/20 rounded-xl pl-3 pr-9 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400 transition font-sans"
+            />
+            <button
+              type="button"
+              onClick={() => setShowConfirm(!showConfirm)}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+            >
+              {showConfirm ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+            </button>
+          </div>
+        </div>
+        <button
+          type="submit"
+          disabled={pwBusy}
+          className="w-full py-2 rounded-xl btn-gold-gradient text-slate-950 font-bold text-xs shadow-lg transition active:scale-95 disabled:opacity-60"
+        >
+          {pwBusy ? 'Updating…' : 'Update Password'}
+        </button>
+        <p className="text-[10px] text-slate-500 leading-relaxed">
+          Changing your password signs out every other device. Use “Forgot your password?” on the sign-in window if
+          you cannot remember the current one.
+        </p>
+      </form>
+    </div>
+  )
+}
+
 export const AccountDrawer: React.FC<AccountDrawerProps> = ({
   isOpen,
   onClose,
@@ -844,6 +1098,9 @@ export const AccountDrawer: React.FC<AccountDrawerProps> = ({
               </div>
             </div>
           )}
+
+          {/* SECURITY — email confirmation + password change (settings tab) */}
+          {activeTab === 'settings' && <SecurityTab user={user} />}
         </div>
 
         {/* Footer with Sign Out */}

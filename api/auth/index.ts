@@ -9,6 +9,10 @@
 //   POST /api/auth/forgot-password
 //   GET  /api/auth/reset-password?token=…  (validate a link without using it)
 //   POST /api/auth/reset-password           (redeem the link, set a new password)
+//   POST /api/auth/change-password          (signed-in change; other sessions revoked)
+//   GET  /api/auth/verify-email?token=…     (validate a link without using it)
+//   POST /api/auth/verify-email             (redeem the link, confirm the address)
+//   POST /api/auth/resend-verification      (signed-in; issue a fresh link)
 //   POST /api/auth/admin/login        (super admin env credentials OR staff account in DB)
 //   GET  /api/auth/admin/me
 //   POST /api/auth/admin/logout
@@ -46,18 +50,25 @@ import {
   verifyUser,
   verifyAdmin,
   isAdminCredentials,
+  requireUser,
   AuthenticatedRequest,
 } from "../_lib/auth.js";
 import { ADMIN_EMAIL, PUBLIC_SITE_URL } from "../_lib/config.js";
 import { clientIp, mongoRateLimit } from "../_lib/rateLimit.js";
 import { getOAuthOverrides } from "../_lib/oauthConfig.js";
-import { isEmailConfigured, sendEmail, passwordResetEmail } from "../_lib/email.js";
+import { isEmailConfigured, sendEmail, passwordResetEmail, emailVerificationEmail } from "../_lib/email.js";
 import {
   issueResetToken,
   peekResetToken,
   consumeResetToken,
   RESET_TOKEN_TTL_MINUTES,
 } from "../_lib/passwordReset.js";
+import {
+  issueVerificationToken,
+  peekVerificationToken,
+  consumeVerificationToken,
+  VERIFICATION_TOKEN_TTL_MINUTES,
+} from "../_lib/emailVerification.js";
 import { writeAudit } from "../_lib/audit.js";
 
 // ---- OAuth provider configuration (activated when env vars are set in Vercel) ----
@@ -380,17 +391,67 @@ export default async function handler(req: AuthenticatedRequest, res: VercelResp
         password: hashedPassword,
         role: "user",
         provider: "local",
+        // Local accounts start unverified. Verification is reported honestly in
+        // the account area but is NOT a hard gate — a new customer must never
+        // be locked out of the account they just created.
+        emailVerified: false,
         createdAt: new Date(),
       };
       const result = await usersCol.insertOne(newUserDoc);
       const userId = result.insertedId.toString();
       const token = signUserToken({ id: userId, email: newUserDoc.email, role: "user", ver: 0 });
       setCookie(res, "token", token, { maxAge: 30 * 24 * 60 * 60 });
+
+      // Issue the email-verification link straight away. Delivery failures are
+      // non-blocking and honest: the customer can always request a new link
+      // from the account area.
+      try {
+        const verification = await issueVerificationToken(
+          db,
+          { _id: result.insertedId, email: newUserDoc.email },
+          clientIp(req as any)
+        );
+        const verifyUrl = `${PUBLIC_SITE_URL.replace(/\/+$/, "")}/verify-email?token=${encodeURIComponent(verification.token)}`;
+        if (isEmailConfigured()) {
+          const sent = await sendEmail({
+            to: newUserDoc.email,
+            subject: "Verify your PlayBeat email address",
+            html: emailVerificationEmail(
+              newUserDoc.name,
+              verifyUrl,
+              Math.round(VERIFICATION_TOKEN_TTL_MINUTES / 60)
+            ),
+            text: `Verify your PlayBeat email address: ${verifyUrl}`,
+          });
+          if (!sent.sent) console.warn("verification email not sent:", sent.reason);
+        } else {
+          console.warn("verification email skipped — RESEND_API_KEY is not configured");
+        }
+        await db.collection("customer_notifications").insertOne({
+          userId,
+          type: "email_verification",
+          title: "Confirm your email address",
+          body: "Confirming your email address means order receipts and digital delivery links always reach you.",
+          actionUrl: verifyUrl,
+          actionLabel: "Verify my email",
+          read: false,
+          createdAt: new Date(),
+        });
+      } catch (err: any) {
+        console.error("verification link issue failed (non-blocking):", err?.message);
+      }
+
       return jsonOk(res, {
         success: true,
         message: "Account registered successfully",
         token,
-        user: { id: userId, name: newUserDoc.name, email: newUserDoc.email, role: "user" },
+        user: {
+          id: userId,
+          name: newUserDoc.name,
+          email: newUserDoc.email,
+          role: "user",
+          emailVerified: false,
+        },
       }, 201);
     } catch (err: any) {
       console.error("Register Error:", err);
@@ -449,6 +510,7 @@ export default async function handler(req: AuthenticatedRequest, res: VercelResp
           name: user.name,
           email: user.email,
           role: user.role || "user",
+          emailVerified: Boolean(user.emailVerified),
         },
       });
     } catch (err: any) {
@@ -494,6 +556,10 @@ export default async function handler(req: AuthenticatedRequest, res: VercelResp
           email: user.email,
           role: user.role || "user",
           provider: user.provider || "local",
+          // Whether the address has been confirmed by the customer. Reported
+          // honestly — it never gates access to the account.
+          emailVerified: Boolean(user.emailVerified),
+          emailVerifiedAt: user.emailVerifiedAt || null,
           // Top-level phone so checkout contact prefill reads it directly
           phone: profile.phone || undefined,
           profile,
@@ -811,6 +877,217 @@ export default async function handler(req: AuthenticatedRequest, res: VercelResp
     } catch (err: any) {
       console.error("Reset Password Error:", err);
       return jsonError(res, "Could not reset the password — please try again.", 500);
+    }
+  }
+
+  // ============ /api/auth/change-password ============
+  // Signed-in password change. The current password must be proven first, and
+  // — exactly like a reset — every other session is invalidated by bumping the
+  // account's session epoch.
+  if (route === "change-password" && req.method === "POST") {
+    try {
+      const guard = await requireUser(req as any, res);
+      if (!guard) return;
+      const { currentPassword, newPassword, confirmPassword } = req.body || {};
+      if (!currentPassword || !newPassword) {
+        return jsonError(res, "Current password and new password are required.", 400);
+      }
+      if (String(newPassword).length < 8) {
+        return jsonError(res, "Password must be at least 8 characters long.", 400);
+      }
+      if (confirmPassword !== undefined && String(confirmPassword) !== String(newPassword)) {
+        return jsonError(res, "Passwords do not match.", 400);
+      }
+      if (String(currentPassword) === String(newPassword)) {
+        return jsonError(res, "Choose a password different from your current one.", 400);
+      }
+      const db = await getDb();
+      const usersCol = db.collection("users");
+      const account = await usersCol.findOne({ _id: new ObjectId(String(guard.id)) });
+      if (!account) return jsonError(res, "Account not found.", 404);
+      if (!account.password) {
+        return jsonError(
+          res,
+          "This account signs in with a social provider, so there is no password to change.",
+          400
+        );
+      }
+      if (!(await comparePassword(String(currentPassword), account.password))) {
+        return jsonError(res, "Your current password is not correct.", 401);
+      }
+      const hashed = await hashPassword(String(newPassword));
+      const newEpoch = Number(account.authVersion || 0) + 1;
+      await usersCol.updateOne(
+        { _id: account._id },
+        {
+          $set: {
+            password: hashed,
+            authVersion: newEpoch,
+            passwordChangedAt: new Date(),
+          },
+        }
+      );
+      // Any outstanding reset link is now pointless — revoke it.
+      await db
+        .collection("password_reset_tokens")
+        .updateMany(
+          { userId: String(account._id), usedAt: null, revokedAt: null },
+          { $set: { revokedAt: new Date() } }
+        );
+      await writeAudit(db as any, {
+        actor: { email: account.email, name: account.name },
+        action: "auth.password_changed",
+        targetType: "user",
+        targetId: String(account._id),
+        detail: "Password changed from the account area; other sessions invalidated",
+        source: "system",
+      });
+      const sessionToken = signUserToken({
+        id: String(account._id),
+        email: account.email,
+        role: account.role || "user",
+        ver: newEpoch,
+      });
+      setCookie(res, "token", sessionToken, { maxAge: 30 * 24 * 60 * 60 });
+      return jsonOk(res, {
+        success: true,
+        message: "Password updated — every other session has been signed out.",
+        token: sessionToken,
+      });
+    } catch (err: any) {
+      console.error("Change Password Error:", err);
+      return jsonError(res, "Could not change the password — please try again.", 500);
+    }
+  }
+
+  // ============ /api/auth/verify-email ============
+  // GET  → validate a verification link WITHOUT consuming it.
+  // POST → redeem it and mark the address as verified.
+  if (route === "verify-email" && req.method === "GET") {
+    try {
+      const raw = String((req.query?.token || "") ?? "").trim();
+      if (!raw) return jsonError(res, "Verification token is missing.", 400);
+      const db = await getDb();
+      const lookup = await peekVerificationToken(db, raw);
+      if (lookup.ok !== true) {
+        return jsonOk(res, { success: true, valid: false, reason: lookup.reason });
+      }
+      return jsonOk(res, { success: true, valid: true, expiresAt: lookup.doc.expiresAt });
+    } catch (err: any) {
+      console.error("Verify Email Check Error:", err);
+      return jsonError(res, "Could not validate the verification link — please try again.", 500);
+    }
+  }
+
+  if (route === "verify-email" && req.method === "POST") {
+    try {
+      const raw = String(req.body?.token || "").trim();
+      if (!raw) return jsonError(res, "Verification token is missing.", 400);
+      const db = await getDb();
+      const lookup = await consumeVerificationToken(db, raw);
+      if (lookup.ok !== true) {
+        const reasons: Record<string, string> = {
+          malformed: "This verification link is not valid.",
+          not_found: "This verification link is not valid.",
+          expired: "This verification link has expired — please request a new one.",
+          used: "This verification link has already been used.",
+          revoked: "A newer verification link was issued — please use the latest one.",
+        };
+        return jsonError(res, reasons[lookup.reason] || "This verification link is not valid.", 400);
+      }
+      const usersCol = db.collection("users");
+      const account = await usersCol.findOne({ _id: new ObjectId(String(lookup.doc.userId)) });
+      if (!account) return jsonError(res, "Account not found.", 404);
+      await usersCol.updateOne(
+        { _id: account._id },
+        { $set: { emailVerified: true, emailVerifiedAt: new Date() } }
+      );
+      await writeAudit(db as any, {
+        actor: { email: account.email, name: account.name },
+        action: "auth.email_verified",
+        targetType: "user",
+        targetId: String(account._id),
+        detail: "Email address confirmed via the verification link",
+        source: "system",
+      });
+      return jsonOk(res, {
+        success: true,
+        message: "Your email address is verified.",
+        user: { id: String(account._id), name: account.name, email: account.email },
+      });
+    } catch (err: any) {
+      console.error("Verify Email Error:", err);
+      return jsonError(res, "Could not verify the address — please try again.", 500);
+    }
+  }
+
+  // ============ /api/auth/resend-verification ============
+  // Signed-in. Issues a fresh verification link (delivered by email and by an
+  // in-app alert). Damped per account.
+  if (route === "resend-verification" && req.method === "POST") {
+    try {
+      const guard = await requireUser(req as any, res);
+      if (!guard) return;
+      const db = await getDb();
+      const usersCol = db.collection("users");
+      const account = await usersCol.findOne({ _id: new ObjectId(String(guard.id)) });
+      if (!account) return jsonError(res, "Account not found.", 404);
+      if (account.emailVerified) {
+        return jsonOk(res, {
+          success: true,
+          alreadyVerified: true,
+          message: "This email address is already verified.",
+        });
+      }
+      const gate = await mongoRateLimit(db, `resend-verification:${account._id}`, 3, 3600);
+      if (!gate.allowed) {
+        return jsonError(res, "Too many verification emails requested — try again later.", 429);
+      }
+      const { token } = await issueVerificationToken(db, account, clientIp(req as any));
+      // PUBLIC_SITE_URL is the ONLY source for the link host.
+      const verifyUrl = `${PUBLIC_SITE_URL.replace(/\/+$/, "")}/verify-email?token=${encodeURIComponent(token)}`;
+
+      if (isEmailConfigured()) {
+        const sent = await sendEmail({
+          to: account.email,
+          subject: "Verify your PlayBeat email address",
+          html: emailVerificationEmail(
+            account.name || "customer",
+            verifyUrl,
+            Math.round(VERIFICATION_TOKEN_TTL_MINUTES / 60)
+          ),
+          text: `Verify your PlayBeat email address: ${verifyUrl}`,
+        });
+        if (!sent.sent) {
+          console.warn("verification email not sent:", sent.reason);
+        }
+      } else {
+        console.warn("verification email skipped — RESEND_API_KEY is not configured");
+      }
+
+      try {
+        await db.collection("customer_notifications").insertOne({
+          userId: String(account._id),
+          type: "email_verification",
+          title: "Confirm your email address",
+          body: "Confirming your email address means order receipts and digital delivery links always reach you.",
+          actionUrl: verifyUrl,
+          actionLabel: "Verify my email",
+          read: false,
+          createdAt: new Date(),
+        });
+      } catch (err: any) {
+        console.error("verification alert failed:", err?.message);
+      }
+
+      return jsonOk(res, {
+        success: true,
+        message:
+          "If this address is not yet verified, a confirmation link has been issued to your inbox and your account alerts.",
+      });
+    } catch (err: any) {
+      console.error("Resend Verification Error:", err);
+      return jsonError(res, "Could not send the confirmation link — please try again.", 500);
     }
   }
 
