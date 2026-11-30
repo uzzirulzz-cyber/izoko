@@ -105,7 +105,7 @@ async function handleMethodsAndCoupon(req: VercelRequest, res: VercelResponse): 
   }
 
   if (seg[0] === "coupon" && req.method === "POST") {
-    const userOk = requireUser(req as any, res);
+    const userOk = await requireUser(req as any, res);
     if (!userOk) return true;
     try {
       const { code, subtotal, items } = req.body || {};
@@ -224,7 +224,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const rapidPath = url.pathname.split("/").filter(Boolean).slice(2); // e.g. ["rapid","create"]
   if (rapidPath[0] === "rapid" && rapidPath[1] === "create") {
     if (req.method !== "POST") return jsonError(res, "Method not allowed", 405);
-    const admin0 = requireUser(req as any, res);
+    const admin0 = await requireUser(req as any, res);
     if (!admin0) return;
     try {
       const { orderNumber } = req.body || {};

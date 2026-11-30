@@ -472,4 +472,12 @@ export const SEO_PRESETS: Record<string, RouteSeo> = {
     path: '/404',
     noindex: true,
   },
+  // Password-reset landing page — carries a single-use token in the query
+  // string. It is a private utility page and must never be indexed.
+  'reset-password': {
+    title: 'Reset Your Password — PlayBeat Digital',
+    description: '',
+    path: '/reset-password',
+    noindex: true,
+  },
 }

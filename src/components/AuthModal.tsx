@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { X, Mail, Lock, User, ArrowRight, ShieldCheck, AlertCircle, Eye, EyeOff } from 'lucide-react'
+import { X, Mail, Lock, User, ArrowRight, ShieldCheck, AlertCircle, Eye, EyeOff, CheckCircle2, KeyRound } from 'lucide-react'
 
 interface AuthModalProps {
   isOpen: boolean
@@ -14,13 +14,15 @@ interface AuthModalProps {
 
 const API_BASE = (import.meta as any).env?.VITE_API_BASE || ''
 
+type AuthMode = 'signin' | 'signup' | 'forgot'
+
 export const AuthModal: React.FC<AuthModalProps> = ({
   isOpen,
   onClose,
   initialMode = 'signup',
   onSuccess,
 }) => {
-  const [mode, setMode] = useState<'signin' | 'signup'>(initialMode)
+  const [mode, setMode] = useState<AuthMode>(initialMode)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -38,6 +40,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   // of a full-page redirect that bounces straight back with an error.
   const [oauthProviders, setOauthProviders] = useState<Record<string, boolean>>({})
   const [socialNotice, setSocialNotice] = useState('')
+  // Password-reset request state. `resetSent` flips once the backend has
+  // accepted the request — the backend always answers with the same
+  // non-enumerating message, so the UI must not imply "account found".
+  const [resetSent, setResetSent] = useState(false)
 
   useEffect(() => {
     if (!isOpen) return
@@ -49,6 +55,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       })
       .catch(() => setOauthProviders({}))
   }, [isOpen])
+
+  useEffect(() => {
+    if (!isOpen) {
+      setMode(initialMode)
+      setResetSent(false)
+      setError('')
+    }
+  }, [isOpen, initialMode])
 
   if (!isOpen) return null
 
@@ -109,7 +123,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           email: data.user?.email || email.trim(),
         },
         data.token,
-        { mode }
+        { mode: mode === 'signup' ? 'signup' : 'signin' }
       )
       // reset form
       setName('')
@@ -120,6 +134,39 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       onClose()
     } catch (err: any) {
       setError(err.message || 'Network error during authentication.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  /**
+   * Password-reset request. The backend answers with the SAME message whether
+   * or not an account exists (no enumeration), so this screen never claims the
+   * address was found — it says a link has been issued if an account exists.
+   */
+  const handleForgotSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setError('')
+    if (!email.trim()) {
+      setError('Enter the email address on your PlayBeat account.')
+      return
+    }
+    setLoading(true)
+    try {
+      const res = await fetch(`${API_BASE}/api/auth/forgot-password`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ email: email.trim() }),
+      })
+      const data = await res.json()
+      if (!res.ok || !data.success) {
+        setError(data.error || 'Could not send the reset link — please try again.')
+        return
+      }
+      setResetSent(true)
+    } catch (err: any) {
+      setError(err.message || 'Network error — please try again.')
     } finally {
       setLoading(false)
     }
@@ -170,12 +217,18 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             />
           </div>
           <h3 className="text-xl font-extrabold text-white tracking-tight">
-            {mode === 'signup' ? 'Create Your PlayBeat Account' : 'Welcome Back to PlayBeat'}
+            {mode === 'signup'
+              ? 'Create Your PlayBeat Account'
+              : mode === 'forgot'
+                ? 'Reset Your Password'
+                : 'Welcome Back to PlayBeat'}
           </h3>
           <p className="text-xs text-slate-400 mt-1 font-sans">
             {mode === 'signup'
               ? 'Get instant 15s license deliveries and member discounts'
-              : 'Sign in to access your digital library and active subscriptions'}
+              : mode === 'forgot'
+                ? 'We will send a single-use reset link — valid for 30 minutes'
+                : 'Sign in to access your digital library and active subscriptions'}
           </p>
         </div>
 
@@ -193,6 +246,83 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           </div>
         )}
 
+        {/* Password reset request — replaces the sign-in/sign-up forms */}
+        {mode === 'forgot' ? (
+          resetSent ? (
+            <div className="space-y-4">
+              <div className="flex items-start gap-3 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30">
+                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                <div className="space-y-1">
+                  <p className="text-xs font-semibold text-emerald-300">Check your inbox</p>
+                  <p className="text-[11px] text-slate-300 leading-relaxed">
+                    If an account exists for <span className="text-white font-semibold">{email.trim()}</span>, a
+                    password reset link has been issued. It arrives by email and in your PlayBeat account alerts,
+                    expires in 30 minutes and can be used once.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setMode('signin')
+                  setResetSent(false)
+                  setError('')
+                }}
+                className="w-full py-3 rounded-xl btn-gold-gradient text-slate-950 font-bold text-xs sm:text-sm shadow-xl flex items-center justify-center gap-2 active:scale-95 transition-all"
+              >
+                <ArrowRight className="w-4 h-4" />
+                Back to Sign In
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleForgotSubmit} autoComplete="off" className="space-y-4">
+              <div>
+                <label className="block text-[11px] font-mono uppercase text-slate-300 mb-1.5 tracking-wider">
+                  Email Address
+                </label>
+                <div className="relative">
+                  <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    onFocus={() => setCredsLocked(false)}
+                    autoComplete="off"
+                    readOnly={credsLocked}
+                    placeholder="you@example.com"
+                    className="w-full bg-[var(--pb-surface)] border border-slate-400/20 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400 transition font-sans"
+                  />
+                </div>
+              </div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full py-3 rounded-xl btn-gold-gradient text-slate-950 font-bold text-xs sm:text-sm shadow-xl flex items-center justify-center gap-2 active:scale-95 transition-all disabled:opacity-70"
+              >
+                {loading ? (
+                  <span className="inline-block w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin"></span>
+                ) : (
+                  <>
+                    <KeyRound className="w-4 h-4" />
+                    Send Reset Link
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMode('signin')
+                  setError('')
+                }}
+                className="w-full text-center text-[11px] text-slate-400 hover:text-white transition"
+              >
+                ← Back to Sign In
+              </button>
+            </form>
+          )
+        ) : (
+          <>
         {/* Social Sign In / Sign Up Buttons — Google & Facebook */}
         <div className="space-y-2 mb-5">
           <div className="grid grid-cols-2 gap-2">
@@ -313,6 +443,20 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
             </div>
+            {mode === 'signin' && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMode('forgot')
+                  setError('')
+                  setResetSent(false)
+                }}
+                className="mt-2 text-[11px] text-slate-400 hover:text-yellow-400 transition flex items-center gap-1.5"
+              >
+                <KeyRound className="w-3.5 h-3.5" />
+                Forgot your password?
+              </button>
+            )}
           </div>
 
           {mode === 'signup' && (
@@ -412,6 +556,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </span>
           )}
         </div>
+          </>
+        )}
 
         {/* Security Assurance */}
         <div className="mt-5 pt-4 border-t border-slate-400/10 flex items-center justify-center gap-2 text-[10px] font-mono text-slate-400">

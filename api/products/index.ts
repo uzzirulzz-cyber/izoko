@@ -106,7 +106,7 @@ async function handleReviews(req: AuthenticatedRequest, res: VercelResponse): Pr
 
   // ============ POST /api/products/reviews (signed-in, verified purchase) ============
   if (seg[0] === "reviews" && req.method === "POST") {
-    const user = requireUser(req, res);
+    const user = await requireUser(req, res);
     if (!user) return true;
     const { productId, slug, rating, title, body } = req.body || {};
     const db = await getDb();

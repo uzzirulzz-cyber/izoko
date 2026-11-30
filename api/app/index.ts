@@ -111,7 +111,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   // ============ POST /api/app/push-token — Expo push registration ============
   if (route === "push-token" && req.method === "POST") {
-    const user = requireUser(req, res);
+    const user = await requireUser(req, res);
     if (!user) return; // 401 already sent
     try {
       const body = typeof req.body === "object" && req.body ? req.body : {};

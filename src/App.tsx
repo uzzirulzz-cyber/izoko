@@ -56,6 +56,9 @@ const AboutPage = lazy(() =>
 const NotFound = lazy(() =>
   import('./components/NotFound').then((m) => ({ default: m.NotFound }))
 )
+const ResetPasswordPage = lazy(() =>
+  import('./components/ResetPasswordPage').then((m) => ({ default: m.ResetPasswordPage }))
+)
 const OrderResultPage = lazy(() =>
   import('./components/OrderResultPage').then((m) => ({ default: m.OrderResultPage }))
 )
@@ -302,6 +305,7 @@ const SEO_PRESET_BY_ROUTE: Record<string, (typeof SEO_PRESETS)[string]> = {
   checkout: SEO_PRESETS.checkout,
   account: SEO_PRESETS.account,
   order: SEO_PRESETS.order,
+  'reset-password': SEO_PRESETS['reset-password'],
   notfound: SEO_PRESETS.notfound,
 }
 import { Search, ArrowUpDown, CheckCircle, ArrowRight, Sparkles } from 'lucide-react'
@@ -442,6 +446,7 @@ type Route =
   | 'digital-marketing'
   | 'web3'
   | 'live-tv'
+  | 'reset-password'
   | 'notfound'
 
 const POLICY_ROUTES: Route[] = ['privacy', 'terms', 'refund-policy', 'shipping-policy', 'warranty', 'contact', 'compare', 'about']
@@ -631,6 +636,9 @@ function parseRoute(): Route {
   if (path === 'services/portfolio' || path.startsWith('services/portfolio/')) return 'services-portfolio'
   if (path === 'services') return 'services'
   if (path === 'live-tv' || path.startsWith('live-tv/')) return 'live-tv'
+  // Password-reset landing page — the emailed link points at
+  // /reset-password?token=… (the token is read from the query string).
+  if (path === 'reset-password' || path.startsWith('reset-password/')) return 'reset-password'
   if (path === 'services/build' || path.startsWith('services/build/')) return 'service-build'
   if (path === 'services/demos') return 'service-demos'
   if (path === 'services/company') return 'service-company'
@@ -677,6 +685,7 @@ function routeToPath(route: Route): string {
   if (route === 'service-demo') return window.location.pathname || '/services'
   if (route === 'services') return '/services'
   if (route === 'live-tv') return '/live-tv'
+  if (route === 'reset-password') return '/reset-password'
   // Category slug URLs keep their /category/:slug address
   if (route === 'category') return window.location.pathname || '/category'
   if (route === 'account') return '/account'
@@ -2309,6 +2318,27 @@ export function App() {
             <InstallPwaChip />
           </Suspense>
         </>
+      )}
+
+      {/* PASSWORD RESET — destination of the emailed reset link
+          (/reset-password?token=…). The token is validated and redeemed by
+          the backend; the page never handles the credential itself. */}
+      {route === 'reset-password' && (
+        <Suspense fallback={ROUTE_FALLBACK}>
+          <ResetPasswordPage
+            onNavigate={(path) => {
+              if (path === '/') {
+                navigate('storefront')
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+              } else if (path === '/account') {
+                navigate('account')
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+              } else {
+                navigatePath(path)
+              }
+            }}
+          />
+        </Suspense>
       )}
 
       {/* DEDICATED 404 — any URL that doesn't match a known route */}

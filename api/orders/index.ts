@@ -111,7 +111,7 @@ async function resolveCartItems(db: any, rawItems: any[]): Promise<{ items: any[
 
 export default async function handler(req: AuthenticatedRequest, res: VercelResponse) {
   if (handleOptions(req, res)) return;
-  if (!requireUser(req, res)) return;
+  if (!await requireUser(req, res)) return;
 
   /** Out-of-stock rejection — customer-safe message, mapped to HTTP 409. */
   class StockError extends Error {
@@ -268,6 +268,10 @@ export default async function handler(req: AuthenticatedRequest, res: VercelResp
           body: n.body,
           read: Boolean(n.read),
           createdAt: n.createdAt,
+          // Optional deep link (used by the password-reset alert so the
+          // customer can act on it without waiting for an email).
+          actionUrl: n.actionUrl || null,
+          actionLabel: n.actionLabel || null,
         })),
       });
     } catch (err: any) {

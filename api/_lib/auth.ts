@@ -4,7 +4,9 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
+import { ObjectId } from "mongodb";
 import { SESSION_SECRET, ADMIN_EMAIL, ADMIN_USERNAME, ADMIN_PASSWORD } from "./config.js";
+import { getDb } from "./mongo.js";
 
 export interface AuthenticatedRequest extends VercelRequest {
   user?: any;
@@ -61,11 +63,60 @@ export function isSuperAdmin(admin: any): boolean {
   return Boolean(admin && admin.role === "admin");
 }
 
-// Middleware-style: returns 401 if user not authed
-export function requireUser(req: AuthenticatedRequest, res: VercelResponse): any | null {
+/**
+ * Middleware-style guard for CUSTOMER routes.
+ *
+ * ⚠️ ALWAYS `await requireUser(...)` — the guard is asynchronous because it
+ * checks the account's session epoch against the database. Calling it without
+ * `await` yields a truthy Promise and silently disables the auth check.
+ *
+ * Verifies the JWT and then checks the account's session epoch against the
+ * token's `ver` claim. When a password is reset the epoch is bumped, so every
+ * session issued before the reset is rejected with 401 — the customer is
+ * signed out everywhere, which is the expected behaviour after a credential
+ * change.
+ *
+ * Tokens minted before this feature existed carry no `ver` claim and are
+ * treated as epoch 0, matching the default on the user document.
+ */
+export async function requireUser(
+  req: AuthenticatedRequest,
+  res: VercelResponse,
+  injectedDb?: any
+): Promise<any | null> {
   const user = verifyUser(req);
   if (!user) {
     res.status(401).json({ success: false, error: "Authentication required" });
+    return null;
+  }
+  try {
+    if (!ObjectId.isValid(String(user.id))) {
+      res.status(401).json({ success: false, error: "Invalid session — please sign in again." });
+      return null;
+    }
+    const db = injectedDb || (await getDb());
+    const account = await db
+      .collection("users")
+      .findOne({ _id: new ObjectId(String(user.id)) }, { projection: { authVersion: 1 } });
+    if (!account) {
+      res.status(401).json({ success: false, error: "Account no longer exists." });
+      return null;
+    }
+    const currentEpoch = Number(account.authVersion || 0);
+    const tokenEpoch = Number(user.ver || 0);
+    if (currentEpoch !== tokenEpoch) {
+      res.status(401).json({
+        success: false,
+        error: "Your session has expired — please sign in again.",
+        code: "session_revoked",
+      });
+      return null;
+    }
+  } catch (err: any) {
+    // Fail CLOSED: without the epoch check a revoked session could slip
+    // through during a database hiccup.
+    console.error("session epoch check failed:", err?.message);
+    res.status(503).json({ success: false, error: "Authentication unavailable — please try again." });
     return null;
   }
   req.user = user;
@@ -154,12 +205,18 @@ export async function comparePassword(password: string, hash: string): Promise<b
 }
 
 // Sign user JWT
+//
+// `ver` is the account's SESSION EPOCH (users.authVersion). It is bumped every
+// time the password is changed (including via a password reset), which
+// invalidates every JWT minted before the change — a stateless token cannot
+// otherwise be revoked.
 export function signUserToken(user: {
   id: string;
   email: string;
   role?: string;
   authority?: string;
   permissions?: string[];
+  ver?: number;
 }): string {
   return jwt.sign(
     {
@@ -168,6 +225,7 @@ export function signUserToken(user: {
       role: user.role || "user",
       authority: user.authority || null,
       permissions: Array.isArray(user.permissions) ? user.permissions : [],
+      ver: Number.isFinite(Number(user.ver)) ? Number(user.ver) : 0,
     },
     SESSION_SECRET,
     {

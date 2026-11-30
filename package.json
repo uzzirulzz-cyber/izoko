@@ -14,7 +14,8 @@
     "lint": "tsc --noEmit",
     "test:sitemap": "node scripts/sitemap_integrity_check.mjs",
     "test:gcr": "tsx scripts/gcr_optin_check.ts",
-    "test:admin": "node --import tsx scripts/admin-integrity-check.ts"
+    "test:admin": "node --import tsx scripts/admin-integrity-check.ts",
+    "test:password-reset": "node --import tsx scripts/password-reset-integrity-check.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

@@ -108,3 +108,24 @@ export function orderPaidEmail(order: any, itemsHtml: string, keysHtml: string):
      <p style="margin:14px 0 0;">View your invoice and license keys any time in your PlayBeat account.</p>`
   );
 }
+
+/**
+ * Password-reset email. The link is single-use and expires — the caller is
+ * responsible for embedding the real token and for reporting honestly when
+ * the provider refuses the send (the in-app notification is the fallback).
+ */
+export function passwordResetEmail(name: string, resetUrl: string, expiresInMinutes: number): string {
+  const safeName = String(name || "customer").replace(/[<>&"]/g, "");
+  const safeUrl = String(resetUrl || "").replace(/"/g, "%22");
+  return WRAP(
+    "Reset your PlayBeat password",
+    `<p style="margin:0 0 10px;">Hi ${safeName}, we received a request to reset the password on your
+     PlayBeat Digital account.</p>
+     <p style="margin:0 0 16px;"><a href="${safeUrl}" style="display:inline-block;background:#1a2129;color:#f5b52e;
+     font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px;">Choose a new password</a></p>
+     <p style="margin:0 0 8px;font-size:13px;color:#5b6478;">This link can be used once and expires in
+     ${expiresInMinutes} minutes. If you did not request a password reset, you can safely ignore this
+     email — your password will not change.</p>
+     <p style="margin:0;font-size:12px;color:#8b93a7;word-break:break-all;">If the button does not work, copy this link into your browser:<br/>${safeUrl}</p>`
+  );
+}

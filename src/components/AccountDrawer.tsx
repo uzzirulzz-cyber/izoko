@@ -571,6 +571,14 @@ const NotificationsTab: React.FC<{ user: { name: string; email: string } | null 
               )}
             </div>
             <p className="text-[11px] text-slate-300 leading-relaxed">{n.body}</p>
+            {n.actionUrl && (
+              <a
+                href={n.actionUrl}
+                className="inline-flex items-center gap-1.5 mt-1.5 px-3 py-1.5 rounded-lg bg-yellow-400/15 border border-yellow-400/40 text-[11px] font-bold text-yellow-300 hover:bg-yellow-400/25 transition"
+              >
+                {n.actionLabel || 'Open'}
+              </a>
+            )}
             <div className="text-[10px] text-slate-500 font-mono">
               {new Date(n.createdAt).toLocaleString('en-PK', { dateStyle: 'medium', timeStyle: 'short' })}
             </div>

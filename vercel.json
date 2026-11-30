@@ -228,6 +228,14 @@
       "destination": "/index.html"
     },
     {
+      "source": "/reset-password",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/reset-password/:path*",
+      "destination": "/index.html"
+    },
+    {
       "source": "/download",
       "destination": "/api/products?pbRender=1&pbPath=/download"
     },
@@ -574,6 +582,19 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
+      "source": "/reset-password",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
         }
       ]
     },

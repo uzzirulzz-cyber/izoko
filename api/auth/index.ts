@@ -7,6 +7,8 @@
 //   GET  /api/auth/profile        (customer profile — read)
 //   PUT  /api/auth/profile        (customer profile — set & add after sign-up; POST alias)
 //   POST /api/auth/forgot-password
+//   GET  /api/auth/reset-password?token=…  (validate a link without using it)
+//   POST /api/auth/reset-password           (redeem the link, set a new password)
 //   POST /api/auth/admin/login        (super admin env credentials OR staff account in DB)
 //   GET  /api/auth/admin/me
 //   POST /api/auth/admin/logout
@@ -49,6 +51,14 @@ import {
 import { ADMIN_EMAIL, PUBLIC_SITE_URL } from "../_lib/config.js";
 import { clientIp, mongoRateLimit } from "../_lib/rateLimit.js";
 import { getOAuthOverrides } from "../_lib/oauthConfig.js";
+import { isEmailConfigured, sendEmail, passwordResetEmail } from "../_lib/email.js";
+import {
+  issueResetToken,
+  peekResetToken,
+  consumeResetToken,
+  RESET_TOKEN_TTL_MINUTES,
+} from "../_lib/passwordReset.js";
+import { writeAudit } from "../_lib/audit.js";
 
 // ---- OAuth provider configuration (activated when env vars are set in Vercel) ----
 type ProviderConfig = {
@@ -374,7 +384,7 @@ export default async function handler(req: AuthenticatedRequest, res: VercelResp
       };
       const result = await usersCol.insertOne(newUserDoc);
       const userId = result.insertedId.toString();
-      const token = signUserToken({ id: userId, email: newUserDoc.email, role: "user" });
+      const token = signUserToken({ id: userId, email: newUserDoc.email, role: "user", ver: 0 });
       setCookie(res, "token", token, { maxAge: 30 * 24 * 60 * 60 });
       return jsonOk(res, {
         success: true,
@@ -428,6 +438,7 @@ export default async function handler(req: AuthenticatedRequest, res: VercelResp
         id: user._id.toString(),
         email: user.email,
         role: user.role || "user",
+        ver: Number(user.authVersion || 0),
       });
       setCookie(res, "token", token, { maxAge: 30 * 24 * 60 * 60 });
       return jsonOk(res, {
@@ -589,13 +600,218 @@ export default async function handler(req: AuthenticatedRequest, res: VercelResp
   }
 
   // ============ /api/auth/forgot-password ============
+  // REAL password-reset request.
+  //
+  // This used to be a stub: it replied "a password reset link has been
+  // dispatched" without ever creating a token or sending anything. The repo's
+  // own honesty rule ("we never pretend an email was sent") made that
+  // unacceptable, so the flow is now implemented end to end:
+  //
+  //   1. the request is damped twice — per IP (5 / 15 min) and per target
+  //      address (5 / hour) — so the endpoint cannot be used to flood a
+  //      mailbox or to brute-force which addresses have accounts,
+  //   2. a single-use, 30-minute token is minted for the account. Only its
+  //      SHA-256 digest is stored, so a database dump cannot be replayed,
+  //   3. the link reaches the OWNER through BOTH channels: the transactional
+  //      email (when RESEND_API_KEY is configured) AND an in-app account
+  //      alert (always). The in-app alert is the same honest fallback the
+  //      platform already uses for order/delivery events,
+  //   4. the reply is byte-for-byte identical whether or not the account
+  //      exists, so the endpoint cannot be used to enumerate customers.
   if (route === "forgot-password" && req.method === "POST") {
-    const { email } = req.body || {};
-    if (!email) return jsonError(res, "Email is required.", 400);
-    return jsonOk(res, {
-      success: true,
-      message: "If an account exists with this email, a password reset link has been dispatched.",
-    });
+    try {
+      const { email } = req.body || {};
+      const cleanEmail = String(email || "").trim().toLowerCase();
+      if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail)) {
+        return jsonError(res, "Enter a valid email address.", 400);
+      }
+      const ip = clientIp(req as any);
+      const db = await getDb();
+
+      const ipGate = await mongoRateLimit(db, `forgot-password:ip:${ip}`, 5, 900);
+      if (!ipGate.allowed) {
+        const mins = Math.max(1, Math.ceil(ipGate.retryAfterSec / 60));
+        return jsonError(res, `Too many reset requests — try again in ${mins} minute(s).`, 429);
+      }
+      const addressGate = await mongoRateLimit(db, `forgot-password:addr:${cleanEmail}`, 5, 3600);
+      if (!addressGate.allowed) {
+        return jsonError(res, "Too many reset requests for this address — try again later.", 429);
+      }
+
+      const usersCol = db.collection("users");
+      const account = await usersCol.findOne({ email: cleanEmail });
+
+      // Only email + password accounts can be reset — OAuth-only accounts
+      // have no password, and their identity is owned by the provider.
+      if (account && account.password) {
+        const { token, expiresAt } = await issueResetToken(db, account, ip);
+        // PUBLIC_SITE_URL is the ONLY source for the link host: deriving it
+        // from the request Host header would let an attacker poison the link.
+        const resetUrl = `${PUBLIC_SITE_URL.replace(/\/+$/, "")}/reset-password?token=${encodeURIComponent(token)}`;
+
+        if (isEmailConfigured()) {
+          const sent = await sendEmail({
+            to: account.email,
+            subject: "Reset your PlayBeat password",
+            html: passwordResetEmail(account.name || "customer", resetUrl, RESET_TOKEN_TTL_MINUTES),
+            text: `Reset your PlayBeat password (expires in ${RESET_TOKEN_TTL_MINUTES} minutes): ${resetUrl}`,
+          });
+          if (!sent.sent) {
+            // Honest fallback: the in-app alert below still carries the link.
+            console.warn("password reset email not sent:", sent.reason);
+          }
+        } else {
+          console.warn("password reset email skipped — RESEND_API_KEY is not configured");
+        }
+
+        try {
+          await db.collection("customer_notifications").insertOne({
+            userId: String(account._id),
+            type: "password_reset",
+            title: "Password reset requested",
+            body: `A password reset was requested for your account. The link is valid for ${RESET_TOKEN_TTL_MINUTES} minutes and can be used once.`,
+            actionUrl: resetUrl,
+            actionLabel: "Choose a new password",
+            read: false,
+            createdAt: new Date(),
+          });
+        } catch (err: any) {
+          console.error("password reset alert failed:", err?.message);
+        }
+
+        await writeAudit(db as any, {
+          actor: { email: account.email, name: account.name },
+          action: "auth.password_reset_requested",
+          targetType: "user",
+          targetId: String(account._id),
+          detail: `Reset link issued, expires ${expiresAt.toISOString()}`,
+          source: "system",
+        });
+      }
+
+      // Identical reply for every input — no account enumeration.
+      return jsonOk(res, {
+        success: true,
+        message:
+          "If an account exists for that email, a password reset link has been issued. Check your inbox and your PlayBeat account alerts.",
+      });
+    } catch (err: any) {
+      console.error("Forgot Password Error:", err);
+      return jsonError(res, "Could not process the reset request — please try again.", 500);
+    }
+  }
+
+  // ============ /api/auth/reset-password ============
+  // GET  → validate a token WITHOUT consuming it, so the reset page can tell
+  //        the customer whether the link is still usable.
+  // POST → redeem the token and set the new password.
+  if (route === "reset-password" && req.method === "GET") {
+    try {
+      const raw = String((req.query?.token || "") ?? "").trim();
+      if (!raw) return jsonError(res, "Reset token is missing.", 400);
+      const db = await getDb();
+      const lookup = await peekResetToken(db, raw);
+      if (lookup.ok !== true) {
+        return jsonOk(res, { success: true, valid: false, reason: lookup.reason });
+      }
+      return jsonOk(res, {
+        success: true,
+        valid: true,
+        expiresAt: lookup.doc.expiresAt,
+      });
+    } catch (err: any) {
+      console.error("Reset Password Check Error:", err);
+      return jsonError(res, "Could not validate the reset link — please try again.", 500);
+    }
+  }
+
+  if (route === "reset-password" && req.method === "POST") {
+    try {
+      const { token, password, confirmPassword } = req.body || {};
+      const raw = String(token || "").trim();
+      if (!raw) return jsonError(res, "Reset token is missing.", 400);
+      const newPassword = String(password || "");
+      if (newPassword.length < 8) {
+        return jsonError(res, "Password must be at least 8 characters long.", 400);
+      }
+      if (confirmPassword !== undefined && String(confirmPassword) !== newPassword) {
+        return jsonError(res, "Passwords do not match.", 400);
+      }
+      const ip = clientIp(req as any);
+      const db = await getDb();
+      const gate = await mongoRateLimit(db, `reset-password:${ip}`, 10, 900);
+      if (!gate.allowed) {
+        const mins = Math.max(1, Math.ceil(gate.retryAfterSec / 60));
+        return jsonError(res, `Too many attempts — try again in ${mins} minute(s).`, 429);
+      }
+
+      // consumeResetToken() is a conditional update — only one concurrent
+      // request can ever redeem a given token.
+      const lookup = await consumeResetToken(db, raw);
+      if (lookup.ok !== true) {
+        const reasons: Record<string, string> = {
+          malformed: "This reset link is not valid.",
+          not_found: "This reset link is not valid.",
+          expired: "This reset link has expired — please request a new one.",
+          used: "This reset link has already been used — please request a new one.",
+          revoked: "A newer reset link was issued for this account — please use the latest one.",
+        };
+        return jsonError(res, reasons[lookup.reason] || "This reset link is not valid.", 400);
+      }
+
+      const usersCol = db.collection("users");
+      const account = await usersCol.findOne({ _id: new ObjectId(String(lookup.doc.userId)) });
+      if (!account) return jsonError(res, "Account no longer exists.", 404);
+
+      const hashed = await hashPassword(newPassword);
+      // Bump the session epoch: every JWT issued before this reset stops
+      // working, so a stolen session cannot outlive the password change.
+      const newEpoch = Number(account.authVersion || 0) + 1;
+      await usersCol.updateOne(
+        { _id: account._id },
+        {
+          $set: {
+            password: hashed,
+            authVersion: newEpoch,
+            passwordChangedAt: new Date(),
+          },
+        }
+      );
+
+      await writeAudit(db as any, {
+        actor: { email: account.email, name: account.name },
+        action: "auth.password_reset_completed",
+        targetType: "user",
+        targetId: String(account._id),
+        detail: "Password reset via emailed link; previous sessions invalidated",
+        source: "system",
+      });
+
+      // Sign the customer in on the new epoch so they land straight back in
+      // their account with a valid session.
+      const sessionToken = signUserToken({
+        id: String(account._id),
+        email: account.email,
+        role: account.role || "user",
+        ver: newEpoch,
+      });
+      setCookie(res, "token", sessionToken, { maxAge: 30 * 24 * 60 * 60 });
+
+      return jsonOk(res, {
+        success: true,
+        message: "Your password has been updated — you are signed in.",
+        token: sessionToken,
+        user: {
+          id: String(account._id),
+          name: account.name,
+          email: account.email,
+          role: account.role || "user",
+        },
+      });
+    } catch (err: any) {
+      console.error("Reset Password Error:", err);
+      return jsonError(res, "Could not reset the password — please try again.", 500);
+    }
   }
 
   if (route === "admin/shared-pin" && req.method === "POST") {
@@ -730,6 +946,7 @@ export default async function handler(req: AuthenticatedRequest, res: VercelResp
           role: staffUser.role,
           authority: staffUser.authority || (staffUser.role === "admin" ? "admin" : "supervisor"),
           permissions: Array.isArray(staffUser.permissions) ? staffUser.permissions : [],
+          ver: Number(staffUser.authVersion || 0),
         });
         setCookie(res, "adminToken", staffToken, { maxAge: 7 * 24 * 60 * 60 });
         // Track last login (users doc + activity feed)
@@ -968,6 +1185,7 @@ export default async function handler(req: AuthenticatedRequest, res: VercelResp
             role: staffAdminUser.role,
             authority: staffAdminUser.authority || (staffAdminUser.role === "admin" ? "admin" : "supervisor"),
             permissions: Array.isArray(staffAdminUser.permissions) ? staffAdminUser.permissions : [],
+            ver: Number(staffAdminUser.authVersion || 0),
           });
         }
         try {
@@ -990,6 +1208,7 @@ export default async function handler(req: AuthenticatedRequest, res: VercelResp
         id: user._id.toString(),
         email: user.email,
         role: user.role || "user",
+        ver: Number(user.authVersion || 0),
       });
       if (isMobileFlow) {
         // Native app flow — hand the session JWT to the app via its deep
