@@ -69,7 +69,7 @@ interface MultipurposeCrmProps {
   seats: Seat[];
   currentUser: User | null;
   onSelectLead?: (lead: Lead) => void;
-  onNavigateToOutreach?: (lead: Lead) => void;
+  onNavigateToOutreach?: (lead?: Lead) => void;
 }
 
 export const MultipurposeCrmDashboard: React.FC<MultipurposeCrmProps> = ({
@@ -103,7 +103,9 @@ export const MultipurposeCrmDashboard: React.FC<MultipurposeCrmProps> = ({
   // Interactive Modals
   const [showInboxModal, setShowInboxModal] = useState<boolean>(false);
   const [selectedInboxContact, setSelectedInboxContact] = useState<{
+    id?: string;
     name: string;
+    company: string;
     email: string;
     avatar: string;
     lastMsg: string;
@@ -2045,8 +2047,17 @@ export const MultipurposeCrmDashboard: React.FC<MultipurposeCrmProps> = ({
                   <button
                     type="button"
                     onClick={() => {
+                      // Resolve the underlying lead so the outreach workspace can
+                      // pre-select the correct account (matches by id first,
+                      // then by company name for account-detail rows).
+                      const accountName = selectedAccountDetail.account || selectedAccountDetail.companyName;
+                      const matchedLead = leads.find(
+                        (l) =>
+                          (selectedAccountDetail.leadId && l.id === selectedAccountDetail.leadId) ||
+                          (accountName && l.companyName === accountName)
+                      );
                       setSelectedAccountDetail(null);
-                      onNavigateToOutreach();
+                      onNavigateToOutreach(matchedLead);
                     }}
                     className="px-3 py-2 rounded-xl bg-purple-600/10 hover:bg-purple-600/20 text-purple-600 dark:text-purple-400 border border-purple-500/20 text-xs font-bold cursor-pointer"
                   >

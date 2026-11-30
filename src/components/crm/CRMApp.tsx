@@ -6,7 +6,7 @@ import {
   Menu, X, ChevronLeft, PhoneIncoming, PhoneOutgoing, Zap, Plus, Minus,
   Mic, MicOff, Volume2, VolumeX, Pause, Square, Star, Clock, Send,
   Tag, MapPin, Mail, Globe, Briefcase, Target, StickyNote, TrendingUp, AlertCircle,
-  CheckCircle, ArrowLeft, ArrowRight, RotateCw
+  CheckCircle, ArrowLeft, ArrowRight, RotateCw, Check
 } from 'lucide-react'
 
 const API_BASE = (import.meta as any).env?.VITE_API_BASE || ''

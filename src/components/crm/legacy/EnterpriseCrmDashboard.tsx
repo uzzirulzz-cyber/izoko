@@ -66,7 +66,7 @@ interface EnterpriseCrmDashboardProps {
   seats: Seat[];
   currentUser: User | null;
   onSelectLead?: (lead: Lead) => void;
-  onNavigateToOutreach?: (lead: Lead) => void;
+  onNavigateToOutreach?: (lead?: Lead) => void;
 }
 
 export const EnterpriseCrmDashboard: React.FC<EnterpriseCrmDashboardProps> = ({

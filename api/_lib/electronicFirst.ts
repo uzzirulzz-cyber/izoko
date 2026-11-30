@@ -45,11 +45,16 @@ function asBool(value: unknown): boolean | null {
   return null;
 }
 
-function firstString(obj: any, keys: string[]): string {
+/**
+ * Return the first non-empty string value among `keys`.
+ * `max` caps the returned length — supplier payloads are untrusted, so a
+ * description must never be persisted at an unbounded size.
+ */
+function firstString(obj: any, keys: string[], max = 2000): string {
   for (const key of keys) {
     const value = obj?.[key];
-    if (typeof value === "string" && value.trim()) return value.trim();
-    if (typeof value === "number") return String(value);
+    if (typeof value === "string" && value.trim()) return value.trim().slice(0, max);
+    if (typeof value === "number") return String(value).slice(0, max);
   }
   return "";
 }

@@ -198,7 +198,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ currency = 'PKR' }) => {
         {/* ============ BUSINESS MODEL ============ */}
         <Section
           icon={<Store className="w-5 h-5 text-yellow-400" />}
-title="Our business model — what we sell and how we operate"
+          kicker="Business model"
+          title="Our business model — what we sell and how we operate"
         >
           <p>
             {REGISTERED_COMPANY} ("PlayBeat", "we", "us") operates{' '}
@@ -254,7 +255,8 @@ title="Our business model — what we sell and how we operate"
         {/* ============ CUSTOMER JOURNEY ============ */}
         <Section
           icon={<Timer className="w-5 h-5 text-yellow-400" />}
-title="The complete customer journey — from browsing to delivery"
+          kicker="Customer journey"
+          title="The complete customer journey — from browsing to delivery"
         >
           <p>
             The following is the exact sequence a customer follows when buying on PlayBeat Digital.
@@ -287,7 +289,8 @@ title="The complete customer journey — from browsing to delivery"
         {/* ============ PAYMENT GATEWAY USE CASE ============ */}
         <Section
           icon={<CreditCard className="w-5 h-5 text-yellow-400" />}
-title="How we use the payment gateway — intended use case"
+          kicker="Payment gateway"
+          title="How we use the payment gateway — intended use case"
         >
           <p>
             Our payment gateway is used for <span className="text-white font-semibold">
@@ -343,7 +346,8 @@ title="How we use the payment gateway — intended use case"
         {/* ============ PRICING & CURRENCY ============ */}
         <Section
           icon={<Banknote className="w-5 h-5 text-yellow-400" />}
-title="Pricing & currency — billed in PKR, viewable worldwide"
+          kicker="Pricing & currency"
+          title="Pricing & currency — billed in PKR, viewable worldwide"
         >
           <p>
             All products are priced and billed in{' '}
@@ -378,7 +382,8 @@ title="Pricing & currency — billed in PKR, viewable worldwide"
         {/* ============ OPERATIONS & COMPLIANCE ============ */}
         <Section
           icon={<Landmark className="w-5 h-5 text-yellow-400" />}
-title="Operations, fulfilment & compliance"
+          kicker="Operations & compliance"
+          title="Operations, fulfilment & compliance"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="p-4 rounded-2xl bg-[#060B1E] border border-slate-400/15 space-y-2">
