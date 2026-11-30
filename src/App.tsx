@@ -162,7 +162,7 @@ const AdSlot = lazy(() =>
 // Full-page Suspense fallback — same dark spinner language the admin console
 // already uses, so route loads look intentional and identical in style.
 const ROUTE_FALLBACK = (
-  <div className="min-h-screen flex items-center justify-center bg-[#07090E] text-zinc-300">
+  <div className="min-h-screen flex items-center justify-center bg-[var(--pb-canvas)] text-zinc-300">
     <div className="w-8 h-8 border-2 border-amber-400 border-t-transparent rounded-full animate-spin" />
   </div>
 )
@@ -2120,10 +2120,10 @@ export function App() {
   })
 
   return (
-    <div className="pb-store min-h-screen bg-[#070B12] text-[#F5F7FA] font-sans selection:bg-yellow-400 selection:text-slate-950 flex flex-col relative overflow-x-hidden">
+    <div className="pb-store min-h-screen bg-[var(--pb-canvas)] text-[#F5F7FA] font-sans selection:bg-yellow-400 selection:text-slate-950 flex flex-col relative overflow-x-hidden">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#091330] border border-yellow-400/50 shadow-2xl text-xs font-semibold text-white animate-in slide-in-from-bottom-5">
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-[var(--pb-accent)] border border-yellow-400/50 shadow-2xl text-xs font-semibold text-white animate-in slide-in-from-bottom-5">
           <div className="w-5 h-5 rounded-full bg-yellow-400/20 text-yellow-400 flex items-center justify-center">
             <CheckCircle className="w-3.5 h-3.5 stroke-[2.5]" />
           </div>
@@ -2136,7 +2136,7 @@ export function App() {
           ============================================ */}
       {route === 'admin' && adminAuthed && (
         <Suspense fallback={
-          <div className="min-h-screen flex items-center justify-center bg-[#07090E] text-zinc-300">
+          <div className="min-h-screen flex items-center justify-center bg-[var(--pb-canvas)] text-zinc-300">
             <div className="w-8 h-8 border-2 border-amber-400 border-t-transparent rounded-full animate-spin" />
           </div>
         }>
@@ -2181,7 +2181,7 @@ export function App() {
         // Verifying session, or showing the admin login landing page (design:
         // "PlayBeat Digital — Admin Login") — obtain username + password to enter
         adminChecking ? (
-          <div className="min-h-screen flex items-center justify-center bg-[#07090E] text-zinc-300">
+          <div className="min-h-screen flex items-center justify-center bg-[var(--pb-canvas)] text-zinc-300">
             <div className="flex flex-col items-center gap-3">
               <div className="w-8 h-8 border-2 border-amber-400 border-t-transparent rounded-full animate-spin" />
               <span className="text-xs font-mono">Verifying administrative session…</span>
@@ -2440,11 +2440,11 @@ export function App() {
 
       {/* COMPARE PAGE — dedicated projector comparison (not on main storefront) */}
       {route === 'compare' && (
-        <div className="pb-store min-h-screen bg-[#070B12] text-[#F5F7FA] font-sans">
+        <div className="pb-store min-h-screen bg-[var(--pb-canvas)] text-[#F5F7FA] font-sans">
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-10">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-2xl bg-[#0A122E] border border-cyan-400/30 flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-2xl bg-[var(--pb-card)] border border-cyan-400/30 flex items-center justify-center shrink-0">
                   <LayoutGrid className="w-5 h-5 text-cyan-400" />
                 </div>
                 <div>
@@ -2458,7 +2458,7 @@ export function App() {
               </div>
               <button
                 onClick={() => navigate('storefront')}
-                className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0A122E] border border-slate-400/20 text-xs font-semibold text-slate-200 hover:text-yellow-300 hover:border-yellow-400/40 transition"
+                className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--pb-card)] border border-slate-400/20 text-xs font-semibold text-slate-200 hover:text-yellow-300 hover:border-yellow-400/40 transition"
               >
                 <ArrowRight className="w-3.5 h-3.5 rotate-180" />
                 Back to Storefront
@@ -2492,7 +2492,7 @@ export function App() {
               duplicate (bridge state is synced from the same cmsSettings). */}
           {cmsSettings?.announcement?.enabled && cmsSettings.announcement.text && !isServicesSectionRoute && !(heroReplica && isStorefrontHome) && (
             <div
-              className="w-full bg-gradient-to-r from-amber-400/15 via-[#0A122E] to-amber-400/15 border-b border-amber-400/25 text-center py-2 px-4 cursor-pointer group"
+              className="w-full bg-gradient-to-r from-amber-400/15 via-[var(--pb-card)] to-amber-400/15 border-b border-amber-400/25 text-center py-2 px-4 cursor-pointer group"
               onClick={() => {
                 if (cmsSettings.announcement.link) {
                   window.location.href = cmsSettings.announcement.link
@@ -2661,7 +2661,7 @@ export function App() {
 
           {/* Popular Products Row (Matching Screenshot 3 & 2) */}
           {selectedCategory === 'all' && !searchQuery && (
-            <section id="popular-products-section" className="w-full py-8 bg-[#070B12]">
+            <section id="popular-products-section" className="w-full py-8 bg-[var(--pb-deep)]">
               <div className="max-w-[1600px] mx-auto px-4 sm:px-6">
                 <div className="flex items-center justify-between gap-4 mb-2">
                   <div>
@@ -2825,14 +2825,14 @@ export function App() {
                       : selectedCategory}
                   </h2>
                 </div>
-                <span className="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-semibold text-yellow-300 bg-[#0A122E] border border-yellow-400/25">
+                <span className="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-semibold text-yellow-300 bg-[var(--pb-card)] border border-yellow-400/25">
                   {filteredProducts.length} items
                 </span>
               </div>
 
               <div className="flex flex-wrap items-center gap-2.5 text-xs">
                 {/* Price Filter */}
-                <div className="flex items-center bg-[#0A122E] p-1 rounded-xl border border-slate-400/15">
+                <div className="flex items-center bg-[var(--pb-card)] p-1 rounded-xl border border-slate-400/15">
                   <button
                     onClick={() => setPriceFilter('all')}
                     className={`px-3 py-1.5 rounded-lg text-xs transition font-mono ${
@@ -2876,7 +2876,7 @@ export function App() {
                 </div>
 
                 {/* Sort Dropdown */}
-                <div className="flex items-center gap-1.5 bg-[#0A122E] px-3 py-1.5 rounded-xl border border-slate-400/15 text-slate-300">
+                <div className="flex items-center gap-1.5 bg-[var(--pb-card)] px-3 py-1.5 rounded-xl border border-slate-400/15 text-slate-300">
                   <ArrowUpDown className="w-3.5 h-3.5 text-yellow-400" />
                   <span className="text-slate-400 text-[11px] font-mono">Sort:</span>
                   <select
@@ -2885,11 +2885,11 @@ export function App() {
                     onChange={(e) => setSortBy(e.target.value as any)}
                     className="bg-transparent text-white text-xs font-mono focus:outline-none cursor-pointer pr-1"
                   >
-                    <option value="featured" className="bg-[#0A122E] text-white">Featured</option>
-                    <option value="price-low" className="bg-[#0A122E] text-white">Price: Low to High</option>
-                    <option value="price-high" className="bg-[#0A122E] text-white">Price: High to Low</option>
-                    <option value="rating" className="bg-[#0A122E] text-white">Top Rated</option>
-                    <option value="discount" className="bg-[#0A122E] text-white">Biggest Discount</option>
+                    <option value="featured" className="bg-[var(--pb-card)] text-white">Featured</option>
+                    <option value="price-low" className="bg-[var(--pb-card)] text-white">Price: Low to High</option>
+                    <option value="price-high" className="bg-[var(--pb-card)] text-white">Price: High to Low</option>
+                    <option value="rating" className="bg-[var(--pb-card)] text-white">Top Rated</option>
+                    <option value="discount" className="bg-[var(--pb-card)] text-white">Biggest Discount</option>
                   </select>
                 </div>
               </div>
@@ -2897,7 +2897,7 @@ export function App() {
 
             {/* Product Grid */}
             {filteredProducts.length === 0 ? (
-              <div className="py-16 text-center flex flex-col items-center justify-center rounded-[22px] bg-[#0A122E] border border-slate-400/15 p-8">
+              <div className="py-16 text-center flex flex-col items-center justify-center rounded-[22px] bg-[var(--pb-card)] border border-slate-400/15 p-8">
                 <Search className="w-10 h-10 text-slate-500 mb-3" />
                 <h3 className="text-base font-bold text-white mb-1">No matching items found</h3>
                 <p className="text-xs text-slate-400 max-w-sm mb-4 font-sans">

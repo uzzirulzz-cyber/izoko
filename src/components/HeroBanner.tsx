@@ -31,7 +31,7 @@ export const HeroBanner: React.FC<HeroBannerProps> = ({
   }
 
   return (
-    <section className="relative overflow-hidden bg-[#050814] border-b border-blue-500/10">
+    <section className="relative overflow-hidden bg-[var(--pb-deep)] border-b border-blue-500/10">
       {/* Deep blue glowing globe / network background — reference design */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-0 w-full h-full opacity-40" style={{ backgroundImage: 'radial-gradient(circle at 50% 0%, rgba(59,130,246,0.15), transparent 60%)' }} />

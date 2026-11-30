@@ -2,7 +2,7 @@ import React from 'react'
 import { HolographicGlobe } from './HolographicGlobe'
 
 export const NetflixArtwork: React.FC<{ className?: string }> = ({ className = 'w-full h-full' }) => (
-  <div className={`relative flex items-center justify-center bg-[#070D22] overflow-hidden ${className}`}>
+  <div className={`relative flex items-center justify-center bg-[var(--pb-surface)] overflow-hidden ${className}`}>
     {/* Blue/Cyan Electric Wave Matrix */}
     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(56,189,248,0.18)_0%,_transparent_70%)] pointer-events-none"></div>
     <svg className="absolute inset-0 w-full h-full opacity-35" viewBox="0 0 200 120" preserveAspectRatio="none">
@@ -22,7 +22,7 @@ export const NetflixArtwork: React.FC<{ className?: string }> = ({ className = '
 )
 
 export const PlayStationArtwork: React.FC<{ className?: string }> = ({ className = 'w-full h-full' }) => (
-  <div className={`relative flex items-center justify-center bg-[#060D26] overflow-hidden ${className}`}>
+  <div className={`relative flex items-center justify-center bg-[var(--pb-accent)] overflow-hidden ${className}`}>
     {/* Electric Blue Water Net */}
     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(37,99,235,0.25)_0%,_transparent_70%)] pointer-events-none"></div>
     <svg className="absolute inset-0 w-full h-full opacity-40" viewBox="0 0 200 120" preserveAspectRatio="none">
@@ -50,7 +50,7 @@ export const PlayStationArtwork: React.FC<{ className?: string }> = ({ className
 )
 
 export const SpotifyArtwork: React.FC<{ className?: string }> = ({ className = 'w-full h-full' }) => (
-  <div className={`relative flex items-center justify-center bg-[#05111B] overflow-hidden ${className}`}>
+  <div className={`relative flex items-center justify-center bg-[var(--pb-deep)] overflow-hidden ${className}`}>
     {/* Emerald Green Energy Waves */}
     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(29,185,84,0.22)_0%,_transparent_70%)] pointer-events-none"></div>
     <svg className="absolute inset-0 w-full h-full opacity-35" viewBox="0 0 200 120" preserveAspectRatio="none">
@@ -67,7 +67,7 @@ export const SpotifyArtwork: React.FC<{ className?: string }> = ({ className = '
 )
 
 export const DisneyArtwork: React.FC<{ className?: string }> = ({ className = 'w-full h-full' }) => (
-  <div className={`relative flex items-center justify-center bg-[#050C22] overflow-hidden ${className}`}>
+  <div className={`relative flex items-center justify-center bg-[var(--pb-deep)] overflow-hidden ${className}`}>
     {/* Blue Magic Energy Arc */}
     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(56,189,248,0.22)_0%,_transparent_70%)] pointer-events-none"></div>
     <svg className="absolute inset-0 w-full h-full opacity-40" viewBox="0 0 200 120" preserveAspectRatio="none">

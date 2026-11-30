@@ -106,10 +106,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       <div
         id={`product-card-${product.id}`}
         onClick={() => onQuickView(product)}
-        className={`relative flex flex-col h-full rounded-[22px] bg-gradient-to-b from-[#0C1428] to-[#0A101F] border border-blue-500/25 overflow-hidden transition-all duration-300 cursor-pointer group-hover:-translate-y-1 shadow-[0_0_0_1px_rgba(59,130,246,0.08),0_8px_28px_rgba(0,0,0,0.45)] p-3 ${catGlow}`}
+        className={`relative flex flex-col h-full rounded-[22px] bg-gradient-to-b from-[var(--pb-card)] to-[var(--pb-card)] border border-blue-500/25 overflow-hidden transition-all duration-300 cursor-pointer group-hover:-translate-y-1 shadow-[0_0_0_1px_rgba(59,130,246,0.08),0_8px_28px_rgba(0,0,0,0.45)] p-3 ${catGlow}`}
       >
         {/* Media */}
-        <div className="relative aspect-[16/10] sm:aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[#060D26]">
+        <div className="relative aspect-[16/10] sm:aspect-[4/3] w-full rounded-2xl overflow-hidden bg-[var(--pb-accent)]">
           <div className="relative w-full h-full overflow-hidden">
             {/* Perf (task §7): card grid renders the ≤600px thumbnail variant
                 when the asset has one — identical artwork, smaller transfer. */}
@@ -121,7 +121,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               className="w-full h-full object-cover object-center group-hover:scale-[1.06] transition-transform duration-700 ease-out"
             />
             {/* Premium scrim */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0A101F]/70 via-transparent to-transparent pointer-events-none"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-[var(--pb-card)]/70 via-transparent to-transparent pointer-events-none"></div>
           </div>
 
           {/* Discount badge */}
@@ -198,7 +198,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               <button
                 type="button"
                 onClick={(e) => { e.stopPropagation(); setVariantMenuOpen(!variantMenuOpen) }}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#0B1536] border border-amber-400/30 hover:border-amber-400/60 text-xs text-white font-mono transition"
+                className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[var(--pb-accent)] border border-amber-400/30 hover:border-amber-400/60 text-xs text-white font-mono transition"
               >
                 <span className="truncate text-left flex items-center gap-1.5">
                   <span className="text-[10px] text-amber-400 uppercase tracking-wider">{product.variantLabel || 'Option'}:</span>
@@ -214,7 +214,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     className="fixed inset-0 z-10"
                     onClick={(e) => { e.stopPropagation(); setVariantMenuOpen(false) }}
                   />
-                  <div className="absolute left-0 right-0 mt-1 z-20 max-h-56 overflow-y-auto rounded-xl bg-[#0B1536] border border-amber-400/40 shadow-2xl shadow-black/60 py-1 backdrop-blur-xl">
+                  <div className="absolute left-0 right-0 mt-1 z-20 max-h-56 overflow-y-auto rounded-xl bg-[var(--pb-accent)] border border-amber-400/40 shadow-2xl shadow-black/60 py-1 backdrop-blur-xl">
                     {product.variants!.map((v) => {
                       const isActive = selectedVariant?.id === v.id
                       const vDiscount = v.originalPrice && v.originalPrice > v.price

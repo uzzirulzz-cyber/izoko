@@ -39,7 +39,7 @@ export const BusinessProductsSection: React.FC<BusinessProductsSectionProps> = (
   return (
     <section
       id="business-products"
-      className="w-full py-12 bg-[#1A2129] border-y border-white/[0.06] relative overflow-hidden"
+      className="w-full py-12 bg-[var(--pb-canvas)] border-y border-white/[0.06] relative overflow-hidden"
     >
       {/* Ambient glow */}
       <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[300px] bg-blue-500/8 blur-[120px] rounded-full -z-10" />
@@ -75,7 +75,7 @@ export const BusinessProductsSection: React.FC<BusinessProductsSectionProps> = (
           {BUSINESS_BADGES.map((badge) => (
             <button
               key={badge.label}
-              className={`px-4 py-2 rounded-full text-xs font-semibold bg-[#060B1E] border border-slate-400/15 text-slate-300 hover:text-white hover:border-${badge.color}/50 transition-all`}
+              className={`px-4 py-2 rounded-full text-xs font-semibold bg-[var(--pb-surface)] border border-slate-400/15 text-slate-300 hover:text-white hover:border-${badge.color}/50 transition-all`}
             >
               {badge.label}
             </button>
@@ -87,10 +87,10 @@ export const BusinessProductsSection: React.FC<BusinessProductsSectionProps> = (
           {products.slice(0, 12).map((product) => (
             <div
               key={`biz-${product.id}`}
-              className="group relative rounded-xl bg-[#060B1E] border border-slate-400/15 overflow-hidden hover:border-amber-500/40 hover:shadow-[0_12px_40px_-12px_rgba(0,0,0,0.6)] transition-all cursor-pointer"
+              className="group relative rounded-xl bg-[var(--pb-surface)] border border-slate-400/15 overflow-hidden hover:border-amber-500/40 hover:shadow-[0_12px_40px_-12px_rgba(0,0,0,0.6)] transition-all cursor-pointer"
               onClick={() => onQuickView(product)}
             >
-              <div className="aspect-[4/5] bg-[#050814] relative overflow-hidden">
+              <div className="aspect-[4/5] bg-[var(--pb-deep)] relative overflow-hidden">
                 <img
                   src={product.image || '/playbeat-logo.png'}
                   alt={product.name}

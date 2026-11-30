@@ -43,7 +43,7 @@ export const ConsentBanner: React.FC = () => {
     <div
       role="dialog"
       aria-label="Cookie and tracking preferences"
-      className="fixed bottom-4 left-4 z-[70] max-w-[calc(100vw-2rem)] sm:max-w-sm rounded-2xl bg-[#0B1220]/95 backdrop-blur-xl border border-slate-400/20 shadow-2xl p-4 animate-in slide-in-from-bottom-3 fade-in duration-200"
+      className="fixed bottom-4 left-4 z-[70] max-w-[calc(100vw-2rem)] sm:max-w-sm rounded-2xl bg-[var(--pb-surface)]/95 backdrop-blur-xl border border-slate-400/20 shadow-2xl p-4 animate-in slide-in-from-bottom-3 fade-in duration-200"
     >
       <div className="flex items-start gap-3">
         <span className="shrink-0 w-9 h-9 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center">

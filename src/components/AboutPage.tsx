@@ -56,9 +56,9 @@ function Section({
   children: React.ReactNode
 }) {
   return (
-    <section className="rounded-3xl bg-[#0A122E]/70 border border-slate-400/15 p-6 sm:p-8 shadow-xl space-y-4">
+    <section className="rounded-3xl bg-[var(--pb-card)]/70 border border-slate-400/15 p-6 sm:p-8 shadow-xl space-y-4">
       <div className="flex items-start gap-3">
-        <span className="w-10 h-10 rounded-2xl bg-[#081028] border border-yellow-400/30 flex items-center justify-center shrink-0">
+        <span className="w-10 h-10 rounded-2xl bg-[var(--pb-card)] border border-yellow-400/30 flex items-center justify-center shrink-0">
           {icon}
         </span>
         <div>
@@ -125,7 +125,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ currency = 'PKR' }) => {
   ]
 
   return (
-    <div className="min-h-screen bg-[#050814] text-slate-100 font-sans">
+    <div className="min-h-screen bg-[var(--pb-canvas)] text-slate-100 font-sans">
       <div className="max-w-[980px] mx-auto px-4 sm:px-6 py-12 space-y-8">
         <button
           onClick={() => (window.location.href = '/')}
@@ -138,7 +138,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ currency = 'PKR' }) => {
         </button>
 
         {/* ============ HERO ============ */}
-        <div className="rounded-3xl bg-gradient-to-br from-[#0A122E] via-[#0C1430] to-[#0A122E] border border-yellow-400/25 p-7 sm:p-10 relative overflow-hidden">
+        <div className="rounded-3xl bg-gradient-to-br from-[var(--pb-card)] via-[var(--pb-accent)] to-[var(--pb-card)] border border-yellow-400/25 p-7 sm:p-10 relative overflow-hidden">
           <div
             className="pointer-events-none absolute -top-20 -right-16 w-72 h-72 rounded-full bg-yellow-500/[0.07] blur-3xl"
             aria-hidden="true"
@@ -158,7 +158,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ currency = 'PKR' }) => {
               partners can understand our operations with full transparency.
             </p>
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="p-4 rounded-2xl bg-[#060B1E]/80 border border-slate-400/15">
+              <div className="p-4 rounded-2xl bg-[var(--pb-surface)]/80 border border-slate-400/15">
                 <div className="flex items-center gap-2 mb-1.5">
                   <Building2 className="w-3.5 h-3.5 text-yellow-400" />
                   <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
@@ -170,7 +170,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ currency = 'PKR' }) => {
                   Private limited company registered in Pakistan
                 </p>
               </div>
-              <div className="p-4 rounded-2xl bg-[#060B1E]/80 border border-slate-400/15">
+              <div className="p-4 rounded-2xl bg-[var(--pb-surface)]/80 border border-slate-400/15">
                 <div className="flex items-center gap-2 mb-1.5">
                   <MapPin className="w-3.5 h-3.5 text-pink-400" />
                   <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
@@ -179,7 +179,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ currency = 'PKR' }) => {
                 </div>
                 <p className="text-[11px] text-slate-200 leading-relaxed">{REGISTERED_ADDRESS}</p>
               </div>
-              <div className="p-4 rounded-2xl bg-[#060B1E]/80 border border-slate-400/15">
+              <div className="p-4 rounded-2xl bg-[var(--pb-surface)]/80 border border-slate-400/15">
                 <div className="flex items-center gap-2 mb-1.5">
                   <Globe2 className="w-3.5 h-3.5 text-sky-400" />
                   <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
@@ -208,7 +208,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ currency = 'PKR' }) => {
             to consumers and small businesses:
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="p-4 rounded-2xl bg-[#060B1E] border border-slate-400/15 space-y-2">
+            <div className="p-4 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 space-y-2">
               <div className="flex items-center gap-2">
                 <Boxes className="w-4 h-4 text-yellow-400" />
                 <span className="text-xs font-bold text-white">1. Digital products (main line)</span>
@@ -222,7 +222,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ currency = 'PKR' }) => {
                 customer's account and email.
               </p>
             </div>
-            <div className="p-4 rounded-2xl bg-[#060B1E] border border-slate-400/15 space-y-2">
+            <div className="p-4 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 space-y-2">
               <div className="flex items-center gap-2">
                 <Package className="w-4 h-4 text-yellow-400" />
                 <span className="text-xs font-bold text-white">2. Hardware (secondary line)</span>
@@ -267,7 +267,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ currency = 'PKR' }) => {
             {journeySteps.map((s, i) => (
               <li
                 key={s.title}
-                className="flex gap-3.5 p-4 rounded-2xl bg-[#060B1E] border border-slate-400/15"
+                className="flex gap-3.5 p-4 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15"
               >
                 <span className="w-8 h-8 rounded-xl bg-yellow-400/10 border border-yellow-400/30 flex items-center justify-center shrink-0 text-yellow-300 font-mono font-bold text-xs">
                   {String(i + 1).padStart(2, '0')}
@@ -301,7 +301,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ currency = 'PKR' }) => {
             on this website.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="p-4 rounded-2xl bg-[#060B1E] border border-slate-400/15 space-y-2.5">
+            <div className="p-4 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 space-y-2.5">
               <div className="flex items-center gap-2">
                 <Banknote className="w-4 h-4 text-emerald-400" />
                 <span className="text-xs font-bold text-white">Payment methods offered</span>
@@ -317,7 +317,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ currency = 'PKR' }) => {
                 transactions are converted by the issuing bank at the bank's own rate.
               </p>
             </div>
-            <div className="p-4 rounded-2xl bg-[#060B1E] border border-slate-400/15 space-y-2.5">
+            <div className="p-4 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 space-y-2.5">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-sky-400" />
                 <span className="text-xs font-bold text-white">How the payment flow works</span>
@@ -370,7 +370,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ currency = 'PKR' }) => {
               (c) => (
                 <span
                   key={c}
-                  className="px-3 py-1.5 rounded-lg bg-[#060B1E] border border-slate-400/15 text-[10px] font-mono text-slate-300"
+                  className="px-3 py-1.5 rounded-lg bg-[var(--pb-surface)] border border-slate-400/15 text-[10px] font-mono text-slate-300"
                 >
                   {c}
                 </span>
@@ -386,7 +386,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ currency = 'PKR' }) => {
           title="Operations, fulfilment & compliance"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="p-4 rounded-2xl bg-[#060B1E] border border-slate-400/15 space-y-2">
+            <div className="p-4 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 space-y-2">
               <div className="flex items-center gap-2">
                 <Receipt className="w-4 h-4 text-yellow-400" />
                 <span className="text-xs font-bold text-white">Invoicing &amp; records</span>
@@ -398,7 +398,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ currency = 'PKR' }) => {
                 retained for audit and tax purposes in line with our Privacy Policy.
               </p>
             </div>
-            <div className="p-4 rounded-2xl bg-[#060B1E] border border-slate-400/15 space-y-2">
+            <div className="p-4 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 space-y-2">
               <div className="flex items-center gap-2">
                 <Truck className="w-4 h-4 text-sky-400" />
                 <span className="text-xs font-bold text-white">Delivery</span>
@@ -410,7 +410,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ currency = 'PKR' }) => {
                 Full details are in our Shipping &amp; Delivery Policy.
               </p>
             </div>
-            <div className="p-4 rounded-2xl bg-[#060B1E] border border-slate-400/15 space-y-2">
+            <div className="p-4 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 space-y-2">
               <div className="flex items-center gap-2">
                 <Lock className="w-4 h-4 text-violet-400" />
                 <span className="text-xs font-bold text-white">Data protection</span>
@@ -422,7 +422,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ currency = 'PKR' }) => {
                 Policy.
               </p>
             </div>
-            <div className="p-4 rounded-2xl bg-[#060B1E] border border-slate-400/15 space-y-2">
+            <div className="p-4 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 space-y-2">
               <div className="flex items-center gap-2">
                 <Headphones className="w-4 h-4 text-emerald-400" />
                 <span className="text-xs font-bold text-white">Support &amp; disputes</span>
@@ -437,7 +437,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ currency = 'PKR' }) => {
         </Section>
 
         {/* ============ POLICY LINKS ============ */}
-        <section className="rounded-3xl bg-[#0A122E]/70 border border-slate-400/15 p-6 sm:p-8 shadow-xl">
+        <section className="rounded-3xl bg-[var(--pb-card)]/70 border border-slate-400/15 p-6 sm:p-8 shadow-xl">
           <h2 className="text-lg sm:text-xl font-extrabold text-white tracking-tight flex items-center gap-3">
             <FileText className="w-5 h-5 text-yellow-400" />
             Our policies — all readable in full on this site
@@ -459,7 +459,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ currency = 'PKR' }) => {
               <a
                 key={b.href}
                 href={b.href}
-                className="group flex items-start gap-3 p-4 rounded-2xl bg-[#060B1E] border border-slate-400/15 hover:border-yellow-400/50 transition-all duration-300 hover:-translate-y-0.5"
+                className="group flex items-start gap-3 p-4 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 hover:border-yellow-400/50 transition-all duration-300 hover:-translate-y-0.5"
               >
                 <span className="w-9 h-9 rounded-xl bg-yellow-400/10 border border-yellow-400/25 flex items-center justify-center shrink-0 text-yellow-400 group-hover:scale-110 transition-transform">
                   {b.icon}
@@ -474,7 +474,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ currency = 'PKR' }) => {
         </section>
 
         {/* ============ CONTACT ============ */}
-        <section className="rounded-3xl bg-gradient-to-r from-[#0A122E]/95 via-[#0D1531] to-[#0A122E]/95 border border-yellow-400/25 p-6 sm:p-8">
+        <section className="rounded-3xl bg-gradient-to-r from-[var(--pb-card)]/95 via-[var(--pb-card)] to-[var(--pb-card)]/95 border border-yellow-400/25 p-6 sm:p-8">
           <h2 className="text-lg font-extrabold text-white tracking-tight flex items-center gap-2.5">
             <Headphones className="w-5 h-5 text-yellow-400" />
             Contact PlayBeat
@@ -485,7 +485,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ currency = 'PKR' }) => {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5">
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="group flex items-center gap-3 p-4 rounded-2xl bg-[#060B1E] border border-slate-400/15 hover:border-yellow-400/50 transition"
+              className="group flex items-center gap-3 p-4 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 hover:border-yellow-400/50 transition"
             >
               <span className="w-9 h-9 rounded-xl bg-yellow-500/15 border border-yellow-400/30 flex items-center justify-center shrink-0">
                 <Mail className="w-4 h-4 text-yellow-400" />
@@ -499,7 +499,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ currency = 'PKR' }) => {
             </a>
             <a
               href={`tel:${CONTACT_PHONE.replace(/\s/g, '')}`}
-              className="group flex items-center gap-3 p-4 rounded-2xl bg-[#060B1E] border border-slate-400/15 hover:border-sky-400/50 transition"
+              className="group flex items-center gap-3 p-4 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 hover:border-sky-400/50 transition"
             >
               <span className="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center shrink-0">
                 <Phone className="w-4 h-4 text-sky-400" />
@@ -515,7 +515,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ currency = 'PKR' }) => {
               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(REGISTERED_ADDRESS)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-3 p-4 rounded-2xl bg-[#060B1E] border border-slate-400/15 hover:border-pink-400/50 transition"
+              className="group flex items-center gap-3 p-4 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 hover:border-pink-400/50 transition"
             >
               <span className="w-9 h-9 rounded-xl bg-pink-500/15 border border-pink-400/30 flex items-center justify-center shrink-0">
                 <MapPin className="w-4 h-4 text-pink-400" />

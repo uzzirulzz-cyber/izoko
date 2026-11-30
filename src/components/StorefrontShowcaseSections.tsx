@@ -32,7 +32,7 @@ export const PremiumAccessBanner: React.FC<{ onCta?: () => void }> = ({ onCta })
 
   return (
     <section className="w-full py-8">
-      <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#0C1734] via-[#0A122E] to-[#081026] border border-blue-500/25 shadow-[0_0_45px_-10px_rgba(59,130,246,0.35)]">
+      <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[var(--pb-accent)] via-[var(--pb-card)] to-[var(--pb-card)] border border-blue-500/25 shadow-[0_0_45px_-10px_rgba(59,130,246,0.35)]">
         {/* ambient glows */}
         <div className="absolute -top-24 -right-16 w-[420px] h-[300px] bg-[radial-gradient(ellipse,_rgba(59,130,246,0.18)_0%,_transparent_65%)] blur-3xl pointer-events-none"></div>
         <div className="absolute -bottom-24 -left-10 w-[380px] h-[260px] bg-[radial-gradient(ellipse,_rgba(250,204,21,0.08)_0%,_transparent_65%)] blur-3xl pointer-events-none"></div>
@@ -90,7 +90,7 @@ const STATS = [
 export const StatsBar: React.FC = () => {
   return (
     <section className="w-full pb-8">
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-[#0C1734] to-[#0A122E] border border-blue-500/20 shadow-[0_0_35px_-12px_rgba(59,130,246,0.3)]">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-b from-[var(--pb-accent)] to-[var(--pb-card)] border border-blue-500/20 shadow-[0_0_35px_-12px_rgba(59,130,246,0.3)]">
         <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-white/[0.06]">
           {STATS.map((s) => (
             <div key={s.label} className="flex items-center justify-center gap-3.5 px-4 py-6">
@@ -153,7 +153,7 @@ export const WhyChoosePlayBeat: React.FC<{ onExploreCategories?: () => void }> =
           {WHY_TILES.map((t) => (
             <div
               key={t.title}
-              className="flex items-center gap-3.5 p-4 rounded-2xl bg-gradient-to-b from-[#0C1734]/90 to-[#0A122E]/90 border border-blue-500/20 hover:border-blue-400/45 transition-colors"
+              className="flex items-center gap-3.5 p-4 rounded-2xl bg-gradient-to-b from-[var(--pb-accent)]/90 to-[var(--pb-card)]/90 border border-blue-500/20 hover:border-blue-400/45 transition-colors"
             >
               <span className="w-11 h-11 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0">
                 <t.icon className="w-5 h-5 text-amber-400" />
@@ -174,7 +174,7 @@ export const WhyChoosePlayBeat: React.FC<{ onExploreCategories?: () => void }> =
 export const LevelUpCta: React.FC<{ onCta?: () => void }> = ({ onCta }) => {
   return (
     <section className="w-full py-8">
-      <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-r from-[#081026] via-[#0C1734] to-[#1A1038] border border-blue-500/25 shadow-[0_0_45px_-10px_rgba(99,102,241,0.35)]">
+      <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-r from-[var(--pb-card)] via-[var(--pb-accent)] to-[var(--pb-accent)] border border-blue-500/25 shadow-[0_0_45px_-10px_rgba(99,102,241,0.35)]">
         {/* purple / blue ambient glows (ref: gadget collage glow) */}
         <div className="absolute -top-20 right-0 w-[460px] h-[280px] bg-[radial-gradient(ellipse,_rgba(139,92,246,0.22)_0%,_transparent_65%)] blur-3xl pointer-events-none"></div>
         <div className="absolute -bottom-24 right-40 w-[420px] h-[240px] bg-[radial-gradient(ellipse,_rgba(59,130,246,0.18)_0%,_transparent_65%)] blur-3xl pointer-events-none"></div>

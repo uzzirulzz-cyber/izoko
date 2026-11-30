@@ -86,7 +86,7 @@ export const InvoicePage: React.FC<{
   }, [orderNumber])
 
   return (
-    <div className="pb-doc-root min-h-screen bg-[#050814] text-slate-100 font-sans pb-16">
+    <div className="pb-doc-root min-h-screen bg-[var(--pb-canvas)] text-slate-100 font-sans pb-16">
       {/* Toolbar (screen only) */}
       <div className="max-w-[860px] mx-auto px-4 pt-8 pb-4 flex items-center justify-between gap-3 no-print">
         <button
@@ -98,7 +98,7 @@ export const InvoicePage: React.FC<{
         <button
           onClick={() => window.print()}
           disabled={!invoice}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFC107] text-[#0b1020] text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#ffd54d] transition"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFC107] text-[var(--pb-surface)] text-xs font-bold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#ffd54d] transition"
         >
           <Printer className="w-4 h-4" /> Download PDF / Print
         </button>
@@ -118,7 +118,7 @@ export const InvoicePage: React.FC<{
           <p className="text-sm text-slate-400 mb-6">Invoices are private — only the order owner can open them.</p>
           <button
             onClick={onRequireAuth}
-            className="px-6 py-3 rounded-xl bg-[#FFC107] text-[#0b1020] text-sm font-bold hover:bg-[#ffd54d] transition"
+            className="px-6 py-3 rounded-xl bg-[#FFC107] text-[var(--pb-surface)] text-sm font-bold hover:bg-[#ffd54d] transition"
           >
             Sign In / Sign Up
           </button>
@@ -137,7 +137,7 @@ export const InvoicePage: React.FC<{
         <div className="max-w-[860px] mx-auto px-4">
           <div className="bg-white text-slate-900 rounded-2xl overflow-hidden shadow-2xl">
             {/* Branded header */}
-            <div className="bg-gradient-to-r from-[#0b1020] to-[#1a2340] px-8 py-7 flex flex-wrap items-start justify-between gap-4">
+            <div className="bg-gradient-to-r from-[var(--pb-surface)] to-[var(--pb-accent)] px-8 py-7 flex flex-wrap items-start justify-between gap-4">
               <div>
                 <div className="text-[#FFC107] font-extrabold text-2xl tracking-wide">
                   {invoice.brand?.name || 'PlayBeat Digital'}

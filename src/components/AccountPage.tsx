@@ -327,7 +327,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
   return (
     <div className="pcraft-root min-h-screen bg-[#F4F5F7] font-sans">
       {/* ===== Dark hero band with overlapping avatar (ProfileCraft signature) ===== */}
-      <div className="bg-[#17181C] pb-16 pt-8 px-4">
+      <div className="bg-[var(--pb-deep)] pb-16 pt-8 px-4">
         <div className="max-w-2xl mx-auto" />
       </div>
 
@@ -342,7 +342,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               <User className="w-3.5 h-3.5 text-slate-500" />
             </div>
           </div>
-          <h1 className="mt-3 text-xl font-extrabold text-[#17181C] tracking-tight">{user.name}</h1>
+          <h1 className="mt-3 text-xl font-extrabold text-[var(--pb-deep)] tracking-tight">{user.name}</h1>
           <p className="text-[13px] text-slate-500 mt-0.5">{user.email}</p>
           <button
             onClick={onLogout}
@@ -355,7 +355,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
         {/* ===== Profile Details — set & add after signing up ===== */}
         <div className="mt-7 rounded-2xl bg-white border border-slate-200/80 shadow-[0_1px_2px_rgba(16,24,40,0.04)] overflow-hidden">
           <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
-            <h2 className="text-sm font-bold text-[#17181C] flex items-center gap-2">
+            <h2 className="text-sm font-bold text-[var(--pb-deep)] flex items-center gap-2">
               <User className="w-4 h-4 text-blue-600" /> Profile Details
             </h2>
             {!editing && (
@@ -413,7 +413,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   maxLength={80}
                   placeholder="Your name"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-[#17181C] outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-[var(--pb-deep)] outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition"
                 />
               </div>
               <div>
@@ -426,7 +426,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   maxLength={24}
                   placeholder="+92 3XX XXXXXXX"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-[#17181C] outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-[var(--pb-deep)] outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition"
                 />
               </div>
               <div>
@@ -437,7 +437,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   onChange={(e) => setForm({ ...form, city: e.target.value })}
                   maxLength={80}
                   placeholder="Karachi, Lahore, Islamabad…"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-[#17181C] outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-[var(--pb-deep)] outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition"
                 />
               </div>
               <div>
@@ -449,14 +449,14 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   onChange={(e) => setForm({ ...form, address: e.target.value })}
                   maxLength={240}
                   placeholder="Street, area, landmark…"
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-[#17181C] outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition resize-none"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-[13px] font-medium text-[var(--pb-deep)] outline-none focus:border-blue-400 focus:ring-2 focus:ring-blue-100 transition resize-none"
                 />
               </div>
               <div className="flex items-center gap-2 pt-1">
                 <button
                   onClick={saveProfile}
                   disabled={saving}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#17181C] text-white text-xs font-bold hover:bg-black disabled:opacity-60 transition"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--pb-deep)] text-white text-xs font-bold hover:bg-black disabled:opacity-60 transition"
                 >
                   {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
                   Save profile
@@ -487,7 +487,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   <div className="min-w-0 flex-1">
                     <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{r.label}</div>
                     {r.value ? (
-                      <div className="text-[13px] font-semibold text-[#17181C] break-words">{r.value}</div>
+                      <div className="text-[13px] font-semibold text-[var(--pb-deep)] break-words">{r.value}</div>
                     ) : (
                       <div className="text-[12px] italic text-slate-400">Not added yet</div>
                     )}
@@ -501,7 +501,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
         {/* ===== Stats ===== */}
         <div className="grid grid-cols-3 gap-3 mt-7">
           <div className="rounded-2xl bg-white border border-slate-200/80 shadow-[0_1px_2px_rgba(16,24,40,0.04)] px-3 py-4 text-center">
-            <div className="text-2xl font-extrabold text-[#17181C]">{orders.length}</div>
+            <div className="text-2xl font-extrabold text-[var(--pb-deep)]">{orders.length}</div>
             <div className="text-[11px] font-medium text-slate-500 mt-1">Orders</div>
           </div>
           <div className="rounded-2xl bg-white border border-slate-200/80 shadow-[0_1px_2px_rgba(16,24,40,0.04)] px-3 py-4 text-center">
@@ -509,7 +509,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
             <div className="text-[11px] font-medium text-slate-500 mt-1">Paid</div>
           </div>
           <div className="rounded-2xl bg-white border border-slate-200/80 shadow-[0_1px_2px_rgba(16,24,40,0.04)] px-3 py-4 text-center">
-            <div className="text-xl sm:text-2xl font-extrabold text-[#17181C] leading-8">{fmtPrice(totalSpent)}</div>
+            <div className="text-xl sm:text-2xl font-extrabold text-[var(--pb-deep)] leading-8">{fmtPrice(totalSpent)}</div>
             <div className="text-[11px] font-medium text-slate-500 mt-1">Total Spent</div>
           </div>
         </div>
@@ -517,7 +517,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
         {/* ===== Orders ===== */}
         <div className="mt-4 rounded-2xl bg-white border border-slate-200/80 shadow-[0_1px_2px_rgba(16,24,40,0.04)] overflow-hidden">
           <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-            <h2 className="text-sm font-bold text-[#17181C] flex items-center gap-2">
+            <h2 className="text-sm font-bold text-[var(--pb-deep)] flex items-center gap-2">
               <Package className="w-4 h-4 text-blue-600" /> My Orders
             </h2>
             <button
@@ -545,7 +545,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               </p>
               <button
                 onClick={() => onNavigate('/streaming')}
-                className="px-4 py-2 rounded-xl bg-[#17181C] text-white text-xs font-bold inline-flex items-center gap-1.5 hover:bg-black transition"
+                className="px-4 py-2 rounded-xl bg-[var(--pb-deep)] text-white text-xs font-bold inline-flex items-center gap-1.5 hover:bg-black transition"
               >
                 Browse Products <ArrowRight className="w-3.5 h-3.5" />
               </button>
@@ -561,13 +561,13 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                   <div key={o.orderNumber} className="px-5 py-4 space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5 min-w-0">
-                        <span className="text-[13px] font-bold text-[#17181C] font-mono truncate">{o.orderNumber}</span>
+                        <span className="text-[13px] font-bold text-[var(--pb-deep)] font-mono truncate">{o.orderNumber}</span>
                         <button onClick={() => copy(o.orderNumber)} className="text-slate-300 hover:text-slate-500 transition" title="Copy">
                           {copied === o.orderNumber ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                         </button>
                         <span className={`px-2 py-0.5 rounded-full border text-[10px] font-semibold tracking-wide ${chip.cls}`}>{chip.label}</span>
                       </div>
-                      <span className="text-[13px] font-bold text-[#17181C]">{fmtPrice(o.totalAmount, o.currency)}</span>
+                      <span className="text-[13px] font-bold text-[var(--pb-deep)]">{fmtPrice(o.totalAmount, o.currency)}</span>
                     </div>
                     <div className="text-[11px] text-slate-400 flex flex-wrap gap-x-3">
                       <span>{new Date(o.createdAt).toLocaleString('en', { dateStyle: 'medium', timeStyle: 'short' })}</span>
@@ -603,7 +603,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
         {/* ===== My Service Requests (Business Solutions) ===== */}
         <div className="mt-4 rounded-2xl bg-white border border-slate-200/80 shadow-[0_1px_2px_rgba(16,24,40,0.04)] overflow-hidden">
           <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-            <h2 className="text-sm font-bold text-[#17181C] flex items-center gap-2">
+            <h2 className="text-sm font-bold text-[var(--pb-deep)] flex items-center gap-2">
               <Briefcase className="w-4 h-4 text-sky-600" /> My Service Requests
             </h2>
             <button
@@ -642,7 +642,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               {svcRequests.map((r) => (
                 <div key={r.requestId} className="px-5 py-3 flex items-center justify-between gap-3 text-xs">
                   <div className="min-w-0">
-                    <span className="font-mono font-semibold text-[#17181C]">{r.requestId}</span>
+                    <span className="font-mono font-semibold text-[var(--pb-deep)]">{r.requestId}</span>
                     <span className="text-slate-400 ml-2">· {r.service}</span>
                     <div className="text-slate-400 mt-0.5">
                       {r.createdAt ? new Date(r.createdAt).toLocaleDateString('en', { dateStyle: 'medium' }) : ''}
@@ -676,7 +676,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
         {paidOrders.length > 0 && (
           <div className="mt-4 rounded-2xl bg-white border border-slate-200/80 shadow-[0_1px_2px_rgba(16,24,40,0.04)] overflow-hidden">
             <div className="px-5 py-4 border-b border-slate-100">
-              <h2 className="text-sm font-bold text-[#17181C] flex items-center gap-2">
+              <h2 className="text-sm font-bold text-[var(--pb-deep)] flex items-center gap-2">
                 <CreditCard className="w-4 h-4 text-blue-600" /> Payment History
               </h2>
             </div>
@@ -684,7 +684,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
               {paidOrders.map((o) => (
                 <div key={o.orderNumber} className="px-5 py-3 flex items-center justify-between text-xs">
                   <div className="min-w-0">
-                    <span className="font-mono font-semibold text-[#17181C]">{o.orderNumber}</span>
+                    <span className="font-mono font-semibold text-[var(--pb-deep)]">{o.orderNumber}</span>
                     <span className="text-slate-400 ml-2">· {o.paymentMethod || 'Rapid Gateway'}</span>
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
@@ -709,7 +709,7 @@ export const AccountPage: React.FC<AccountPageProps> = ({
                 className="w-full px-5 py-3.5 flex items-center gap-3 text-left hover:bg-slate-50 transition"
               >
                 <span className="text-slate-700">{m.icon}</span>
-                <span className="text-[13px] font-semibold text-[#17181C] flex-1">{m.label}</span>
+                <span className="text-[13px] font-semibold text-[var(--pb-deep)] flex-1">{m.label}</span>
                 <span className="text-xs font-semibold text-blue-600">{m.value}</span>
                 <ChevronRight className="w-4 h-4 text-slate-300" />
               </button>

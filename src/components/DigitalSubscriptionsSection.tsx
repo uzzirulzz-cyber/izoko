@@ -39,7 +39,7 @@ export const DigitalSubscriptionsSection: React.FC<DigitalSubscriptionsSectionPr
   return (
     <section
       id="digital-subscriptions"
-      className="w-full py-12 bg-[#0A122E] border-y border-white/[0.04]"
+      className="w-full py-12 bg-[var(--pb-card)] border-y border-white/[0.04]"
     >
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
@@ -75,7 +75,7 @@ export const DigitalSubscriptionsSection: React.FC<DigitalSubscriptionsSectionPr
               onClick={() => {
                 // Navigate handled by parent via onViewAll or category filter
               }}
-              className="px-4 py-2 rounded-full text-xs font-semibold bg-[#060B1E] border border-slate-400/15 text-slate-300 hover:text-white hover:border-blue-500/50 transition-all"
+              className="px-4 py-2 rounded-full text-xs font-semibold bg-[var(--pb-surface)] border border-slate-400/15 text-slate-300 hover:text-white hover:border-blue-500/50 transition-all"
             >
               {cat.icon} {cat.label}
             </button>
@@ -87,10 +87,10 @@ export const DigitalSubscriptionsSection: React.FC<DigitalSubscriptionsSectionPr
           {products.slice(0, 12).map((product) => (
             <div
               key={`sub-${product.id}`}
-              className="group relative rounded-xl bg-[#060B1E] border border-slate-400/15 overflow-hidden hover:border-blue-500/40 hover:shadow-[0_12px_40px_-12px_rgba(0,0,0,0.6)] transition-all cursor-pointer"
+              className="group relative rounded-xl bg-[var(--pb-surface)] border border-slate-400/15 overflow-hidden hover:border-blue-500/40 hover:shadow-[0_12px_40px_-12px_rgba(0,0,0,0.6)] transition-all cursor-pointer"
               onClick={() => onQuickView(product)}
             >
-              <div className="aspect-[4/5] bg-[#050814] relative overflow-hidden">
+              <div className="aspect-[4/5] bg-[var(--pb-deep)] relative overflow-hidden">
                 <img
                   src={product.image || '/playbeat-logo.png'}
                   alt={product.name}
@@ -142,7 +142,7 @@ export const DigitalSubscriptionsSection: React.FC<DigitalSubscriptionsSectionPr
             { icon: RefreshCw, label: 'Auto-renewal options' },
             { icon: Users, label: 'Family plans available' },
           ].map((item, i) => (
-            <div key={i} className="flex items-center gap-2.5 p-3 rounded-xl bg-[#060B1E] border border-slate-400/10">
+            <div key={i} className="flex items-center gap-2.5 p-3 rounded-xl bg-[var(--pb-surface)] border border-slate-400/10">
               <item.icon className="w-4 h-4 text-blue-400 shrink-0" />
               <span className="text-sm text-slate-300 font-medium">{item.label}</span>
             </div>

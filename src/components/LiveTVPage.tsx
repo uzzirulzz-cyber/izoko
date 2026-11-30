@@ -64,9 +64,9 @@ export const LiveTVPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#070B12] text-[#F5F7FA] font-sans flex flex-col">
+    <div className="min-h-screen bg-[var(--pb-canvas)] text-[#F5F7FA] font-sans flex flex-col">
       {/* Header */}
-      <header className="border-b border-white/[0.06] bg-[#070B12]/80 backdrop-blur sticky top-0 z-40">
+      <header className="border-b border-white/[0.06] bg-[var(--pb-deep)]/80 backdrop-blur sticky top-0 z-40">
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3 cursor-pointer" onClick={() => window.history.back()}>
             <ArrowRight className="w-5 h-5 rotate-180 text-slate-400" />
@@ -79,7 +79,7 @@ export const LiveTVPage: React.FC = () => {
             <h1 className="font-bold text-lg text-white tracking-tight">PlayBeat Live TV</h1>
           </div>
           <div className="flex items-center gap-3">
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0A122E] border border-slate-400/15 text-xs font-medium text-slate-300">
+            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--pb-card)] border border-slate-400/15 text-xs font-medium text-slate-300">
               <Users className="w-3 h-3 text-slate-500" />
               <span>7,985+ channels live</span>
             </div>
@@ -108,10 +108,10 @@ export const LiveTVPage: React.FC = () => {
             {MOCK_CHANNELS.slice(0, 6).map((ch) => (
               <div
                 key={ch.id}
-                className="group rounded-xl bg-[#0A122E] border border-slate-400/15 overflow-hidden hover:border-amber-500/40 transition-all cursor-pointer"
+                className="group rounded-xl bg-[var(--pb-card)] border border-slate-400/15 overflow-hidden hover:border-amber-500/40 transition-all cursor-pointer"
                 onClick={() => handleWatch(ch)}
               >
-                <div className="aspect-video bg-[#060B1E] relative overflow-hidden">
+                <div className="aspect-video bg-[var(--pb-surface)] relative overflow-hidden">
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                     <div className="w-12 h-12 rounded-full bg-black/60 backdrop-blur-sm flex items-center justify-center text-amber-400 shadow-lg">
                       <Play className="w-5 h-5 ml-0.5" />
@@ -156,7 +156,7 @@ export const LiveTVPage: React.FC = () => {
                 className={`px-5 py-2.5 rounded-xl text-sm font-medium transition-all border ${
                   selectedCategory === cat.id
                     ? 'bg-amber-500/10 border-amber-500/30 text-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.2)]'
-                    : 'bg-[#0A122E] border-slate-400/15 text-slate-400 hover:border-slate-400/30 hover:text-slate-200'
+                    : 'bg-[var(--pb-card)] border-slate-400/15 text-slate-400 hover:border-slate-400/30 hover:text-slate-200'
                 }`}
               >
                 {cat.label}
@@ -180,14 +180,14 @@ export const LiveTVPage: React.FC = () => {
                 placeholder="Search channels…"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="px-4 py-2 rounded-xl bg-[#0A122E] border border-slate-400/15 text-sm text-white placeholder-slate-500 focus:border-blue-500/50 focus:outline-none transition-all w-full sm:w-64"
+                className="px-4 py-2 rounded-xl bg-[var(--pb-card)] border border-slate-400/15 text-sm text-white placeholder-slate-500 focus:border-blue-500/50 focus:outline-none transition-all w-full sm:w-64"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-7 gap-4">
             {filteredChannels.length === 0 ? (
-              <div className="col-span-full py-20 text-center rounded-2xl bg-[#0A122E] border border-slate-400/10">
+              <div className="col-span-full py-20 text-center rounded-2xl bg-[var(--pb-card)] border border-slate-400/10">
                 <ShieldCheck className="w-12 h-12 text-slate-600 mx-auto mb-4" />
                 <h3 className="text-lg font-bold text-white mb-2">No channels found</h3>
                 <p className="text-sm text-slate-400">Try adjusting your search or category filter</p>
@@ -196,10 +196,10 @@ export const LiveTVPage: React.FC = () => {
               filteredChannels.map((ch) => (
                 <div
                   key={ch.id}
-                  className="group rounded-xl bg-[#0A122E] border border-slate-400/15 overflow-hidden hover:border-amber-500/40 transition-all cursor-pointer"
+                  className="group rounded-xl bg-[var(--pb-card)] border border-slate-400/15 overflow-hidden hover:border-amber-500/40 transition-all cursor-pointer"
                   onClick={() => handleWatch(ch)}
                 >
-                  <div className="aspect-video bg-[#060B1E] relative overflow-hidden">
+                  <div className="aspect-video bg-[var(--pb-surface)] relative overflow-hidden">
                     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                       <div className="w-10 h-10 rounded-full bg-black/60 backdrop-blur-sm flex items-center justify-center text-amber-400 shadow-lg">
                         <Play className="w-4 h-4 ml-0.5" />
@@ -229,8 +229,8 @@ export const LiveTVPage: React.FC = () => {
 
         {/* Now Playing Bar (sticky bottom) */}
         {nowPlaying && (
-          <div className="fixed bottom-0 left-0 right-20 sm:right-0 bg-[#0A122E] border-t border-white/[0.08] backdrop-blur-md z-50 flex items-center gap-4 px-6 py-4 shadow-[0_-20px_40px_-10px_rgba(0,0,0,0.8)]">
-            <div className="w-12 h-12 rounded-lg bg-[#060B1E] border border-slate-400/20 flex items-center justify-center overflow-hidden">
+          <div className="fixed bottom-0 left-0 right-20 sm:right-0 bg-[var(--pb-card)] border-t border-white/[0.08] backdrop-blur-md z-50 flex items-center gap-4 px-6 py-4 shadow-[0_-20px_40px_-10px_rgba(0,0,0,0.8)]">
+            <div className="w-12 h-12 rounded-lg bg-[var(--pb-surface)] border border-slate-400/20 flex items-center justify-center overflow-hidden">
               <Play className="w-5 h-5 text-amber-400 ml-0.5" />
             </div>
             <div className="flex-1 min-w-0">

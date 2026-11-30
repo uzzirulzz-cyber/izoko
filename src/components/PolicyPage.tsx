@@ -348,7 +348,7 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({ type, contact }) => {
   }
 
   return (
-    <div className="min-h-screen bg-[#050814] text-slate-100 font-sans">
+    <div className="min-h-screen bg-[var(--pb-canvas)] text-slate-100 font-sans">
       <div className="max-w-[860px] mx-auto px-4 sm:px-6 py-12">
         <button
           onClick={() => (window.location.href = '/storefront')}
@@ -359,7 +359,7 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({ type, contact }) => {
         </button>
 
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-11 h-11 rounded-2xl bg-[#0A122E] border border-yellow-400/30 flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-[var(--pb-card)] border border-yellow-400/30 flex items-center justify-center shrink-0">
             {meta.icon}
           </div>
           <div>
@@ -368,22 +368,22 @@ export const PolicyPage: React.FC<PolicyPageProps> = ({ type, contact }) => {
           </div>
         </div>
 
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#081028] border border-slate-400/20 text-[10px] font-mono text-slate-400 mt-3 mb-8">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--pb-card)] border border-slate-400/20 text-[10px] font-mono text-slate-400 mt-3 mb-8">
           PlayBeat Digital Pvt Ltd · Version {meta.updated}
         </div>
 
-        <div className="rounded-3xl bg-[#0A122E]/70 border border-slate-400/15 p-6 sm:p-9 space-y-6 shadow-xl">
+        <div className="rounded-3xl bg-[var(--pb-card)]/70 border border-slate-400/15 p-6 sm:p-9 space-y-6 shadow-xl">
           {body[type]}
         </div>
 
         <div className="mt-8 flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-400">
           <span className="text-slate-500 mr-1">Related:</span>
-          <a href="/privacy" className="px-3 py-1.5 rounded-lg bg-[#0A122E] border border-slate-400/15 hover:border-yellow-400/40 hover:text-yellow-300 transition">Privacy Policy</a>
-          <a href="/terms" className="px-3 py-1.5 rounded-lg bg-[#0A122E] border border-slate-400/15 hover:border-yellow-400/40 hover:text-yellow-300 transition">Terms &amp; Conditions</a>
-          <a href="/refund-policy" className="px-3 py-1.5 rounded-lg bg-[#0A122E] border border-slate-400/15 hover:border-yellow-400/40 hover:text-yellow-300 transition">Refund Policy</a>
-          <a href="/shipping-policy" className="px-3 py-1.5 rounded-lg bg-[#0A122E] border border-slate-400/15 hover:border-yellow-400/40 hover:text-yellow-300 transition">Shipping Policy</a>
-          <a href="/about" className="px-3 py-1.5 rounded-lg bg-[#0A122E] border border-yellow-400/30 text-yellow-300 hover:border-yellow-400/60 transition">About &amp; Business Model</a>
-          <a href="/contact" className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0A122E] border border-slate-400/15 hover:border-yellow-400/40 hover:text-yellow-300 transition">
+          <a href="/privacy" className="px-3 py-1.5 rounded-lg bg-[var(--pb-card)] border border-slate-400/15 hover:border-yellow-400/40 hover:text-yellow-300 transition">Privacy Policy</a>
+          <a href="/terms" className="px-3 py-1.5 rounded-lg bg-[var(--pb-card)] border border-slate-400/15 hover:border-yellow-400/40 hover:text-yellow-300 transition">Terms &amp; Conditions</a>
+          <a href="/refund-policy" className="px-3 py-1.5 rounded-lg bg-[var(--pb-card)] border border-slate-400/15 hover:border-yellow-400/40 hover:text-yellow-300 transition">Refund Policy</a>
+          <a href="/shipping-policy" className="px-3 py-1.5 rounded-lg bg-[var(--pb-card)] border border-slate-400/15 hover:border-yellow-400/40 hover:text-yellow-300 transition">Shipping Policy</a>
+          <a href="/about" className="px-3 py-1.5 rounded-lg bg-[var(--pb-card)] border border-yellow-400/30 text-yellow-300 hover:border-yellow-400/60 transition">About &amp; Business Model</a>
+          <a href="/contact" className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[var(--pb-card)] border border-slate-400/15 hover:border-yellow-400/40 hover:text-yellow-300 transition">
             <Mail className="w-3 h-3" /> Contact
           </a>
         </div>

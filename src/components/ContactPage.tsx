@@ -92,7 +92,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ contact, social }) => 
   }
 
   return (
-    <div className="min-h-screen bg-[#050814] text-slate-100 font-sans">
+    <div className="min-h-screen bg-[var(--pb-canvas)] text-slate-100 font-sans">
       <div className="max-w-[1100px] mx-auto px-4 sm:px-6 py-12">
         <button
           onClick={() => (window.location.href = '/storefront')}
@@ -104,7 +104,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ contact, social }) => 
 
         {/* Header */}
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-11 h-11 rounded-2xl bg-[#0A122E] border border-yellow-400/30 flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-[var(--pb-card)] border border-yellow-400/30 flex items-center justify-center shrink-0">
             <MessageSquare className="w-5 h-5 text-yellow-400" />
           </div>
           <div>
@@ -119,7 +119,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ contact, social }) => 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-8 mb-4">
           <a
             href={`mailto:${email}`}
-            className="group flex flex-col gap-2 p-4 rounded-2xl bg-[#0A122E] border border-slate-400/15 hover:border-yellow-400/50 transition"
+            className="group flex flex-col gap-2 p-4 rounded-2xl bg-[var(--pb-card)] border border-slate-400/15 hover:border-yellow-400/50 transition"
           >
             <Mail className="w-5 h-5 text-yellow-400" />
             <div>
@@ -131,7 +131,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ contact, social }) => 
             href={waLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-col gap-2 p-4 rounded-2xl bg-[#0A122E] border border-slate-400/15 hover:border-emerald-400/50 transition"
+            className="group flex flex-col gap-2 p-4 rounded-2xl bg-[var(--pb-card)] border border-slate-400/15 hover:border-emerald-400/50 transition"
           >
             <Phone className="w-5 h-5 text-emerald-400" />
             <div>
@@ -141,7 +141,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ contact, social }) => 
           </a>
           <a
             href={`tel:${phone.replace(/\s/g, '')}`}
-            className="group flex flex-col gap-2 p-4 rounded-2xl bg-[#0A122E] border border-slate-400/15 hover:border-sky-400/50 transition"
+            className="group flex flex-col gap-2 p-4 rounded-2xl bg-[var(--pb-card)] border border-slate-400/15 hover:border-sky-400/50 transition"
           >
             <Phone className="w-5 h-5 text-sky-400" />
             <div>
@@ -153,7 +153,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ contact, social }) => 
             href={mapLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-col gap-2 p-4 rounded-2xl bg-[#0A122E] border border-slate-400/15 hover:border-pink-400/50 transition"
+            className="group flex flex-col gap-2 p-4 rounded-2xl bg-[var(--pb-card)] border border-slate-400/15 hover:border-pink-400/50 transition"
           >
             <MapPin className="w-5 h-5 text-pink-400" />
             <div>
@@ -168,7 +168,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ contact, social }) => 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
           {/* Address & info panel */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="rounded-3xl bg-[#0A122E]/70 border border-slate-400/15 p-6 space-y-5 shadow-xl">
+            <div className="rounded-3xl bg-[var(--pb-card)]/70 border border-slate-400/15 p-6 space-y-5 shadow-xl">
               <div className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-yellow-400 mt-0.5 shrink-0" />
                 <div>
@@ -197,7 +197,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ contact, social }) => 
                         href={`https://wa.me/${l.num}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[#060B1E] border border-slate-400/15 hover:border-emerald-400/40 text-[10px] transition group"
+                        className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[var(--pb-surface)] border border-slate-400/15 hover:border-emerald-400/40 text-[10px] transition group"
                       >
                         <span className="text-slate-400">{l.label}</span>
                         <span className="font-mono font-bold text-emerald-300 group-hover:text-emerald-200">{l.pretty}</span>
@@ -242,22 +242,22 @@ export const ContactPage: React.FC<ContactPageProps> = ({ contact, social }) => 
                 <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-2">Follow PlayBeat</div>
                 <div className="flex flex-wrap gap-2">
                   {social?.instagram && (
-                    <a href={social.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#060B1E] border border-slate-400/15 hover:border-pink-400/40 text-[10px] font-semibold text-slate-300 hover:text-pink-300 transition">
+                    <a href={social.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--pb-surface)] border border-slate-400/15 hover:border-pink-400/40 text-[10px] font-semibold text-slate-300 hover:text-pink-300 transition">
                       <Instagram className="w-3 h-3 text-pink-400" /> Instagram
                     </a>
                   )}
                   {social?.facebook && (
-                    <a href={social.facebook} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#060B1E] border border-slate-400/15 hover:border-blue-400/40 text-[10px] font-semibold text-slate-300 hover:text-blue-300 transition">
+                    <a href={social.facebook} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--pb-surface)] border border-slate-400/15 hover:border-blue-400/40 text-[10px] font-semibold text-slate-300 hover:text-blue-300 transition">
                       <Facebook className="w-3 h-3 text-blue-400" /> Facebook
                     </a>
                   )}
                   {social?.tiktok && (
-                    <a href={social.tiktok} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#060B1E] border border-slate-400/15 hover:border-pink-500/40 text-[10px] font-semibold text-slate-300 hover:text-pink-300 transition">
+                    <a href={social.tiktok} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--pb-surface)] border border-slate-400/15 hover:border-pink-500/40 text-[10px] font-semibold text-slate-300 hover:text-pink-300 transition">
                       TikTok
                     </a>
                   )}
                   {social?.telegram && (
-                    <a href={social.telegram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#060B1E] border border-slate-400/15 hover:border-sky-400/40 text-[10px] font-semibold text-slate-300 hover:text-sky-300 transition">
+                    <a href={social.telegram} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--pb-surface)] border border-slate-400/15 hover:border-sky-400/40 text-[10px] font-semibold text-slate-300 hover:text-sky-300 transition">
                       <Send className="w-3 h-3 text-sky-400" /> Telegram
                     </a>
                   )}
@@ -268,7 +268,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ contact, social }) => 
 
           {/* Contact form */}
           <div className="lg:col-span-3">
-            <div className="rounded-3xl bg-[#0A122E]/70 border border-slate-400/15 p-6 sm:p-8 shadow-xl h-full">
+            <div className="rounded-3xl bg-[var(--pb-card)]/70 border border-slate-400/15 p-6 sm:p-8 shadow-xl h-full">
               {sent ? (
                 <div className="h-full flex flex-col items-center justify-center text-center gap-3 py-10">
                   <div className="w-14 h-14 rounded-full bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center">
@@ -311,7 +311,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ contact, social }) => 
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       placeholder="Your full name"
-                      className="bg-[#060B1E] border border-slate-400/20 rounded-xl px-4 py-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400/60 transition"
+                      className="bg-[var(--pb-surface)] border border-slate-400/20 rounded-xl px-4 py-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400/60 transition"
                     />
                     <input
                       type="email"
@@ -319,7 +319,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ contact, social }) => 
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
                       placeholder="Your email address"
-                      className="bg-[#060B1E] border border-slate-400/20 rounded-xl px-4 py-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400/60 transition"
+                      className="bg-[var(--pb-surface)] border border-slate-400/20 rounded-xl px-4 py-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400/60 transition"
                     />
                   </div>
                   <input
@@ -327,7 +327,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ contact, social }) => 
                     value={form.subject}
                     onChange={(e) => setForm({ ...form, subject: e.target.value })}
                     placeholder="Subject (e.g. Order #PB-123456 — key not activating)"
-                    className="w-full bg-[#060B1E] border border-slate-400/20 rounded-xl px-4 py-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400/60 transition"
+                    className="w-full bg-[var(--pb-surface)] border border-slate-400/20 rounded-xl px-4 py-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400/60 transition"
                   />
                   <textarea
                     required
@@ -335,7 +335,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ contact, social }) => 
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     placeholder="Tell us what happened — include your order number if you have one..."
-                    className="w-full bg-[#060B1E] border border-slate-400/20 rounded-xl px-4 py-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400/60 transition resize-none"
+                    className="w-full bg-[var(--pb-surface)] border border-slate-400/20 rounded-xl px-4 py-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400/60 transition resize-none"
                   />
                   <button
                     type="submit"

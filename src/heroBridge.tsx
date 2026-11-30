@@ -176,7 +176,7 @@ export const HeroSurfaceBridge: React.FC = () => {
     <>
       {a?.enabled && a.text && (
         <div
-          className="w-full bg-gradient-to-r from-amber-400/15 via-[#0A122E] to-amber-400/15 border-b border-amber-400/25 text-center py-2 px-4 cursor-pointer group"
+          className="w-full bg-gradient-to-r from-amber-400/15 via-[var(--pb-card)] to-amber-400/15 border-b border-amber-400/25 text-center py-2 px-4 cursor-pointer group"
           onClick={() => {
             if (a.link) window.location.href = a.link
           }}

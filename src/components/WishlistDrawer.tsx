@@ -23,11 +23,11 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
   if (!isOpen) return null
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-[#040711]/85 backdrop-blur-xl animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 overflow-hidden bg-[var(--pb-deep)]/85 backdrop-blur-xl animate-in fade-in duration-200">
       <div className="absolute inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-md bg-[#0A122E] border-l border-slate-400/20 text-slate-100 shadow-2xl flex flex-col">
+        <div className="w-screen max-w-md bg-[var(--pb-card)] border-l border-slate-400/20 text-slate-100 shadow-2xl flex flex-col">
           {/* Header */}
-          <div className="p-4 sm:p-5 border-b border-slate-400/10 flex items-center justify-between bg-[#060B1E]">
+          <div className="p-4 sm:p-5 border-b border-slate-400/10 flex items-center justify-between bg-[var(--pb-surface)]">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/20">
                 <Heart className="w-4 h-4 fill-rose-500 text-rose-500" />
@@ -43,7 +43,7 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
             <button
               id="wishlist-drawer-close-btn"
               onClick={onClose}
-              className="p-2 rounded-xl bg-[#0A122E] hover:bg-[#0E1E4A] text-slate-400 hover:text-white border border-slate-400/15 transition"
+              className="p-2 rounded-xl bg-[var(--pb-card)] hover:bg-[var(--pb-accent)] text-slate-400 hover:text-white border border-slate-400/15 transition"
             >
               <X className="w-4 h-4" />
             </button>
@@ -63,7 +63,7 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
               wishlist.map((item) => (
                 <div
                   key={item.id}
-                  className="p-3 rounded-2xl bg-[#060B1E] border border-slate-400/15 flex gap-3.5 items-center"
+                  className="p-3 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 flex gap-3.5 items-center"
                 >
                   <img
                     src={item.image}

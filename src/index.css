@@ -4,7 +4,7 @@
 @layer base {
   body {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #070B12;
+    background-color: var(--pb-canvas);
     color: #F5F7FA;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -30,11 +30,28 @@
    ========================================================= */
 
 :root {
+  /* ---- PlayBeat storefront design system (approved dark brief) ----
+     Primary background #1A2129 with layered premium dark surfaces.
+     Every storefront surface resolves through these tokens so the
+     page reads as one coherent material rather than a patchwork of
+     ad-hoc navy hexes. Admin surfaces are themed separately in
+     src/admin/themes.css (Black Dashboard Pro). */
+  --pb-canvas: #1A2129;   /* page background — primary brief colour */
+  --pb-deep: #141b22;     /* voids: hero tails, footer, scrolled nav */
+  --pb-surface: #11181f;  /* inset panels, dropdowns, nav bars */
+  --pb-card: #202a34;     /* standard cards, chips, list wells */
+  --pb-elevated: #25303b; /* raised surfaces / gradient heads */
+  --pb-accent: #16233a;   /* blue-leaning accent surfaces */
+  --pb-accent-hover: #1f3150; /* blue-leaning hover / active state */
+  --pb-hover: #19232c;    /* hover states */
+  --pb-line: #2f3546;     /* hairline borders on dark surfaces */
+  --pb-line-soft: rgba(255, 255, 255, 0.08);
+
   /* Deep blue premium palette — matches PlayBeat.digital reference design */
-  --blue-deep: #050814;
-  --blue-surface: #0A0E27;
-  --blue-card: #0F1733;
-  --blue-elevated: #131C41;
+  --blue-deep: var(--pb-deep);
+  --blue-surface: var(--pb-surface);
+  --blue-card: var(--pb-card);
+  --blue-elevated: var(--pb-elevated);
   --blue-border: rgba(59, 130, 246, 0.18);
   --blue-border-hover: rgba(59, 130, 246, 0.4);
   

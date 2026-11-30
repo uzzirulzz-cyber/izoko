@@ -34,7 +34,7 @@ export const AppDownloadSection: React.FC = () => {
 
   if (loading) {
     return (
-      <section className="w-full bg-[#040816] border-t border-slate-400/10 py-10 flex items-center justify-center">
+      <section className="w-full bg-[var(--pb-deep)] border-t border-slate-400/10 py-10 flex items-center justify-center">
         <Loader2 className="w-5 h-5 text-slate-600 animate-spin" />
       </section>
     )
@@ -50,7 +50,7 @@ export const AppDownloadSection: React.FC = () => {
   ]
 
   return (
-    <section className="w-full bg-[#040816] border-t border-slate-400/10 overflow-hidden relative" aria-label="Get the PlayBeat Digital app">
+    <section className="w-full bg-[var(--pb-deep)] border-t border-slate-400/10 overflow-hidden relative" aria-label="Get the PlayBeat Digital app">
       {/* Ambient brand video background — user-supplied clip, faded to 20%.
           Silent (no audio track), loops seamlessly, never intercepts input.
           prefers-reduced-motion users get the static poster frame instead. */}
@@ -80,8 +80,8 @@ export const AppDownloadSection: React.FC = () => {
           className="absolute inset-0 w-full h-full object-cover opacity-20 motion-safe:hidden"
         />
         {/* blend the clip into the section background (edge fades + text-side scrim) */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#040816] via-transparent to-[#040816]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#040816]/55 via-transparent to-[#040816]/25" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[var(--pb-deep)] via-transparent to-[var(--pb-deep)]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[var(--pb-deep)]/55 via-transparent to-[var(--pb-deep)]/25" />
       </div>
       {/* ambient glow */}
       <div className="relative max-w-[1600px] mx-auto px-4 sm:px-6 py-14 sm:py-16">
@@ -111,7 +111,7 @@ export const AppDownloadSection: React.FC = () => {
               {features.map((f) => (
                 <li
                   key={f.label}
-                  className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[#0A122E]/80 border border-slate-400/12 text-slate-300"
+                  className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[var(--pb-card)]/80 border border-slate-400/12 text-slate-300"
                 >
                   <f.icon className="w-4 h-4 text-amber-400 shrink-0" />
                   <span className="text-[11px] font-medium leading-tight">{f.label}</span>
@@ -165,21 +165,21 @@ export const AppDownloadSection: React.FC = () => {
 
             {/* phone mockup */}
             <div className="relative" aria-hidden="true">
-              <div className="w-[150px] h-[300px] sm:w-[170px] sm:h-[340px] rounded-[2rem] bg-gradient-to-b from-[#101B3F] to-[#050814] border border-slate-400/25 shadow-[0_20px_60px_rgba(0,0,0,0.6)] p-2">
-                <div className="w-full h-full rounded-[1.6rem] bg-[#070C1F] overflow-hidden border border-slate-400/10 flex flex-col">
+              <div className="w-[150px] h-[300px] sm:w-[170px] sm:h-[340px] rounded-[2rem] bg-gradient-to-b from-[var(--pb-accent)] to-[var(--pb-deep)] border border-slate-400/25 shadow-[0_20px_60px_rgba(0,0,0,0.6)] p-2">
+                <div className="w-full h-full rounded-[1.6rem] bg-[var(--pb-surface)] overflow-hidden border border-slate-400/10 flex flex-col">
                   <div className="h-5 flex items-center justify-center">
                     <div className="w-14 h-1.5 rounded-full bg-slate-400/30" />
                   </div>
                   <div className="px-2.5 pt-1">
                     <img src="/playbeat-logo-320.webp" alt="" className="h-5 object-contain" />
                   </div>
-                  <div className="mx-2.5 mt-2 h-6 rounded-lg bg-[#0A122E] border border-slate-400/10 flex items-center px-2">
+                  <div className="mx-2.5 mt-2 h-6 rounded-lg bg-[var(--pb-card)] border border-slate-400/10 flex items-center px-2">
                     <div className="w-2.5 h-2.5 rounded-full border border-slate-400/40" />
                     <div className="ml-1.5 h-1 w-14 rounded bg-slate-400/20" />
                   </div>
                   <div className="grid grid-cols-2 gap-1.5 p-2.5">
                     {[...Array(4)].map((_, i) => (
-                      <div key={i} className="h-12 rounded-lg bg-[#0A122E] border border-slate-400/10 p-1.5">
+                      <div key={i} className="h-12 rounded-lg bg-[var(--pb-card)] border border-slate-400/10 p-1.5">
                         <div className="w-4 h-4 rounded bg-amber-400/20" />
                         <div className="mt-1 h-1 w-8 rounded bg-slate-400/20" />
                       </div>

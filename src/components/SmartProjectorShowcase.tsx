@@ -35,7 +35,7 @@ export const SmartProjectorShowcase: React.FC<SmartProjectorShowcaseProps> = ({
   const fullLineup = projectors.slice(4)
 
   return (
-    <section className="w-full py-10 bg-[#050814] relative overflow-hidden">
+    <section className="w-full py-10 bg-[var(--pb-deep)] relative overflow-hidden">
       {/* Ambient cyan/blue glow for hardware section */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-32 bg-[radial-gradient(ellipse_at_top,_rgba(56,189,248,0.12)_0%,_rgba(56,189,248,0.04)_50%,_transparent_75%)] pointer-events-none"></div>
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none"></div>
@@ -69,7 +69,7 @@ export const SmartProjectorShowcase: React.FC<SmartProjectorShowcaseProps> = ({
         {/* Flagship Hero Card + Side Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* Flagship Projector — Large Feature Card */}
-          <div className="relative rounded-3xl bg-gradient-to-br from-[#0B1A35] via-[#0A122E] to-[#050814] border border-cyan-400/25 overflow-hidden shadow-[0_20px_60px_-15px_rgba(56,189,248,0.25)] group">
+          <div className="relative rounded-3xl bg-gradient-to-br from-[var(--pb-accent)] via-[var(--pb-card)] to-[var(--pb-deep)] border border-cyan-400/25 overflow-hidden shadow-[0_20px_60px_-15px_rgba(56,189,248,0.25)] group">
             {/* Glow aura */}
             <div className="absolute -top-20 -right-20 w-60 h-60 bg-cyan-400/15 rounded-full blur-3xl pointer-events-none group-hover:bg-cyan-400/25 transition"></div>
 
@@ -98,7 +98,7 @@ export const SmartProjectorShowcase: React.FC<SmartProjectorShowcaseProps> = ({
                   decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0A122E] via-transparent to-transparent sm:bg-gradient-to-r"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[var(--pb-card)] via-transparent to-transparent sm:bg-gradient-to-r"></div>
               </div>
 
               {/* Content side */}
@@ -181,7 +181,7 @@ export const SmartProjectorShowcase: React.FC<SmartProjectorShowcaseProps> = ({
             {rest.map((p) => (
               <div
                 key={p.id}
-                className="relative rounded-2xl bg-[#0B1220]/90 border border-slate-400/15 hover:border-cyan-400/30 overflow-hidden transition group"
+                className="relative rounded-2xl bg-[var(--pb-surface)]/90 border border-slate-400/15 hover:border-cyan-400/30 overflow-hidden transition group"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-slate-900">
                   <img
@@ -191,7 +191,7 @@ export const SmartProjectorShowcase: React.FC<SmartProjectorShowcaseProps> = ({
                     decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1220] via-transparent to-transparent"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--pb-surface)] via-transparent to-transparent"></div>
                   {p.discountPercent ? (
                     <span className="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-rose-500/90 text-white text-[9px] font-mono font-bold">
                       -{p.discountPercent}%
@@ -266,7 +266,7 @@ export const SmartProjectorShowcase: React.FC<SmartProjectorShowcaseProps> = ({
                   <span className="w-1.5 h-5 rounded-full bg-cyan-400 inline-block"></span>
                   Complete Lineup — All Models in Stock
                 </h3>
-                <span className="px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold text-cyan-300 bg-[#0A122E] border border-cyan-400/25">
+                <span className="px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold text-cyan-300 bg-[var(--pb-card)] border border-cyan-400/25">
                   {projectors.length} models
                 </span>
               </div>
@@ -294,7 +294,7 @@ export const SmartProjectorShowcase: React.FC<SmartProjectorShowcaseProps> = ({
                 return (
                   <div
                     key={p.id}
-                    className="relative rounded-xl bg-[#0B1220]/90 border border-slate-400/15 hover:border-cyan-400/40 overflow-hidden transition group cursor-pointer"
+                    className="relative rounded-xl bg-[var(--pb-surface)]/90 border border-slate-400/15 hover:border-cyan-400/40 overflow-hidden transition group cursor-pointer"
                     onClick={() => onQuickView(p)}
                   >
                     <div className="relative aspect-square overflow-hidden bg-slate-900">
@@ -305,7 +305,7 @@ export const SmartProjectorShowcase: React.FC<SmartProjectorShowcaseProps> = ({
                         decoding="async"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B1220] via-transparent to-transparent"></div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-[var(--pb-surface)] via-transparent to-transparent"></div>
                       {soldOut ? (
                         <span className="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-zinc-700/90 text-zinc-300 text-[9px] font-mono font-bold">
                           SOLD OUT
@@ -357,7 +357,7 @@ export const SmartProjectorShowcase: React.FC<SmartProjectorShowcaseProps> = ({
             return (
               <div
                 key={t.label}
-                className="flex items-center gap-2.5 p-3 rounded-xl bg-[#0B1220]/60 border border-slate-400/10"
+                className="flex items-center gap-2.5 p-3 rounded-xl bg-[var(--pb-surface)]/60 border border-slate-400/10"
               >
                 <div className="w-9 h-9 rounded-lg bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center shrink-0">
                   <Icon className="w-4 h-4 text-cyan-400" />

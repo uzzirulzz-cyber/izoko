@@ -66,7 +66,7 @@ export const InstallPwaChip: React.FC = () => {
     <div
       role="complementary"
       aria-label="Install PlayBeat web app"
-      className="fixed z-40 bottom-4 left-4 max-w-[calc(100vw-2rem)] rounded-2xl bg-[#0A122E]/95 backdrop-blur border border-slate-400/20 shadow-[0_12px_40px_rgba(0,0,0,0.55)] p-3 pr-9 flex items-center gap-3 animate-in"
+      className="fixed z-40 bottom-4 left-4 max-w-[calc(100vw-2rem)] rounded-2xl bg-[var(--pb-card)]/95 backdrop-blur border border-slate-400/20 shadow-[0_12px_40px_rgba(0,0,0,0.55)] p-3 pr-9 flex items-center gap-3 animate-in"
     >
       <span className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center shrink-0">
         <MonitorSmartphone className="w-4.5 h-4.5 text-amber-400" style={{ width: 18, height: 18 }} />

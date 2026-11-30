@@ -158,7 +158,7 @@ export const SocialSignUpSection: React.FC<SocialSignUpSectionProps> = ({
 
   return (
     <section id="social-signup-section" className="w-full py-10 my-4">
-      <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-b from-[#0B132B] via-[#070D1F] to-[#040814] border border-amber-400/25 p-6 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_30px_rgba(255,193,7,0.12)]">
+      <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-b from-[var(--pb-accent)] via-[var(--pb-surface)] to-[var(--pb-deep)] border border-amber-400/25 p-6 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_30px_rgba(255,193,7,0.12)]">
         {/* Background Ambient Glows */}
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
@@ -183,7 +183,7 @@ export const SocialSignUpSection: React.FC<SocialSignUpSectionProps> = ({
 
         {/* Already Logged In State */}
         {user ? (
-          <div className="max-w-xl mx-auto p-6 rounded-2xl bg-[#091026] border border-emerald-500/30 text-center space-y-3 shadow-xl">
+          <div className="max-w-xl mx-auto p-6 rounded-2xl bg-[var(--pb-deep)] border border-emerald-500/30 text-center space-y-3 shadow-xl">
             <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center mx-auto text-xl">
               ✓
             </div>
@@ -216,7 +216,7 @@ export const SocialSignUpSection: React.FC<SocialSignUpSectionProps> = ({
                     type="button"
                     disabled={authLoading || activeProvider === provider}
                     onClick={() => handleProviderClick(provider)}
-                    className={`group relative flex items-center justify-center gap-3 px-5 py-3.5 rounded-2xl bg-[#0A1224] hover:bg-[#0F1C38] border border-slate-700/60 ${meta.hoverBorder} text-white text-xs sm:text-sm font-bold shadow-lg hover:shadow-[0_0_20px_${meta.glow}] transition-all transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60`}
+                    className={`group relative flex items-center justify-center gap-3 px-5 py-3.5 rounded-2xl bg-[var(--pb-card)] hover:bg-[var(--pb-accent)] border border-slate-700/60 ${meta.hoverBorder} text-white text-xs sm:text-sm font-bold shadow-lg hover:shadow-[0_0_20px_${meta.glow}] transition-all transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60`}
                   >
                     {activeProvider === provider ? (
                       <Loader2 className="w-5 h-5 shrink-0 animate-spin text-amber-300" />
@@ -254,7 +254,7 @@ export const SocialSignUpSection: React.FC<SocialSignUpSectionProps> = ({
                 id="playbeat-email-auth-form"
                 onSubmit={handleAuthSubmit}
                 autoComplete="off"
-                className="mt-3 max-w-xl mx-auto rounded-2xl bg-[#060B1E]/60 border border-slate-700/40 p-4 space-y-2.5"
+                className="mt-3 max-w-xl mx-auto rounded-2xl bg-[var(--pb-surface)]/60 border border-slate-700/40 p-4 space-y-2.5"
               >
                 {authMode === 'signup' && (
                   <input
@@ -263,7 +263,7 @@ export const SocialSignUpSection: React.FC<SocialSignUpSectionProps> = ({
                     value={authName}
                     onChange={(e) => setAuthName(e.target.value)}
                     placeholder="Your full name"
-                    className="w-full bg-[#040814] border border-slate-700/70 rounded-xl px-4 py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition font-sans"
+                    className="w-full bg-[var(--pb-deep)] border border-slate-700/70 rounded-xl px-4 py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition font-sans"
                   />
                 )}
                 <input
@@ -275,7 +275,7 @@ export const SocialSignUpSection: React.FC<SocialSignUpSectionProps> = ({
                   autoComplete="off"
                   readOnly={credsLocked}
                   placeholder="Email address"
-                  className="w-full bg-[#040814] border border-slate-700/70 rounded-xl px-4 py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition font-sans"
+                  className="w-full bg-[var(--pb-deep)] border border-slate-700/70 rounded-xl px-4 py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition font-sans"
                 />
                 <input
                   type="password"
@@ -287,7 +287,7 @@ export const SocialSignUpSection: React.FC<SocialSignUpSectionProps> = ({
                   autoComplete="new-password"
                   readOnly={credsLocked}
                   placeholder={authMode === 'signup' ? 'Create a password (min 6 characters)' : 'Your password'}
-                  className="w-full bg-[#040814] border border-slate-700/70 rounded-xl px-4 py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition font-sans"
+                  className="w-full bg-[var(--pb-deep)] border border-slate-700/70 rounded-xl px-4 py-3 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition font-sans"
                 />
                 <button
                   type="submit"

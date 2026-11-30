@@ -320,7 +320,7 @@ export const LiveSupportWidget: React.FC<LiveSupportWidgetProps> = ({ user, onNa
           {!open && (
             <span className="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-70"></span>
-              <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-400 border-2 border-[#050814]"></span>
+              <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-400 border-2 border-[var(--pb-deep)]"></span>
             </span>
           )}
         </span>
@@ -328,11 +328,11 @@ export const LiveSupportWidget: React.FC<LiveSupportWidgetProps> = ({ user, onNa
 
       {/* Chat panel */}
       {open && !suppressed && (
-        <div className="fixed bottom-24 right-4 sm:right-6 z-[60] w-[calc(100vw-2rem)] sm:w-[380px] max-h-[72vh] rounded-3xl bg-[#060B1E] border border-slate-400/20 shadow-2xl overflow-hidden flex flex-col animate-in slide-in-from-bottom-4 fade-in duration-200">
+        <div className="fixed bottom-24 right-4 sm:right-6 z-[60] w-[calc(100vw-2rem)] sm:w-[380px] max-h-[72vh] rounded-3xl bg-[var(--pb-surface)] border border-slate-400/20 shadow-2xl overflow-hidden flex flex-col animate-in slide-in-from-bottom-4 fade-in duration-200">
           {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3.5 bg-gradient-to-r from-[#0A122E] to-[#081028] border-b border-slate-400/15">
+          <div className="flex items-center justify-between px-4 py-3.5 bg-gradient-to-r from-[var(--pb-card)] to-[var(--pb-card)] border-b border-slate-400/15">
             <div className="flex items-center gap-2.5">
-              <span className="w-9 h-9 rounded-xl bg-[#081028] border border-amber-400/30 flex items-center justify-center">
+              <span className="w-9 h-9 rounded-xl bg-[var(--pb-card)] border border-amber-400/30 flex items-center justify-center">
                 {mode === 'bot' ? (
                   <Bot className="w-4 h-4 text-amber-400" />
                 ) : (
@@ -372,7 +372,7 @@ export const LiveSupportWidget: React.FC<LiveSupportWidgetProps> = ({ user, onNa
           <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 min-h-[220px]">
             {mode === 'bot' && messages.length === 0 && (
               <div className="text-center py-4 space-y-2">
-                <div className="w-12 h-12 mx-auto rounded-2xl bg-[#0A122E] border border-amber-400/25 flex items-center justify-center">
+                <div className="w-12 h-12 mx-auto rounded-2xl bg-[var(--pb-card)] border border-amber-400/25 flex items-center justify-center">
                   <Bot className="w-5 h-5 text-amber-400" />
                 </div>
                 <div className="text-sm font-bold text-white">
@@ -387,7 +387,7 @@ export const LiveSupportWidget: React.FC<LiveSupportWidgetProps> = ({ user, onNa
                     <button
                       key={q}
                       onClick={() => askBot(q)}
-                      className="px-2.5 py-1.5 rounded-full bg-[#0A122E] border border-amber-400/25 text-[10px] text-amber-200 hover:border-amber-400/60 transition"
+                      className="px-2.5 py-1.5 rounded-full bg-[var(--pb-card)] border border-amber-400/25 text-[10px] text-amber-200 hover:border-amber-400/60 transition"
                     >
                       {q}
                     </button>
@@ -407,8 +407,8 @@ export const LiveSupportWidget: React.FC<LiveSupportWidgetProps> = ({ user, onNa
                         mine
                           ? 'bg-[#FFC107] text-slate-950 font-medium rounded-br-md'
                           : isSystem
-                            ? 'bg-[#0A122E] border border-sky-400/20 text-slate-200 rounded-xl text-[11px]'
-                            : 'bg-[#0A122E] border border-slate-400/15 text-slate-100 rounded-bl-md'
+                            ? 'bg-[var(--pb-card)] border border-sky-400/20 text-slate-200 rounded-xl text-[11px]'
+                            : 'bg-[var(--pb-card)] border border-slate-400/15 text-slate-100 rounded-bl-md'
                       }`}
                     >
                       {!mine && !isSystem && (
@@ -429,7 +429,7 @@ export const LiveSupportWidget: React.FC<LiveSupportWidgetProps> = ({ user, onNa
                           <button
                             key={l.label + l.href}
                             onClick={() => navigate(l.href)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#0A122E] border border-amber-400/30 text-[10px] font-semibold text-amber-200 hover:border-amber-400/70 hover:text-amber-100 transition"
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[var(--pb-card)] border border-amber-400/30 text-[10px] font-semibold text-amber-200 hover:border-amber-400/70 hover:text-amber-100 transition"
                           >
                             {l.label}
                             <ExternalLink className="w-2.5 h-2.5" />
@@ -443,7 +443,7 @@ export const LiveSupportWidget: React.FC<LiveSupportWidgetProps> = ({ user, onNa
             })}
             {busy && (
               <div className="flex justify-start">
-                <div className="px-3.5 py-2.5 rounded-2xl bg-[#0A122E] border border-slate-400/15">
+                <div className="px-3.5 py-2.5 rounded-2xl bg-[var(--pb-card)] border border-slate-400/15">
                   <span className="inline-flex gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-400/80 animate-bounce [animation-delay:0ms]" />
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-400/80 animate-bounce [animation-delay:120ms]" />
@@ -462,7 +462,7 @@ export const LiveSupportWidget: React.FC<LiveSupportWidgetProps> = ({ user, onNa
                 <button
                   key={q}
                   onClick={() => askBot(q)}
-                  className="px-2.5 py-1.5 rounded-full bg-[#0A122E] border border-slate-400/20 text-[10px] text-slate-200 hover:border-amber-400/60 hover:text-amber-200 transition"
+                  className="px-2.5 py-1.5 rounded-full bg-[var(--pb-card)] border border-slate-400/20 text-[10px] text-slate-200 hover:border-amber-400/60 hover:text-amber-200 transition"
                 >
                   {q}
                 </button>
@@ -483,21 +483,21 @@ export const LiveSupportWidget: React.FC<LiveSupportWidgetProps> = ({ user, onNa
           )}
 
           {/* Composer */}
-          <div className="px-4 py-3 border-t border-slate-400/15 bg-[#081028] space-y-2">
+          <div className="px-4 py-3 border-t border-slate-400/15 bg-[var(--pb-card)] space-y-2">
             {mode === 'human' && !hasThread && (
               <div className="grid grid-cols-2 gap-2">
                 <input
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your name"
-                  className="px-3 py-2 rounded-xl bg-[#0A122E] border border-slate-400/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/50"
+                  className="px-3 py-2 rounded-xl bg-[var(--pb-card)] border border-slate-400/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/50"
                 />
                 <input
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Your email"
                   type="email"
-                  className="px-3 py-2 rounded-xl bg-[#0A122E] border border-slate-400/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/50"
+                  className="px-3 py-2 rounded-xl bg-[var(--pb-card)] border border-slate-400/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/50"
                 />
               </div>
             )}
@@ -520,7 +520,7 @@ export const LiveSupportWidget: React.FC<LiveSupportWidgetProps> = ({ user, onNa
                       ? 'Type your message…'
                       : 'How can we help you today?'
                 }
-                className="flex-1 resize-none px-3.5 py-2.5 rounded-xl bg-[#0A122E] border border-slate-400/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/50 max-h-24"
+                className="flex-1 resize-none px-3.5 py-2.5 rounded-xl bg-[var(--pb-card)] border border-slate-400/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/50 max-h-24"
               />
               <button
                 onClick={submit}

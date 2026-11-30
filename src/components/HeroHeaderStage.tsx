@@ -164,7 +164,7 @@ export const HeroHeaderStage = forwardRef<HTMLDivElement, HeroHeaderStageProps>(
     const selectedCategory = CATEGORY_OPTIONS.find((o) => o.value === category)
 
     return (
-      <div className="pbhs-scroll relative w-full overflow-x-auto bg-[#000b1d] [scrollbar-width:none]">
+      <div className="pbhs-scroll relative w-full overflow-x-auto bg-[var(--pb-deep)] [scrollbar-width:none]">
         <main
           ref={stageRef}
           className="pbhs-stage relative"
@@ -175,7 +175,7 @@ export const HeroHeaderStage = forwardRef<HTMLDivElement, HeroHeaderStageProps>(
           {/* ===== Technology logos — compact hero badge row ===== */}
           <div
             aria-label="Technology ecosystem: Amazon Web Services, Amazon Bedrock and OpenAI"
-            className="absolute z-20 bottom-[2.1%] left-[2.1%] flex items-center gap-2 sm:gap-3 rounded-xl border border-amber-300/25 bg-[#071329]/90 px-2.5 py-2 shadow-[0_8px_30px_rgba(0,0,0,0.4)] backdrop-blur-md"
+            className="absolute z-20 bottom-[2.1%] left-[2.1%] flex items-center gap-2 sm:gap-3 rounded-xl border border-amber-300/25 bg-[var(--pb-accent)]/90 px-2.5 py-2 shadow-[0_8px_30px_rgba(0,0,0,0.4)] backdrop-blur-md"
           >
             <span className="hidden sm:block pr-1 text-[8px] font-bold uppercase tracking-[0.16em] text-amber-200/80">Powered by technology</span>
             <a href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer" aria-label="Amazon Web Services official website" title="Amazon Web Services" className="flex items-center gap-1.5 rounded-md px-1.5 py-1 hover:bg-white/10">

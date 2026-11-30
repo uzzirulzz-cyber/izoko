@@ -6,7 +6,7 @@ import { go } from './servicesContent'
 // section feeling native to PlayBeat Digital without pulling the full
 // storefront header (which needs cart/search/auth context).
 export const ServicesTopBar: React.FC = () => (
-  <header className="sticky top-0 z-40 border-b border-[rgba(148,170,210,.15)] bg-[#050913]/85 backdrop-blur-xl">
+  <header className="sticky top-0 z-40 border-b border-[rgba(148,170,210,.15)] bg-[var(--pb-deep)]/85 backdrop-blur-xl">
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
       <a
         href="/"

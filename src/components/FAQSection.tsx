@@ -77,7 +77,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onNavigate }) => {
   }, [])
 
   return (
-    <section id="faq-section" className="w-full py-12 bg-[#050814] border-t border-slate-400/10">
+    <section id="faq-section" className="w-full py-12 bg-[var(--pb-deep)] border-t border-slate-400/10">
       <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
         {/* Heading */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
@@ -96,7 +96,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onNavigate }) => {
           <button
             id="faq-support-cta"
             onClick={() => onNavigate('/contact')}
-            className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0A122E] border border-slate-400/20 hover:border-yellow-400/45 text-xs font-bold text-slate-200 hover:text-white transition shrink-0"
+            className="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--pb-card)] border border-slate-400/20 hover:border-yellow-400/45 text-xs font-bold text-slate-200 hover:text-white transition shrink-0"
           >
             <Headphones className="w-4 h-4 text-yellow-400" />
             Still stuck? Contact Support
@@ -112,8 +112,8 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onNavigate }) => {
                 key={item.q}
                 className={`rounded-2xl border transition-all duration-200 ${
                   open
-                    ? 'bg-[#0A122E] border-yellow-400/35 shadow-[0_0_24px_-8px_rgba(255,193,7,0.25)]'
-                    : 'bg-[#0A122E]/60 border-slate-400/12 hover:border-slate-400/30'
+                    ? 'bg-[var(--pb-card)] border-yellow-400/35 shadow-[0_0_24px_-8px_rgba(255,193,7,0.25)]'
+                    : 'bg-[var(--pb-card)]/60 border-slate-400/12 hover:border-slate-400/30'
                 } ${idx === 0 ? 'lg:col-span-2' : ''}`}
               >
                 <button
@@ -169,7 +169,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ onNavigate }) => {
             <button
               key={path}
               onClick={() => onNavigate(path)}
-              className="px-3 py-1.5 rounded-lg bg-[#0A122E] border border-slate-400/15 hover:border-yellow-400/40 hover:text-yellow-300 transition"
+              className="px-3 py-1.5 rounded-lg bg-[var(--pb-card)] border border-slate-400/15 hover:border-yellow-400/40 hover:text-yellow-300 transition"
             >
               {label}
             </button>

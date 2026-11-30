@@ -103,7 +103,7 @@ const CONTENT: Record<InfoType, { title: string; icon: React.ReactNode; body: Re
             type="text"
             required
             placeholder="PB-123456-789 or LEOPARDS-XXXXX"
-            className="w-full bg-[#060B1E] border border-slate-400/20 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400 transition font-mono"
+            className="w-full bg-[var(--pb-surface)] border border-slate-400/20 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400 transition font-mono"
           />
           <button
             type="submit"
@@ -113,11 +113,11 @@ const CONTENT: Record<InfoType, { title: string; icon: React.ReactNode; body: Re
             Track My Dispatch
           </button>
         </form>
-        <div className="p-3 rounded-xl bg-[#0A122E] border border-slate-400/15 text-[11px] text-slate-400">
+        <div className="p-3 rounded-xl bg-[var(--pb-card)] border border-slate-400/15 text-[11px] text-slate-400">
           <div className="font-semibold text-slate-300 mb-1">Courier Partners:</div>
           <div className="flex flex-wrap gap-1.5 mt-1.5">
             {['Leopards Courier', 'TCS Express', 'DPD', 'DHL Express', 'Stallion Delivery'].map((c) => (
-              <span key={c} className="px-2 py-0.5 rounded-md bg-[#060B1E] border border-slate-400/15 text-[10px] font-mono text-slate-300">{c}</span>
+              <span key={c} className="px-2 py-0.5 rounded-md bg-[var(--pb-surface)] border border-slate-400/15 text-[10px] font-mono text-slate-300">{c}</span>
             ))}
           </div>
         </div>
@@ -160,14 +160,14 @@ const CONTENT: Record<InfoType, { title: string; icon: React.ReactNode; body: Re
       <div className="space-y-3 text-xs text-slate-300 leading-relaxed font-sans">
         <p>Our support team is available 24/7 across multiple channels. Pick whichever is most convenient for you — average response time is under 30 minutes.</p>
         <div className="grid grid-cols-1 gap-2">
-          <a href="mailto:support@playbeat.digital" className="flex items-center gap-3 p-3 rounded-xl bg-[#0A122E] border border-slate-400/15 hover:border-yellow-400/40 transition">
+          <a href="mailto:support@playbeat.digital" className="flex items-center gap-3 p-3 rounded-xl bg-[var(--pb-card)] border border-slate-400/15 hover:border-yellow-400/40 transition">
             <Mail className="w-4 h-4 text-yellow-400" />
             <div>
               <div className="text-xs font-semibold text-white">Email Support</div>
               <div className="text-[10px] text-slate-400 font-mono">support@playbeat.digital</div>
             </div>
           </a>
-          <a href="https://wa.me/923321029333" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-3 rounded-xl bg-[#0A122E] border border-slate-400/15 hover:border-emerald-400/40 transition">
+          <a href="https://wa.me/923321029333" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 p-3 rounded-xl bg-[var(--pb-card)] border border-slate-400/15 hover:border-emerald-400/40 transition">
             <RefreshCw className="w-4 h-4 text-emerald-400" />
             <div>
               <div className="text-xs font-semibold text-white">WhatsApp (24/7)</div>
@@ -189,15 +189,15 @@ export const FooterInfoModal: React.FC<FooterInfoModalProps> = ({ type, onClose 
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-[#040714]/85 backdrop-blur-xl animate-in fade-in duration-200"
+      className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-[var(--pb-deep)]/85 backdrop-blur-xl animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-2xl rounded-[24px] bg-[#0B1220] border border-yellow-400/25 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),0_0_40px_rgba(255,193,7,0.15)] overflow-hidden"
+        className="relative w-full max-w-2xl rounded-[24px] bg-[var(--pb-surface)] border border-yellow-400/25 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),0_0_40px_rgba(255,193,7,0.15)] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="sticky top-0 z-10 px-6 py-4 bg-[#0B1220] border-b border-slate-400/15 flex items-center justify-between">
+        <div className="sticky top-0 z-10 px-6 py-4 bg-[var(--pb-surface)] border-b border-slate-400/15 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             {content.icon}
             <h3 className="text-base font-extrabold text-white tracking-tight">{content.title}</h3>

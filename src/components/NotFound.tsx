@@ -14,7 +14,7 @@ interface NotFoundProps {
  */
 export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, onShopProducts }) => {
   return (
-    <div className="min-h-screen bg-[#050814] text-slate-100 font-sans flex items-center justify-center px-4 py-16 relative overflow-hidden">
+    <div className="min-h-screen bg-[var(--pb-canvas)] text-slate-100 font-sans flex items-center justify-center px-4 py-16 relative overflow-hidden">
       {/* ambient brand glows */}
       <div className="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-yellow-400/5 blur-3xl pointer-events-none" />
       <div className="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-sky-500/5 blur-3xl pointer-events-none" />
@@ -58,20 +58,20 @@ export const NotFound: React.FC<NotFoundProps> = ({ onNavigate, onShopProducts }
           <button
             id="notfound-shop-btn"
             onClick={onShopProducts}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#0A122E] border border-slate-400/20 hover:border-yellow-400/45 text-slate-200 hover:text-white font-bold text-xs transition"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[var(--pb-card)] border border-slate-400/20 hover:border-yellow-400/45 text-slate-200 hover:text-white font-bold text-xs transition"
           >
             <Package className="w-4 h-4" /> Shop Products
           </button>
           <button
             id="notfound-support-btn"
             onClick={() => onNavigate('/contact')}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#0A122E] border border-slate-400/20 hover:border-sky-400/45 text-slate-200 hover:text-white font-bold text-xs transition"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[var(--pb-card)] border border-slate-400/20 hover:border-sky-400/45 text-slate-200 hover:text-white font-bold text-xs transition"
           >
             <Headphones className="w-4 h-4" /> Contact Support
           </button>
         </div>
 
-        <div className="mt-12 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#081028] border border-slate-400/15 text-[11px] font-mono text-slate-500">
+        <div className="mt-12 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--pb-card)] border border-slate-400/15 text-[11px] font-mono text-slate-500">
           <Compass className="w-3.5 h-3.5 text-amber-300" />
           Popular: /streaming · /giftcards · /smart-projectors · /compare
         </div>

@@ -146,8 +146,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#040714]/85 backdrop-blur-xl animate-in fade-in duration-200">
-      <div className="relative w-full max-w-md rounded-[24px] bg-[#0B1220] border border-slate-400/20 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),0_0_40px_rgba(255,193,7,0.15)] overflow-hidden p-6 sm:p-8">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--pb-deep)]/85 backdrop-blur-xl animate-in fade-in duration-200">
+      <div className="relative w-full max-w-md rounded-[24px] bg-[var(--pb-surface)] border border-slate-400/20 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),0_0_40px_rgba(255,193,7,0.15)] overflow-hidden p-6 sm:p-8">
         {/* Ambient Top Glow */}
         <div className="absolute -top-20 -left-20 w-48 h-48 bg-yellow-400/15 rounded-full blur-3xl pointer-events-none"></div>
         <div className="absolute -bottom-20 -right-20 w-48 h-48 bg-sky-400/15 rounded-full blur-3xl pointer-events-none"></div>
@@ -162,7 +162,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
         {/* Brand Header */}
         <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center p-2 rounded-2xl bg-[#060B1E] border border-yellow-400/30 shadow-lg mb-3">
+          <div className="inline-flex items-center justify-center p-2 rounded-2xl bg-[var(--pb-surface)] border border-yellow-400/30 shadow-lg mb-3">
             <img
               src="/playbeat-logo-320.webp"
               alt="PlayBeat"
@@ -201,7 +201,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               type="button"
               disabled={loading}
               onClick={() => handleSocialAuth('Google')}
-              className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#060B1E] border border-slate-700/80 hover:border-blue-400/60 hover:bg-[#0E1A38] text-white text-xs font-semibold transition group shadow-sm"
+              className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[var(--pb-surface)] border border-slate-700/80 hover:border-blue-400/60 hover:bg-[var(--pb-accent)] text-white text-xs font-semibold transition group shadow-sm"
             >
               <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                 <path
@@ -229,7 +229,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               type="button"
               disabled={loading}
               onClick={() => handleSocialAuth('Facebook')}
-              className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#060B1E] border border-slate-700/80 hover:border-[#1877F2]/60 hover:bg-[#0C1838] text-white text-xs font-semibold transition group shadow-sm"
+              className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[var(--pb-surface)] border border-slate-700/80 hover:border-[#1877F2]/60 hover:bg-[var(--pb-accent)] text-white text-xs font-semibold transition group shadow-sm"
             >
               <svg className="w-4 h-4 fill-[#1877F2] shrink-0" viewBox="0 0 24 24">
                 <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
@@ -262,7 +262,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Ali Khan"
-                  className="w-full bg-[#060B1E] border border-slate-400/20 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400 transition font-sans"
+                  className="w-full bg-[var(--pb-surface)] border border-slate-400/20 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400 transition font-sans"
                 />
               </div>
             </div>
@@ -283,7 +283,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 autoComplete="off"
                 readOnly={credsLocked}
                 placeholder="you@example.com"
-                className="w-full bg-[#060B1E] border border-slate-400/20 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400 transition font-sans"
+                className="w-full bg-[var(--pb-surface)] border border-slate-400/20 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400 transition font-sans"
               />
             </div>
           </div>
@@ -303,7 +303,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 autoComplete="new-password"
                 readOnly={credsLocked}
                 placeholder="••••••••••••"
-                className="w-full bg-[#060B1E] border border-slate-400/20 rounded-xl pl-10 pr-10 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400 transition font-sans"
+                className="w-full bg-[var(--pb-surface)] border border-slate-400/20 rounded-xl pl-10 pr-10 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400 transition font-sans"
               />
               <button
                 type="button"
@@ -331,7 +331,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   autoComplete="new-password"
                   readOnly={credsLocked}
                   placeholder="••••••••••••"
-                  className="w-full bg-[#060B1E] border border-slate-400/20 rounded-xl pl-10 pr-10 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400 transition font-sans"
+                  className="w-full bg-[var(--pb-surface)] border border-slate-400/20 rounded-xl pl-10 pr-10 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-yellow-400 transition font-sans"
                 />
                 <button
                   type="button"
@@ -350,7 +350,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 type="checkbox"
                 checked={agreeTerms}
                 onChange={(e) => setAgreeTerms(e.target.checked)}
-                className="mt-0.5 w-4 h-4 rounded border-slate-500 bg-[#060B1E] accent-yellow-400 shrink-0"
+                className="mt-0.5 w-4 h-4 rounded border-slate-500 bg-[var(--pb-surface)] accent-yellow-400 shrink-0"
               />
               <span className="text-[11px] text-slate-400 leading-relaxed">
                 I agree to the{' '}

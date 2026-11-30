@@ -180,7 +180,7 @@ const OrdersTab: React.FC<{
     return (
       <div className="space-y-3" aria-label="Loading orders">
         {[0, 1].map((i) => (
-          <div key={i} className="p-4 rounded-2xl bg-[#070D22] border border-slate-400/10 animate-pulse space-y-2.5">
+          <div key={i} className="p-4 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/10 animate-pulse space-y-2.5">
             <div className="h-3 w-2/5 bg-slate-400/15 rounded" />
             <div className="h-2.5 w-3/5 bg-slate-400/10 rounded" />
             <div className="h-2.5 w-1/4 bg-slate-400/10 rounded" />
@@ -192,7 +192,7 @@ const OrdersTab: React.FC<{
 
   if (orders.length === 0) {
     return (
-      <div className="p-6 rounded-2xl bg-[#070D22] border border-slate-400/15 text-center space-y-3">
+      <div className="p-6 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 text-center space-y-3">
         <div className="w-12 h-12 mx-auto rounded-2xl bg-yellow-400/10 border border-yellow-400/25 flex items-center justify-center">
           <ShoppingBag className="w-5 h-5 text-yellow-400" />
         </div>
@@ -232,7 +232,7 @@ const OrdersTab: React.FC<{
         const badge = statusBadge(o)
         const timeline = orderTimeline(o)
         return (
-          <div key={o.orderNumber} className="p-4 rounded-2xl bg-[#070D22] border border-slate-400/15 space-y-3">
+          <div key={o.orderNumber} className="p-4 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 space-y-3">
             {/* Header */}
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
@@ -289,7 +289,7 @@ const OrdersTab: React.FC<{
             {/* Items */}
             <div className="space-y-2">
               {(o.items || []).map((it, idx) => (
-                <div key={idx} className="p-2.5 rounded-xl bg-[#040816] border border-slate-400/10 space-y-1.5">
+                <div key={idx} className="p-2.5 rounded-xl bg-[var(--pb-deep)] border border-slate-400/10 space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[11px] font-semibold text-slate-200 truncate">
                       {it.name}
@@ -302,7 +302,7 @@ const OrdersTab: React.FC<{
                   {it.licenseKeys?.map((k) => (
                     <div
                       key={k}
-                      className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[#070D22] border border-yellow-400/20"
+                      className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[var(--pb-surface)] border border-yellow-400/20"
                     >
                       <code className="text-[10px] font-mono text-yellow-300 select-all truncate">{k}</code>
                       <button
@@ -407,8 +407,8 @@ const MessagesTab: React.FC<{ user: { name: string; email: string } }> = ({ user
 
   if (!conversationId) {
     return (
-      <div className="p-6 rounded-2xl bg-[#070D22] border border-slate-400/15 text-center space-y-3">
-        <div className="w-12 h-12 mx-auto rounded-2xl bg-[#0A122E] border border-amber-400/25 flex items-center justify-center">
+      <div className="p-6 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 text-center space-y-3">
+        <div className="w-12 h-12 mx-auto rounded-2xl bg-[var(--pb-card)] border border-amber-400/25 flex items-center justify-center">
           <MessageSquare className="w-5 h-5 text-amber-400" />
         </div>
         <div className="text-sm font-bold text-white">No conversations yet</div>
@@ -425,7 +425,7 @@ const MessagesTab: React.FC<{ user: { name: string; email: string } }> = ({ user
       <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300">
         Messages — PlayBeat Support
       </h4>
-      <div className="rounded-2xl bg-[#070D22] border border-slate-400/15 p-3 space-y-2.5 max-h-[50vh] overflow-y-auto">
+      <div className="rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 p-3 space-y-2.5 max-h-[50vh] overflow-y-auto">
         {messages.length === 0 && (
           <div className="text-[11px] text-slate-500 text-center py-4">Loading conversation…</div>
         )}
@@ -437,7 +437,7 @@ const MessagesTab: React.FC<{ user: { name: string; email: string } }> = ({ user
                 className={`max-w-[85%] px-3 py-2 rounded-2xl text-[11px] leading-relaxed ${
                   mine
                     ? 'bg-[#FFC107] text-slate-950 font-medium rounded-br-md'
-                    : 'bg-[#0A122E] border border-slate-400/15 text-slate-100 rounded-bl-md'
+                    : 'bg-[var(--pb-card)] border border-slate-400/15 text-slate-100 rounded-bl-md'
                 }`}
               >
                 {!mine && (
@@ -468,7 +468,7 @@ const MessagesTab: React.FC<{ user: { name: string; email: string } }> = ({ user
           }}
           rows={1}
           placeholder="Reply to the PlayBeat team…"
-          className="flex-1 resize-none px-3 py-2.5 rounded-xl bg-[#0A122E] border border-slate-400/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/50 max-h-24"
+          className="flex-1 resize-none px-3 py-2.5 rounded-xl bg-[var(--pb-card)] border border-slate-400/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/50 max-h-24"
         />
         <button
           onClick={send}
@@ -549,7 +549,7 @@ const NotificationsTab: React.FC<{ user: { name: string; email: string } | null 
         </button>
       </div>
       {items && items.length === 0 && (
-        <div className="p-4 rounded-2xl bg-[#070D22] border border-slate-400/15 text-xs text-slate-400">
+        <div className="p-4 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 text-xs text-slate-400">
           No alerts yet — after a payment is verified, the confirmation lands here instantly.
         </div>
       )}
@@ -558,7 +558,7 @@ const NotificationsTab: React.FC<{ user: { name: string; email: string } | null 
           <div
             key={n.id}
             className={`p-4 rounded-2xl border space-y-1.5 ${
-              n.read ? 'bg-[#070D22] border-slate-400/15' : 'bg-[#0A122E] border-yellow-400/30'
+              n.read ? 'bg-[var(--pb-surface)] border-slate-400/15' : 'bg-[var(--pb-card)] border-yellow-400/30'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
@@ -642,11 +642,11 @@ export const AccountDrawer: React.FC<AccountDrawerProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-hidden bg-black/70 backdrop-blur-md flex justify-end animate-in fade-in duration-200">
-      <div className="w-full max-w-md bg-[#0B1220] border-l border-slate-400/15 h-full flex flex-col shadow-2xl relative">
+      <div className="w-full max-w-md bg-[var(--pb-surface)] border-l border-slate-400/15 h-full flex flex-col shadow-2xl relative">
         {/* Header */}
-        <div className="p-5 border-b border-slate-400/15 flex items-center justify-between bg-[#080E1C]">
+        <div className="p-5 border-b border-slate-400/15 flex items-center justify-between bg-[var(--pb-surface)]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#122254] to-[#0A1128] border border-yellow-400/40 flex items-center justify-center text-yellow-400 font-bold font-mono text-base shadow-md">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[var(--pb-accent)] to-[var(--pb-accent)] border border-yellow-400/40 flex items-center justify-center text-yellow-400 font-bold font-mono text-base shadow-md">
               {user.name.charAt(0).toUpperCase()}
             </div>
             <div>
@@ -663,7 +663,7 @@ export const AccountDrawer: React.FC<AccountDrawerProps> = ({
         </div>
 
         {/* Tab Nav Links */}
-        <div className="flex items-center px-4 py-2 border-b border-slate-400/10 bg-[#060B1E] overflow-x-auto scrollbar-none text-xs">
+        <div className="flex items-center px-4 py-2 border-b border-slate-400/10 bg-[var(--pb-surface)] overflow-x-auto scrollbar-none text-xs">
           {[
             { id: 'profile', label: 'Profile', icon: User },
             { id: 'library', label: 'Digital Library', icon: FolderLock },
@@ -708,7 +708,7 @@ export const AccountDrawer: React.FC<AccountDrawerProps> = ({
               {sampleDigitalKeys.map((item, idx) => (
                 <div
                   key={idx}
-                  className="p-4 rounded-2xl bg-[#070D22] border border-slate-400/15 space-y-2 relative"
+                  className="p-4 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 space-y-2 relative"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-xs text-white">{item.product}</span>
@@ -717,7 +717,7 @@ export const AccountDrawer: React.FC<AccountDrawerProps> = ({
                     </span>
                   </div>
 
-                  <div className="p-2.5 rounded-xl bg-[#040816] border border-yellow-400/25 flex items-center justify-between gap-2">
+                  <div className="p-2.5 rounded-xl bg-[var(--pb-deep)] border border-yellow-400/25 flex items-center justify-between gap-2">
                     <code className="text-xs font-mono text-yellow-300 select-all truncate">
                       {item.code}
                     </code>
@@ -747,7 +747,7 @@ export const AccountDrawer: React.FC<AccountDrawerProps> = ({
               {sampleSubscriptions.map((sub, idx) => (
                 <div
                   key={idx}
-                  className="p-4 rounded-2xl bg-[#070D22] border border-slate-400/15 space-y-2"
+                  className="p-4 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 space-y-2"
                 >
                   <div className="flex items-center justify-between">
                     <h5 className="font-bold text-xs text-white">{sub.name}</h5>
@@ -785,7 +785,7 @@ export const AccountDrawer: React.FC<AccountDrawerProps> = ({
 
           {(activeTab === 'profile' || activeTab === 'settings') && (
             <div className="space-y-4">
-              <div className="p-4 rounded-2xl bg-[#070D22] border border-slate-400/15 space-y-3">
+              <div className="p-4 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 space-y-3">
                 <div className="text-xs font-mono uppercase text-slate-400 tracking-wider">
                   Member Details
                 </div>
@@ -825,7 +825,7 @@ export const AccountDrawer: React.FC<AccountDrawerProps> = ({
                 )}
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#070D22] border border-slate-400/15 space-y-2 text-xs">
+              <div className="p-4 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 space-y-2 text-xs">
                 <div className="font-bold text-white flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-sky-400" />
                   <span>PlayBeat Security Guarantee</span>
@@ -839,7 +839,7 @@ export const AccountDrawer: React.FC<AccountDrawerProps> = ({
         </div>
 
         {/* Footer with Sign Out */}
-        <div className="p-4 border-t border-slate-400/15 bg-[#080E1C] flex items-center justify-between">
+        <div className="p-4 border-t border-slate-400/15 bg-[var(--pb-surface)] flex items-center justify-between">
           <button
             onClick={() => {
               onClose()

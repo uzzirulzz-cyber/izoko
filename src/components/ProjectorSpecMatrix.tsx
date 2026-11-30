@@ -26,7 +26,7 @@ export const ProjectorSpecMatrix: React.FC<ProjectorSpecMatrixProps> = ({
   onQuickView,
 }) => {
   return (
-    <section className="py-14 border-b border-slate-400/10 bg-[#050814] relative overflow-hidden">
+    <section className="py-14 border-b border-slate-400/10 bg-[var(--pb-deep)] relative overflow-hidden">
       {/* Water-Glow Background Effect */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] water-glow-layer blur-3xl opacity-30 pointer-events-none"></div>
 
@@ -44,10 +44,10 @@ export const ProjectorSpecMatrix: React.FC<ProjectorSpecMatrixProps> = ({
         </div>
 
         {/* Scrollable Comparison Table in Navy Glass */}
-        <div className="overflow-x-auto rounded-[22px] border border-slate-400/20 bg-[#0A122E]/90 backdrop-blur-xl shadow-2xl">
+        <div className="overflow-x-auto rounded-[22px] border border-slate-400/20 bg-[var(--pb-card)]/90 backdrop-blur-xl shadow-2xl">
           <table className="w-full text-left text-xs text-slate-200 border-collapse min-w-[720px]">
             <thead>
-              <tr className="border-b border-slate-400/15 bg-[#060B1E]">
+              <tr className="border-b border-slate-400/15 bg-[var(--pb-surface)]">
                 <th className="p-4 sm:p-5 font-mono text-[10px] uppercase tracking-wider text-slate-400 w-48">
                   Hardware Parameter
                 </th>
@@ -69,7 +69,7 @@ export const ProjectorSpecMatrix: React.FC<ProjectorSpecMatrixProps> = ({
             <tbody className="divide-y divide-slate-400/10">
               {/* Brightness ANSI */}
               <tr className="hover:bg-white/[0.02] transition">
-                <td className="p-4 sm:p-5 font-medium text-slate-400 bg-[#060B1E]/60 font-mono text-[11px]">
+                <td className="p-4 sm:p-5 font-medium text-slate-400 bg-[var(--pb-surface)]/60 font-mono text-[11px]">
                   ANSI Lumens Brightness
                 </td>
                 {projectors.map((p) => (
@@ -83,7 +83,7 @@ export const ProjectorSpecMatrix: React.FC<ProjectorSpecMatrixProps> = ({
 
               {/* Native Resolution */}
               <tr className="hover:bg-white/[0.02] transition">
-                <td className="p-4 sm:p-5 font-medium text-slate-400 bg-[#060B1E]/60 font-mono text-[11px]">
+                <td className="p-4 sm:p-5 font-medium text-slate-400 bg-[var(--pb-surface)]/60 font-mono text-[11px]">
                   Native Resolution
                 </td>
                 {projectors.map((p) => (
@@ -95,7 +95,7 @@ export const ProjectorSpecMatrix: React.FC<ProjectorSpecMatrixProps> = ({
 
               {/* Operating System */}
               <tr className="hover:bg-white/[0.02] transition">
-                <td className="p-4 sm:p-5 font-medium text-slate-400 bg-[#060B1E]/60 font-mono text-[11px]">
+                <td className="p-4 sm:p-5 font-medium text-slate-400 bg-[var(--pb-surface)]/60 font-mono text-[11px]">
                   Smart Operating System
                 </td>
                 {projectors.map((p) => (
@@ -107,7 +107,7 @@ export const ProjectorSpecMatrix: React.FC<ProjectorSpecMatrixProps> = ({
 
               {/* Processor & Memory */}
               <tr className="hover:bg-white/[0.02] transition">
-                <td className="p-4 sm:p-5 font-medium text-slate-400 bg-[#060B1E]/60 font-mono text-[11px]">
+                <td className="p-4 sm:p-5 font-medium text-slate-400 bg-[var(--pb-surface)]/60 font-mono text-[11px]">
                   Processor & Memory
                 </td>
                 {projectors.map((p) => (
@@ -119,7 +119,7 @@ export const ProjectorSpecMatrix: React.FC<ProjectorSpecMatrixProps> = ({
 
               {/* Wireless Connectivity */}
               <tr className="hover:bg-white/[0.02] transition">
-                <td className="p-4 sm:p-5 font-medium text-slate-400 bg-[#060B1E]/60 font-mono text-[11px]">
+                <td className="p-4 sm:p-5 font-medium text-slate-400 bg-[var(--pb-surface)]/60 font-mono text-[11px]">
                   Wireless Connectivity
                 </td>
                 {projectors.map((p) => (
@@ -138,7 +138,7 @@ export const ProjectorSpecMatrix: React.FC<ProjectorSpecMatrixProps> = ({
 
               {/* Auto Keystone & Focus */}
               <tr className="hover:bg-white/[0.02] transition">
-                <td className="p-4 sm:p-5 font-medium text-slate-400 bg-[#060B1E]/60 font-mono text-[11px]">
+                <td className="p-4 sm:p-5 font-medium text-slate-400 bg-[var(--pb-surface)]/60 font-mono text-[11px]">
                   Keystone & Focus
                 </td>
                 {projectors.map((p) => (
@@ -149,7 +149,7 @@ export const ProjectorSpecMatrix: React.FC<ProjectorSpecMatrixProps> = ({
               </tr>
 
               {/* Action Buttons */}
-              <tr className="bg-[#060B1E]">
+              <tr className="bg-[var(--pb-surface)]">
                 <td className="p-4 sm:p-5 font-mono text-[10px] uppercase text-slate-400">Order Allocation</td>
                 {projectors.map((p) => (
                   <td key={p.id} className="p-4 sm:p-5">

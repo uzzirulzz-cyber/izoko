@@ -89,7 +89,7 @@ const FAQ = [
 const FaqItem: React.FC<{ q: string; a: string }> = ({ q, a }) => {
   const [open, setOpen] = useState(false)
   return (
-    <div className="rounded-2xl bg-[#0A122E]/80 border border-slate-400/12 overflow-hidden">
+    <div className="rounded-2xl bg-[var(--pb-card)]/80 border border-slate-400/12 overflow-hidden">
       <button
         onClick={() => setOpen((o) => !o)}
         className="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left group"
@@ -159,7 +159,7 @@ export const DownloadPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#040816] text-slate-300">
+    <div className="min-h-screen bg-[var(--pb-canvas)] text-slate-300">
       {/* ================= HERO ================= */}
       <section className="relative overflow-hidden border-b border-slate-400/10">
         <div
@@ -231,8 +231,8 @@ export const DownloadPage: React.FC = () => {
             {/* mockup + QR */}
             <div className="lg:col-span-5 flex flex-col items-center gap-6">
               <div className="relative" aria-hidden="true">
-                <div className="w-[190px] h-[380px] sm:w-[210px] sm:h-[420px] rounded-[2.4rem] bg-gradient-to-b from-[#101B3F] to-[#050814] border border-slate-400/25 shadow-[0_24px_70px_rgba(0,0,0,0.65)] p-2">
-                  <div className="w-full h-full rounded-[2rem] bg-[#070C1F] overflow-hidden border border-slate-400/10 flex flex-col">
+                <div className="w-[190px] h-[380px] sm:w-[210px] sm:h-[420px] rounded-[2.4rem] bg-gradient-to-b from-[var(--pb-accent)] to-[var(--pb-deep)] border border-slate-400/25 shadow-[0_24px_70px_rgba(0,0,0,0.65)] p-2">
+                  <div className="w-full h-full rounded-[2rem] bg-[var(--pb-surface)] overflow-hidden border border-slate-400/10 flex flex-col">
                     <div className="h-6 flex items-center justify-center">
                       <div className="w-16 h-1.5 rounded-full bg-slate-400/30" />
                     </div>
@@ -243,20 +243,20 @@ export const DownloadPage: React.FC = () => {
                         <div className="w-3 h-3 rounded-full bg-slate-400/25" />
                       </div>
                     </div>
-                    <div className="mx-3 mt-2.5 h-7 rounded-lg bg-[#0A122E] border border-slate-400/10 flex items-center px-2">
+                    <div className="mx-3 mt-2.5 h-7 rounded-lg bg-[var(--pb-card)] border border-slate-400/10 flex items-center px-2">
                       <div className="w-3 h-3 rounded-full border border-slate-400/40" />
                       <div className="ml-2 h-1 w-20 rounded bg-slate-400/20" />
                     </div>
                     <div className="grid grid-cols-3 gap-1.5 p-3">
                       {['#F59E0B22', '#8B5CF622', '#10B98122', '#3B82F622', '#EF444422', '#F59E0B22'].map((c, i) => (
-                        <div key={i} className="h-14 rounded-lg bg-[#0A122E] border border-slate-400/10 p-1.5">
+                        <div key={i} className="h-14 rounded-lg bg-[var(--pb-card)] border border-slate-400/10 p-1.5">
                           <div className="w-5 h-5 rounded" style={{ background: c }} />
                           <div className="mt-1 h-1 w-6 rounded bg-slate-400/20" />
                         </div>
                       ))}
                     </div>
                     <div className="px-3">
-                      <div className="h-10 rounded-xl bg-[#0A122E] border border-amber-400/20 p-2 flex items-center gap-2">
+                      <div className="h-10 rounded-xl bg-[var(--pb-card)] border border-amber-400/20 p-2 flex items-center gap-2">
                         <Zap className="w-4 h-4 text-amber-400" />
                         <div className="flex-1">
                           <div className="h-1.5 w-16 rounded bg-slate-400/30" />
@@ -317,7 +317,7 @@ export const DownloadPage: React.FC = () => {
           {FEATURES.map((f) => (
             <div
               key={f.title}
-              className="rounded-2xl bg-[#0A122E]/80 border border-slate-400/12 p-5 hover:border-amber-400/30 hover:shadow-[0_0_30px_rgba(255,193,7,0.08)] transition-all duration-300"
+              className="rounded-2xl bg-[var(--pb-card)]/80 border border-slate-400/12 p-5 hover:border-amber-400/30 hover:shadow-[0_0_30px_rgba(255,193,7,0.08)] transition-all duration-300"
             >
               <span className="w-10 h-10 rounded-xl bg-amber-500/12 border border-amber-400/25 flex items-center justify-center mb-3.5">
                 <f.icon className="w-5 h-5 text-amber-400" />
@@ -330,7 +330,7 @@ export const DownloadPage: React.FC = () => {
       </section>
 
       {/* ================= SECURITY / TRUST ================= */}
-      <section className="border-y border-slate-400/10 bg-[#03060F]">
+      <section className="border-y border-slate-400/10 bg-[var(--pb-deep)]">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
           <div className="flex items-center gap-2.5 mb-6 justify-center">
             <ShieldCheck className="w-5 h-5 text-emerald-400" />
@@ -338,7 +338,7 @@ export const DownloadPage: React.FC = () => {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {SECURITY.map((s) => (
-              <div key={s.label} className="flex items-start gap-2.5 rounded-xl bg-[#0A122E]/70 border border-slate-400/10 p-3.5">
+              <div key={s.label} className="flex items-start gap-2.5 rounded-xl bg-[var(--pb-card)]/70 border border-slate-400/10 p-3.5">
                 <s.icon className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
                 <span className="text-xs text-slate-300 leading-relaxed">{s.label}</span>
               </div>
@@ -353,7 +353,7 @@ export const DownloadPage: React.FC = () => {
 
       {/* ================= PWA DISTINCTION ================= */}
       <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12">
-        <div className="rounded-2xl bg-[#0A122E]/80 border border-violet-400/20 p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6">
+        <div className="rounded-2xl bg-[var(--pb-card)]/80 border border-violet-400/20 p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6">
           <span className="w-14 h-14 rounded-2xl bg-violet-500/12 border border-violet-400/30 flex items-center justify-center shrink-0">
             <CloudOff className="w-7 h-7 text-violet-300" />
           </span>
@@ -392,7 +392,7 @@ export const DownloadPage: React.FC = () => {
 
       {/* ================= SUPPORT ================= */}
       <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pb-16">
-        <div className="rounded-2xl bg-gradient-to-br from-[#0A122E] to-[#0D1830] border border-amber-400/20 p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-5">
+        <div className="rounded-2xl bg-gradient-to-br from-[var(--pb-card)] to-[var(--pb-accent)] border border-amber-400/20 p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-5">
           <span className="w-12 h-12 rounded-2xl bg-amber-500/12 border border-amber-400/30 flex items-center justify-center shrink-0">
             <Headphones className="w-6 h-6 text-amber-400" />
           </span>

@@ -62,7 +62,7 @@ function ServicesPortfolioPageBase({ onNavigate }: ServicesPortfolioPageProps) {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#050913] text-[#F2F5FA]">
+    <div className="min-h-screen bg-[var(--pb-canvas)] text-[#F2F5FA]">
       <div aria-hidden="true" className="pointer-events-none fixed inset-0" style={PAGE_BG} />
       <div className="relative">
         <main>

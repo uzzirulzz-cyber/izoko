@@ -281,7 +281,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header
-      className={`pb-mont z-40 w-full bg-[#040a1c]/97 backdrop-blur-2xl border-b border-[#172a57] shadow-2xl transition-all ${
+      className={`pb-mont z-40 w-full bg-[var(--pb-deep)]/97 backdrop-blur-2xl border-b border-[var(--pb-line)] shadow-2xl transition-all ${
         floating
           ? `fixed inset-x-0 top-0 transition-transform duration-300 ${
               floatedVisible ? 'translate-y-0' : '-translate-y-full pointer-events-none'
@@ -291,7 +291,7 @@ export const Header: React.FC<HeaderProps> = ({
     >
       {/* ============ Row 0 — Utility top bar (collapses on scroll) ============ */}
       <div
-        className={`overflow-hidden transition-all duration-300 bg-[#030816] border-b border-[#172a57] ${
+        className={`overflow-hidden transition-all duration-300 bg-[var(--pb-deep)] border-b border-[var(--pb-line)] ${
           scrolled ? 'max-h-0 border-b-0' : 'max-h-16'
         }`}
       >
@@ -352,7 +352,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <ChevronDown className={`w-3 h-3 transition-transform ${currencyDropdownOpen ? 'rotate-180' : ''}`} />
               </button>
               {currencyDropdownOpen && (
-                <div className="absolute right-0 mt-3 w-44 rounded-2xl bg-[#0a1534] border border-[#1b2f63] shadow-2xl py-2 z-50 animate-in fade-in zoom-in-95 duration-150">
+                <div className="absolute right-0 mt-3 w-44 rounded-2xl bg-[var(--pb-card)] border border-[var(--pb-line)] shadow-2xl py-2 z-50 animate-in fade-in zoom-in-95 duration-150">
                   {SUPPORTED_CURRENCIES.map((code) => (
                     <button
                       key={code}
@@ -408,7 +408,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Big glowing search pill — input + category select + blue button */}
         <form
-          className="flex-1 min-w-0 hidden md:flex items-center h-[52px] rounded-full bg-gradient-to-b from-[#0c2257] to-[#08173e] border-2 border-[#1d6fe0] shadow-[0_0_24px_rgba(31,134,255,0.25),inset_0_0_18px_rgba(31,134,255,0.1)] overflow-hidden"
+          className="flex-1 min-w-0 hidden md:flex items-center h-[52px] rounded-full bg-gradient-to-b from-[var(--pb-accent)] to-[var(--pb-accent)] border-2 border-[#1d6fe0] shadow-[0_0_24px_rgba(31,134,255,0.25),inset_0_0_18px_rgba(31,134,255,0.1)] overflow-hidden"
           onSubmit={(e) => {
             e.preventDefault()
             if (onSearchSubmit) onSearchSubmit()
@@ -441,13 +441,13 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => setCategoriesDropdownOpen(!categoriesDropdownOpen)}
-              className="flex items-center gap-1.5 h-9 mr-2 px-3.5 rounded-xl bg-[#0b1b46] border border-[#1b2f63] text-[13.5px] font-semibold text-[#eef2ff] hover:border-[#2a4a9e] transition whitespace-nowrap"
+              className="flex items-center gap-1.5 h-9 mr-2 px-3.5 rounded-xl bg-[var(--pb-accent)] border border-[var(--pb-line)] text-[13.5px] font-semibold text-[#eef2ff] hover:border-[var(--pb-line)] transition whitespace-nowrap"
             >
               {selectedCategory === 'all' ? 'All Categories' : selectedCategory}
               <ChevronDown className={`w-3.5 h-3.5 transition-transform ${categoriesDropdownOpen ? 'rotate-180' : ''}`} />
             </button>
             {categoriesDropdownOpen && (
-              <div className="absolute right-0 top-full mt-3 w-56 rounded-2xl bg-[#0a1534] border border-[#1b2f63] shadow-2xl py-2 z-50 animate-in fade-in zoom-in-95 duration-150">
+              <div className="absolute right-0 top-full mt-3 w-56 rounded-2xl bg-[var(--pb-card)] border border-[var(--pb-line)] shadow-2xl py-2 z-50 animate-in fade-in zoom-in-95 duration-150">
                 {[
                   { label: 'All Categories', go: () => onSelectCategory('all') },
                   ...NAV_CATEGORIES.map((c) => ({ label: c.name, go: () => onNavigate(c.path) })),
@@ -487,7 +487,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             id="header-mobile-menu-btn"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-xl bg-[#0a1534] border border-[#1b2f63] hover:border-[#ffc21a]/50 text-[#9db0dc] hover:text-white transition"
+            className="lg:hidden p-2 rounded-xl bg-[var(--pb-card)] border border-[var(--pb-line)] hover:border-[#ffc21a]/50 text-[#9db0dc] hover:text-white transition"
             title="Menu"
             aria-label="Open navigation menu"
             aria-expanded={mobileMenuOpen}
@@ -533,7 +533,7 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="relative">
                 <User className="w-[22px] h-[22px] text-[#eef2ff] group-hover:text-white transition" />
                 {user && (
-                  <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#27d17f] border-2 border-[#040a1c]"></span>
+                  <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#27d17f] border-2 border-[var(--pb-deep)]"></span>
                 )}
               </span>
               <span className="leading-tight hidden lg:block">
@@ -545,8 +545,8 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
 
             {profileDropdownOpen && user && (
-              <div className="absolute right-0 mt-4 w-56 rounded-2xl bg-[#0a1534] border border-[#1b2f63] shadow-2xl backdrop-blur-2xl py-2 z-50 animate-in fade-in zoom-in-95 duration-150">
-                <div className="px-4 py-2 border-b border-[#172a57] mb-1">
+              <div className="absolute right-0 mt-4 w-56 rounded-2xl bg-[var(--pb-card)] border border-[var(--pb-line)] shadow-2xl backdrop-blur-2xl py-2 z-50 animate-in fade-in zoom-in-95 duration-150">
+                <div className="px-4 py-2 border-b border-[var(--pb-line)] mb-1">
                   <div className="text-xs font-bold text-white truncate">{user.name}</div>
                   <div className="text-[10px] text-[#9db0dc] font-mono truncate">{user.email}</div>
                 </div>
@@ -585,7 +585,7 @@ export const Header: React.FC<HeaderProps> = ({
                     onSignOut()
                     setProfileDropdownOpen(false)
                   }}
-                  className="w-full flex items-center gap-2.5 px-4 py-2 text-xs text-rose-400 hover:bg-rose-500/10 transition border-t border-[#172a57] mt-1"
+                  className="w-full flex items-center gap-2.5 px-4 py-2 text-xs text-rose-400 hover:bg-rose-500/10 transition border-t border-[var(--pb-line)] mt-1"
                 >
                   <LogOut className="w-4 h-4" />
                   <span>Sign Out</span>
@@ -633,10 +633,10 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Mobile search row (below md) */}
       <div className="md:hidden px-4 pb-3">
         <div
-          className={`flex items-center h-11 rounded-full bg-gradient-to-b from-[#0c2257] to-[#08173e] border transition-all duration-300 ${
+          className={`flex items-center h-11 rounded-full bg-gradient-to-b from-[var(--pb-accent)] to-[var(--pb-accent)] border transition-all duration-300 ${
             searchFocused
               ? 'border-[#1d6fe0] ring-2 ring-[#1f86ff]/20'
-              : 'border-[#1b2f63]'
+              : 'border-[var(--pb-line)]'
           }`}
         >
           <Search className="w-4 h-4 ml-4 text-[#8ea3d6] shrink-0" />
@@ -663,8 +663,8 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* ============ Row 2 — Category pill nav ============ */}
-      <div className="mx-4 sm:mx-6 lg:mx-10 mb-2 hidden lg:block rounded-3xl border border-[#172a57] bg-gradient-to-b from-[#0b183a] to-[#08122d] shadow-[0_12px_32px_rgba(0,0,0,0.22)]">
-        <nav aria-label="Store categories" className="flex flex-wrap gap-1.5 items-center p-2 border-b border-[#172a57]">
+      <div className="mx-4 sm:mx-6 lg:mx-10 mb-2 hidden lg:block rounded-3xl border border-[var(--pb-line)] bg-gradient-to-b from-[var(--pb-accent)] to-[var(--pb-accent)] shadow-[0_12px_32px_rgba(0,0,0,0.22)]">
+        <nav aria-label="Store categories" className="flex flex-wrap gap-1.5 items-center p-2 border-b border-[var(--pb-line)]">
         {HERO_NAV.map((item) => {
           const Icon = item.icon
           // Active state: Home pill on the untouched storefront, All Products
@@ -680,7 +680,7 @@ export const Header: React.FC<HeaderProps> = ({
               className={`flex items-center justify-center gap-1.5 min-w-[92px] px-3.5 py-2.5 rounded-full border border-transparent text-[13.5px] font-semibold transition whitespace-nowrap ${
                 active
                   ? 'bg-gradient-to-b from-[#3592ff] to-[#1568e6] text-white shadow-[0_4px_18px_rgba(31,134,255,0.4)]'
-                  : 'text-[#c9d5fa] hover:bg-[#13275a] hover:text-white'
+                  : 'text-[#c9d5fa] hover:bg-[var(--pb-accent-hover)] hover:text-white'
               }`}
             >
               <Icon
@@ -697,19 +697,19 @@ export const Header: React.FC<HeaderProps> = ({
         <nav aria-label="Featured storefront links" className="flex flex-wrap items-center justify-end gap-1.5 p-2">
         <button
           onClick={() => (onOpenTrending ? onOpenTrending() : onOpenBrowseCategories())}
-          className="flex items-center justify-center gap-2 min-w-[92px] px-3.5 py-2.5 rounded-full border border-[#2a3c6e] bg-[#0a1634] text-[13.5px] font-semibold text-[#ff6a2b] hover:bg-[#13275a] transition whitespace-nowrap"
+          className="flex items-center justify-center gap-2 min-w-[92px] px-3.5 py-2.5 rounded-full border border-[var(--pb-line)] bg-[var(--pb-card)] text-[13.5px] font-semibold text-[#ff6a2b] hover:bg-[var(--pb-accent-hover)] transition whitespace-nowrap"
         >
           <Flame className="w-4 h-4" /> Trending
         </button>
         <button
           onClick={onOpenOffers}
-          className="flex items-center justify-center gap-2 min-w-[92px] px-3.5 py-2.5 rounded-full border border-[#2a3c6e] bg-[#0a1634] text-[13.5px] font-semibold text-[#ff6ad5] hover:bg-[#13275a] transition whitespace-nowrap"
+          className="flex items-center justify-center gap-2 min-w-[92px] px-3.5 py-2.5 rounded-full border border-[var(--pb-line)] bg-[var(--pb-card)] text-[13.5px] font-semibold text-[#ff6ad5] hover:bg-[var(--pb-accent-hover)] transition whitespace-nowrap"
         >
           <Tag className="w-4 h-4" /> Deals
         </button>
         <button
           onClick={() => (onOpenBestValue ? onOpenBestValue() : onOpenOffers())}
-          className="flex items-center justify-center gap-2 min-w-[92px] px-3.5 py-2.5 rounded-full border border-[#2a3c6e] bg-[#0a1634] text-[13.5px] font-semibold text-[#c46bff] hover:bg-[#13275a] transition whitespace-nowrap"
+          className="flex items-center justify-center gap-2 min-w-[92px] px-3.5 py-2.5 rounded-full border border-[var(--pb-line)] bg-[var(--pb-card)] text-[13.5px] font-semibold text-[#c46bff] hover:bg-[var(--pb-accent-hover)] transition whitespace-nowrap"
         >
           <Star className="w-4 h-4" /> Best Value
         </button>
@@ -731,8 +731,8 @@ export const Header: React.FC<HeaderProps> = ({
             }}
             className={`flex items-center justify-center gap-2 min-w-[92px] px-3.5 py-2.5 rounded-full border text-[13.5px] font-semibold transition whitespace-nowrap ${
               bsMenuOpen
-                ? 'border-[#3d8bff]/60 bg-[#13275a] text-[#7db4ff]'
-                : 'border-[#2a3c6e] bg-[#0a1634] text-[#5db3ff] hover:bg-[#13275a]'
+                ? 'border-[#3d8bff]/60 bg-[var(--pb-accent-hover)] text-[#7db4ff]'
+                : 'border-[var(--pb-line)] bg-[var(--pb-card)] text-[#5db3ff] hover:bg-[var(--pb-accent-hover)]'
             }`}
           >
             <Briefcase className="w-4 h-4" /> Business Solutions
@@ -741,7 +741,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           {bsMenuOpen && (
             <div
-              className="fixed w-[min(720px,88vw)] rounded-2xl bg-[#091330] border border-[#1b2f63] shadow-2xl backdrop-blur-2xl p-5 z-[80] animate-in fade-in zoom-in-95 duration-150"
+              className="fixed w-[min(720px,88vw)] rounded-2xl bg-[var(--pb-accent)] border border-[var(--pb-line)] shadow-2xl backdrop-blur-2xl p-5 z-[80] animate-in fade-in zoom-in-95 duration-150"
               style={{ left: bsMenuPos.left, top: bsMenuPos.top }}
             >
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
@@ -768,7 +768,7 @@ export const Header: React.FC<HeaderProps> = ({
                   </div>
                 ))}
               </div>
-              <div className="mt-4 pt-3 border-t border-[#1b2f63] flex items-center justify-between gap-2">
+              <div className="mt-4 pt-3 border-t border-[var(--pb-line)] flex items-center justify-between gap-2">
                 <button
                   onClick={() => {
                     setBsMenuOpen(false)
@@ -799,7 +799,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div
           ref={mobileMenuRef}
           id="header-mobile-menu"
-          className="lg:hidden absolute top-full left-0 right-0 max-h-[calc(100vh-64px)] overflow-y-auto bg-[#040a1c]/98 backdrop-blur-2xl border-b border-[#172a57] shadow-2xl animate-in fade-in slide-in-from-top-2 duration-150"
+          className="lg:hidden absolute top-full left-0 right-0 max-h-[calc(100vh-64px)] overflow-y-auto bg-[var(--pb-deep)]/98 backdrop-blur-2xl border-b border-[var(--pb-line)] shadow-2xl animate-in fade-in slide-in-from-top-2 duration-150"
         >
           <div className="px-4 py-4 space-y-1">
             {[
@@ -846,7 +846,7 @@ export const Header: React.FC<HeaderProps> = ({
               {bsMobileOpen && (
                 <div className="mt-1.5 space-y-2">
                   {BS_MENU.map((col) => (
-                    <div key={col.group} className="rounded-xl bg-[#0A122E] border border-slate-400/10 p-2">
+                    <div key={col.group} className="rounded-xl bg-[var(--pb-card)] border border-slate-400/10 p-2">
                       <div className="px-2 pt-1 pb-1.5 text-[10px] font-mono uppercase tracking-wider text-sky-300/90 font-semibold">
                         {col.group}
                       </div>
@@ -871,7 +871,7 @@ export const Header: React.FC<HeaderProps> = ({
                         setMobileMenuOpen(false)
                         onNavigate('/services')
                       }}
-                      className="px-3 py-2.5 rounded-xl bg-[#0A122E] border border-slate-400/10 text-xs font-semibold text-sky-300 hover:border-sky-400/40 transition"
+                      className="px-3 py-2.5 rounded-xl bg-[var(--pb-card)] border border-slate-400/10 text-xs font-semibold text-sky-300 hover:border-sky-400/40 transition"
                     >
                       View All Services
                     </button>
@@ -900,7 +900,7 @@ export const Header: React.FC<HeaderProps> = ({
                     setMobileMenuOpen(false)
                     onNavigate(cat.path)
                   }}
-                  className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[#0a1534] border border-[#1b2f63] text-xs text-[#c9d5fa] hover:text-white hover:border-[#ffc21a]/40 transition text-left"
+                  className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[var(--pb-card)] border border-[var(--pb-line)] text-xs text-[#c9d5fa] hover:text-white hover:border-[#ffc21a]/40 transition text-left"
                 >
                   <cat.icon className="w-3.5 h-3.5 text-[#ffc21a] shrink-0" />
                   {cat.name}
@@ -919,7 +919,7 @@ export const Header: React.FC<HeaderProps> = ({
                     setMobileMenuOpen(false)
                     onNavigate(sub.path)
                   }}
-                  className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[#0a1534] border border-[#1b2f63] text-xs text-[#c9d5fa] hover:text-white hover:border-[#1f86ff]/40 transition text-left"
+                  className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[var(--pb-card)] border border-[var(--pb-line)] text-xs text-[#c9d5fa] hover:text-white hover:border-[#1f86ff]/40 transition text-left"
                 >
                   <sub.icon className="w-3.5 h-3.5 text-[#5db3ff] shrink-0" />
                   {sub.name}
@@ -930,7 +930,7 @@ export const Header: React.FC<HeaderProps> = ({
                   setMobileMenuOpen(false)
                   onNavigate('/compare')
                 }}
-                className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[#0a1534] border border-[#1b2f63] text-xs text-[#5db3ff] hover:text-[#8ecbff] hover:border-[#1f86ff]/40 transition text-left"
+                className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-[var(--pb-card)] border border-[var(--pb-line)] text-xs text-[#5db3ff] hover:text-[#8ecbff] hover:border-[#1f86ff]/40 transition text-left"
               >
                 <GitCompareArrows className="w-3.5 h-3.5 text-[#5db3ff]" />
                 Projector Comparison

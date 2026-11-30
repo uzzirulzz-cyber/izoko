@@ -222,7 +222,7 @@ function ServiceRequestPageBase({ onNavigate }: ServiceRequestPageProps) {
   }
 
   return (
-    <div className="min-h-screen bg-[#050913] text-[#F2F5FA]">
+    <div className="min-h-screen bg-[var(--pb-canvas)] text-[#F2F5FA]">
       <div aria-hidden="true" className="pointer-events-none fixed inset-0" style={PAGE_BG} />
       <div className="relative">
         <main>
@@ -535,7 +535,7 @@ function controlClass(error?: string) {
 
 function selectClass(error?: string) {
   // Native <select> — keep the OS arrow, but render the dropdown dark.
-  return `${controlClass(error)} [&>option]:bg-[#0a1426] [&>option]:text-slate-100`;
+  return `${controlClass(error)} [&>option]:bg-[var(--pb-accent)] [&>option]:text-slate-100`;
 }
 
 function Field({

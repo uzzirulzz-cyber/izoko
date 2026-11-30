@@ -58,12 +58,12 @@ export const CmsHomepageSections: React.FC = () => {
   const faqs = sections.filter((s) => s.type === 'faq')
 
   return (
-    <div className="w-full bg-[#050814]">
+    <div className="w-full bg-[var(--pb-deep)]">
       {/* Banner blocks */}
       {banners.map((s) => (
         <section key={s.id} className="w-full py-6">
           <div className="max-w-[1600px] mx-auto px-4 sm:px-6">
-            <div className="relative overflow-hidden rounded-2xl border border-[#FFC107]/25 bg-gradient-to-r from-[#0A122E] via-[#0d1734] to-[#0A122E] px-6 py-7 sm:px-10">
+            <div className="relative overflow-hidden rounded-2xl border border-[#FFC107]/25 bg-gradient-to-r from-[var(--pb-card)] via-[var(--pb-accent)] to-[var(--pb-card)] px-6 py-7 sm:px-10">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   {s.badge && (
@@ -77,7 +77,7 @@ export const CmsHomepageSections: React.FC = () => {
                 {s.link && (
                   <a
                     href={s.link}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFC107] text-[#0b1020] text-sm font-bold hover:bg-[#ffd54d] transition shrink-0"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FFC107] text-[var(--pb-surface)] text-sm font-bold hover:bg-[#ffd54d] transition shrink-0"
                   >
                     {s.linkLabel || 'Learn More'}
                   </a>
@@ -103,7 +103,7 @@ export const CmsHomepageSections: React.FC = () => {
               {s.items.map((t, i) => (
                 <figure
                   key={i}
-                  className="rounded-2xl border border-slate-400/15 bg-[#0A122E] p-5 flex flex-col gap-3"
+                  className="rounded-2xl border border-slate-400/15 bg-[var(--pb-card)] p-5 flex flex-col gap-3"
                 >
                   <div className="flex gap-0.5">
                     {Array.from({ length: 5 }).map((_, k) => (
@@ -140,7 +140,7 @@ export const CmsHomepageSections: React.FC = () => {
                 const key = `${s.id}-${i}`
                 const open = openFaq === key
                 return (
-                  <div key={key} className="rounded-xl border border-slate-400/15 bg-[#0A122E] overflow-hidden">
+                  <div key={key} className="rounded-xl border border-slate-400/15 bg-[var(--pb-card)] overflow-hidden">
                     <button
                       onClick={() => setOpenFaq(open ? null : key)}
                       className="w-full flex items-center justify-between gap-3 px-5 py-4 text-left"

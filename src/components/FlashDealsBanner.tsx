@@ -39,7 +39,7 @@ export const FlashDealsBanner: React.FC<FlashDealsBannerProps> = ({
   if (flashProducts.length === 0) return null
 
   return (
-    <section className="py-7 border-b border-slate-400/10 bg-[#050814] relative overflow-hidden">
+    <section className="py-7 border-b border-slate-400/10 bg-[var(--pb-deep)] relative overflow-hidden">
       {/* Dynamic Water-Glow Layer */}
       <div className="absolute top-1/2 left-1/3 w-96 h-96 water-glow-layer blur-3xl opacity-35 pointer-events-none"></div>
 
@@ -66,19 +66,19 @@ export const FlashDealsBanner: React.FC<FlashDealsBannerProps> = ({
           </div>
 
           {/* Countdown Clock Badge */}
-          <div className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#0A122E] border border-slate-400/20 text-xs text-slate-300 shrink-0 font-mono shadow-sm">
+          <div className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[var(--pb-card)] border border-slate-400/20 text-xs text-slate-300 shrink-0 font-mono shadow-sm">
             <Clock className="w-4 h-4 text-yellow-400" />
             <span className="text-slate-400">Offer Expires:</span>
             <div className="flex items-center gap-1 font-mono font-bold text-yellow-400">
-              <span className="bg-[#060B1E] px-2 py-0.5 rounded-lg border border-slate-400/15 text-slate-100">
+              <span className="bg-[var(--pb-surface)] px-2 py-0.5 rounded-lg border border-slate-400/15 text-slate-100">
                 {String(timeLeft.hours).padStart(2, '0')}h
               </span>
               <span className="text-slate-500">:</span>
-              <span className="bg-[#060B1E] px-2 py-0.5 rounded-lg border border-slate-400/15 text-slate-100">
+              <span className="bg-[var(--pb-surface)] px-2 py-0.5 rounded-lg border border-slate-400/15 text-slate-100">
                 {String(timeLeft.minutes).padStart(2, '0')}m
               </span>
               <span className="text-slate-500">:</span>
-              <span className="bg-[#060B1E] px-2 py-0.5 rounded-lg border border-slate-400/15 text-yellow-300">
+              <span className="bg-[var(--pb-surface)] px-2 py-0.5 rounded-lg border border-slate-400/15 text-yellow-300">
                 {String(timeLeft.seconds).padStart(2, '0')}s
               </span>
             </div>
@@ -97,10 +97,10 @@ export const FlashDealsBanner: React.FC<FlashDealsBannerProps> = ({
                 key={product.id}
                 id={`flash-card-${product.id}`}
                 onClick={() => onQuickView(product)}
-                className="group relative rounded-[18px] bg-[#0A122E] border border-slate-400/15 hover:border-yellow-400/40 p-4 transition-all duration-300 cursor-pointer flex flex-col justify-between hover:shadow-[0_12px_30px_-8px_rgba(0,0,0,0.8),0_0_20px_-3px_rgba(250,204,21,0.15)]"
+                className="group relative rounded-[18px] bg-[var(--pb-card)] border border-slate-400/15 hover:border-yellow-400/40 p-4 transition-all duration-300 cursor-pointer flex flex-col justify-between hover:shadow-[0_12px_30px_-8px_rgba(0,0,0,0.8),0_0_20px_-3px_rgba(250,204,21,0.15)]"
               >
                 <div className="flex gap-3.5">
-                  <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-[#060B1E] shrink-0 border border-slate-400/20">
+                  <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-[var(--pb-surface)] shrink-0 border border-slate-400/20">
                     <img
                       src={product.image}
                       alt={product.name}
@@ -139,7 +139,7 @@ export const FlashDealsBanner: React.FC<FlashDealsBannerProps> = ({
                     <span>Allocated: 84%</span>
                     <span className="text-yellow-400 font-bold">In High Demand</span>
                   </div>
-                  <div className="w-full h-1.5 rounded-full bg-[#060B1E] overflow-hidden border border-slate-400/10">
+                  <div className="w-full h-1.5 rounded-full bg-[var(--pb-surface)] overflow-hidden border border-slate-400/10">
                     <div className="h-full bg-gradient-to-r from-yellow-500 to-amber-400 w-[84%] rounded-full shadow-sm"></div>
                   </div>
                 </div>

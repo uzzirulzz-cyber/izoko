@@ -90,11 +90,11 @@ export const Footer: React.FC<{ cms?: FooterCms | null }> = ({ cms }) => {
 
   return (
     <>
-      <footer className="w-full bg-[#040816] border-t border-slate-400/10 text-slate-400 text-xs">
+      <footer className="w-full bg-[var(--pb-deep)] border-t border-slate-400/10 text-slate-400 text-xs">
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 py-12">
           {/* ============ APP CTA BAND (premium, compact) ============ */}
           {showApps && (
-            <div className="mb-10 rounded-2xl bg-gradient-to-r from-[#0A122E]/95 via-[#0D1531] to-[#0A122E]/95 border border-amber-400/20 p-5 sm:p-6 relative overflow-hidden">
+            <div className="mb-10 rounded-2xl bg-gradient-to-r from-[var(--pb-card)]/95 via-[var(--pb-card)] to-[var(--pb-card)]/95 border border-amber-400/20 p-5 sm:p-6 relative overflow-hidden">
               <div
                 className="pointer-events-none absolute -top-16 right-10 w-56 h-56 rounded-full bg-amber-500/[0.08] blur-2xl"
                 aria-hidden="true"
@@ -148,7 +148,7 @@ export const Footer: React.FC<{ cms?: FooterCms | null }> = ({ cms }) => {
                 href="https://playbeat.live"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-3 p-2.5 pr-4 rounded-2xl bg-[#0A122E]/80 border border-slate-400/15 hover:border-sky-400/50 transition-all duration-300 hover:-translate-y-0.5 max-w-[260px]"
+                className="group flex items-center gap-3 p-2.5 pr-4 rounded-2xl bg-[var(--pb-card)]/80 border border-slate-400/15 hover:border-sky-400/50 transition-all duration-300 hover:-translate-y-0.5 max-w-[260px]"
               >
                 <img
                   src="/playbeat-live-icon.webp"
@@ -330,7 +330,7 @@ export const Footer: React.FC<{ cms?: FooterCms | null }> = ({ cms }) => {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-3">
               <a
                 href={`mailto:${contactEmail}`}
-                className="group flex items-start gap-3 p-3.5 rounded-2xl bg-[#0A122E]/80 border border-slate-400/15 hover:border-yellow-400/50 transition-all duration-300 hover:-translate-y-0.5"
+                className="group flex items-start gap-3 p-3.5 rounded-2xl bg-[var(--pb-card)]/80 border border-slate-400/15 hover:border-yellow-400/50 transition-all duration-300 hover:-translate-y-0.5"
               >
                 <span className="w-8 h-8 rounded-xl bg-yellow-500/15 border border-yellow-400/30 flex items-center justify-center shrink-0">
                   <Mail className="w-3.5 h-3.5 text-yellow-400" />
@@ -344,7 +344,7 @@ export const Footer: React.FC<{ cms?: FooterCms | null }> = ({ cms }) => {
                 href={waLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-start gap-3 p-3.5 rounded-2xl bg-[#0A122E]/80 border border-slate-400/15 hover:border-emerald-400/50 transition-all duration-300 hover:-translate-y-0.5"
+                className="group flex items-start gap-3 p-3.5 rounded-2xl bg-[var(--pb-card)]/80 border border-slate-400/15 hover:border-emerald-400/50 transition-all duration-300 hover:-translate-y-0.5"
               >
                 <span className="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center shrink-0">
                   <Phone className="w-3.5 h-3.5 text-emerald-400" />
@@ -356,7 +356,7 @@ export const Footer: React.FC<{ cms?: FooterCms | null }> = ({ cms }) => {
               </a>
               <a
                 href={`tel:${contactPhone.replace(/\s/g, '')}`}
-                className="group flex items-start gap-3 p-3.5 rounded-2xl bg-[#0A122E]/80 border border-slate-400/15 hover:border-sky-400/50 transition-all duration-300 hover:-translate-y-0.5"
+                className="group flex items-start gap-3 p-3.5 rounded-2xl bg-[var(--pb-card)]/80 border border-slate-400/15 hover:border-sky-400/50 transition-all duration-300 hover:-translate-y-0.5"
               >
                 <span className="w-8 h-8 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center shrink-0">
                   <Phone className="w-3.5 h-3.5 text-sky-400" />
@@ -370,7 +370,7 @@ export const Footer: React.FC<{ cms?: FooterCms | null }> = ({ cms }) => {
                 href={mapLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-start gap-3 p-3.5 rounded-2xl bg-[#0A122E]/80 border border-slate-400/15 hover:border-pink-400/50 transition-all duration-300 hover:-translate-y-0.5"
+                className="group flex items-start gap-3 p-3.5 rounded-2xl bg-[var(--pb-card)]/80 border border-slate-400/15 hover:border-pink-400/50 transition-all duration-300 hover:-translate-y-0.5"
               >
                 <span className="w-8 h-8 rounded-xl bg-pink-500/15 border border-pink-400/30 flex items-center justify-center shrink-0">
                   <MapPin className="w-3.5 h-3.5 text-pink-400" />
@@ -386,7 +386,7 @@ export const Footer: React.FC<{ cms?: FooterCms | null }> = ({ cms }) => {
 
             {/* Registered office · WhatsApp order lines · Quick messaging */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div className="p-4 rounded-2xl bg-[#0A122E]/60 border border-slate-400/15">
+              <div className="p-4 rounded-2xl bg-[var(--pb-card)]/60 border border-slate-400/15">
                 <div className="flex items-center gap-2 mb-2">
                   <MapPin className="w-3.5 h-3.5 text-yellow-400" />
                   <span className="text-[11px] font-bold text-white">Registered Office</span>
@@ -403,7 +403,7 @@ export const Footer: React.FC<{ cms?: FooterCms | null }> = ({ cms }) => {
                 </a>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#0A122E]/60 border border-slate-400/15">
+              <div className="p-4 rounded-2xl bg-[var(--pb-card)]/60 border border-slate-400/15">
                 <div className="flex items-center gap-2 mb-2.5">
                   <Phone className="w-3.5 h-3.5 text-emerald-400" />
                   <span className="text-[11px] font-bold text-white">WhatsApp Order Lines</span>
@@ -415,7 +415,7 @@ export const Footer: React.FC<{ cms?: FooterCms | null }> = ({ cms }) => {
                       href={`https://wa.me/${l.num}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[#060B1E] border border-slate-400/15 hover:border-emerald-400/40 transition group"
+                      className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[var(--pb-surface)] border border-slate-400/15 hover:border-emerald-400/40 transition group"
                     >
                       <span className="text-[10px] text-slate-400 truncate">{l.label}</span>
                       <span className="text-[10px] font-mono font-bold text-emerald-300 group-hover:text-emerald-200 shrink-0">{l.pretty}</span>
@@ -424,7 +424,7 @@ export const Footer: React.FC<{ cms?: FooterCms | null }> = ({ cms }) => {
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#0A122E]/60 border border-slate-400/15">
+              <div className="p-4 rounded-2xl bg-[var(--pb-card)]/60 border border-slate-400/15">
                 <div className="flex items-center gap-2 mb-2">
                   <MessageSquare className="w-3.5 h-3.5 text-sky-400" />
                   <span className="text-[11px] font-bold text-white">Quick Messaging</span>
@@ -505,7 +505,7 @@ export const Footer: React.FC<{ cms?: FooterCms | null }> = ({ cms }) => {
                 <a
                   key={btn.href}
                   href={btn.href}
-                  className={`group relative flex items-center gap-3 p-3.5 rounded-2xl bg-[#0A122E]/80 border border-slate-400/15 backdrop-blur transition-all duration-300 hover:-translate-y-0.5 ${btn.glow}`}
+                  className={`group relative flex items-center gap-3 p-3.5 rounded-2xl bg-[var(--pb-card)]/80 border border-slate-400/15 backdrop-blur transition-all duration-300 hover:-translate-y-0.5 ${btn.glow}`}
                 >
                   <span
                     className={`w-9 h-9 rounded-xl border flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300 ${btn.chip}`}

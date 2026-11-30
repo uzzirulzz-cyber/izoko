@@ -25,7 +25,7 @@ export const LiveTVSection: React.FC<LiveTVSectionProps> = ({ onWatchNow }) => {
   return (
     <section
       id="playbeat-live-tv"
-      className="w-full py-12 bg-[#1A2129] border-y border-white/[0.06] relative overflow-hidden"
+      className="w-full py-12 bg-[var(--pb-canvas)] border-y border-white/[0.06] relative overflow-hidden"
     >
       {/* Ambient glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-blue-500/10 blur-[100px] rounded-full -z-10" />
@@ -68,10 +68,10 @@ export const LiveTVSection: React.FC<LiveTVSectionProps> = ({ onWatchNow }) => {
           {FEATURED_CHANNELS.map((ch) => (
             <div
               key={ch.name}
-              className="group relative rounded-xl bg-[#0A122E] border border-slate-400/15 overflow-hidden hover:border-amber-500/40 transition-all cursor-pointer"
+              className="group relative rounded-xl bg-[var(--pb-card)] border border-slate-400/15 overflow-hidden hover:border-amber-500/40 transition-all cursor-pointer"
               onClick={onWatchNow}
             >
-              <div className="aspect-video bg-[#060B1E] relative overflow-hidden">
+              <div className="aspect-video bg-[var(--pb-surface)] relative overflow-hidden">
                 <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                   <div className="w-12 h-12 rounded-full bg-black/60 backdrop-blur-sm flex items-center justify-center text-amber-400 shadow-lg">
                     <Play className="w-5 h-5 ml-0.5" />

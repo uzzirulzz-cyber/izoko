@@ -215,10 +215,10 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
     : [product.image]
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#040711]/85 backdrop-blur-xl animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[var(--pb-deep)]/85 backdrop-blur-xl animate-in fade-in duration-200">
       <div
         id="quickview-modal-container"
-        className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[22px] bg-[#0A122E] border border-slate-400/20 shadow-2xl text-slate-100 flex flex-col"
+        className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[22px] bg-[var(--pb-card)] border border-slate-400/20 shadow-2xl text-slate-100 flex flex-col"
       >
         {/* Liquid Glass Highlight */}
         <div className="liquid-glass-highlight"></div>
@@ -227,7 +227,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
         <button
           id="quickview-close-btn"
           onClick={onClose}
-          className="absolute top-4 right-4 z-30 p-2 rounded-xl bg-[#060B1E]/80 hover:bg-[#0E1E4A] border border-slate-400/20 text-slate-400 hover:text-white transition"
+          className="absolute top-4 right-4 z-30 p-2 rounded-xl bg-[var(--pb-surface)]/80 hover:bg-[var(--pb-accent)] border border-slate-400/20 text-slate-400 hover:text-white transition"
         >
           <X className="w-4 h-4" />
         </button>
@@ -235,7 +235,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 p-6 sm:p-8 relative z-10">
           {/* Left Column: Media Gallery */}
           <div className="md:col-span-5 flex flex-col gap-3.5">
-            <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-[#060B1E] border border-slate-400/15">
+            <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-[var(--pb-surface)] border border-slate-400/15">
               <img
                 src={activeImage}
                 alt={product.name}
@@ -248,7 +248,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
                   </span>
                 )}
                 {product.isHot && (
-                  <span className="px-2.5 py-0.5 rounded-lg text-[9px] font-mono font-bold bg-[#0A122E]/80 text-yellow-300 backdrop-blur-md border border-yellow-400/30">
+                  <span className="px-2.5 py-0.5 rounded-lg text-[9px] font-mono font-bold bg-[var(--pb-card)]/80 text-yellow-300 backdrop-blur-md border border-yellow-400/30">
                     FEATURED
                   </span>
                 )}
@@ -275,7 +275,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
             )}
 
             {/* Guarantee Box */}
-            <div className="p-3.5 rounded-2xl bg-[#060B1E] border border-slate-400/15 space-y-1.5 text-xs text-slate-300">
+            <div className="p-3.5 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 space-y-1.5 text-xs text-slate-300">
               <div className="flex items-center gap-2 text-yellow-400 font-bold">
                 <ShieldCheck className="w-4 h-4 text-sky-400" /> Genuine License Guarantee
               </div>
@@ -332,7 +332,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
               </div>
 
               {/* Price Banner */}
-              <div className="p-4 rounded-2xl bg-[#060B1E] border border-slate-400/15 mb-4 flex items-center justify-between">
+              <div className="p-4 rounded-2xl bg-[var(--pb-surface)] border border-slate-400/15 mb-4 flex items-center justify-between">
                 <div>
                   <div className="text-[9px] uppercase font-mono text-slate-400 tracking-wider">
                     {selectedPlan ? `Price — ${selectedPlan.label}` : 'Price'}
@@ -372,7 +372,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
                           className={`p-2.5 rounded-xl border text-center transition relative ${
                             isSelected
                               ? 'bg-yellow-400/10 border-yellow-400/50 text-yellow-200 shadow-sm'
-                              : 'bg-[#060B1E] border-slate-400/15 text-slate-300 hover:border-slate-400/30'
+                              : 'bg-[var(--pb-surface)] border-slate-400/15 text-slate-300 hover:border-slate-400/30'
                           }`}
                         >
                           {p.badge && (
@@ -412,7 +412,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
                           className={`p-2.5 rounded-xl border text-left text-xs transition flex flex-col justify-between ${
                             isSelected
                               ? 'bg-yellow-400/10 border-yellow-400/50 text-yellow-200 shadow-sm'
-                              : 'bg-[#060B1E] border-slate-400/15 text-slate-300 hover:border-slate-400/30'
+                              : 'bg-[var(--pb-surface)] border-slate-400/15 text-slate-300 hover:border-slate-400/30'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-1 mb-0.5">
@@ -502,16 +502,16 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
 
                 {activeTab === 'specs' && product.projectorSpec && (
                   <div className="grid grid-cols-2 gap-2 text-[11px] font-mono">
-                    <div className="p-2.5 rounded-xl bg-[#060B1E] border border-slate-400/15">
+                    <div className="p-2.5 rounded-xl bg-[var(--pb-surface)] border border-slate-400/15">
                       <strong className="text-yellow-400">Brightness:</strong> {product.projectorSpec.brightnessAnsi} ANSI LM
                     </div>
-                    <div className="p-2.5 rounded-xl bg-[#060B1E] border border-slate-400/15">
+                    <div className="p-2.5 rounded-xl bg-[var(--pb-surface)] border border-slate-400/15">
                       <strong className="text-yellow-400">Resolution:</strong> {product.projectorSpec.nativeResolution}
                     </div>
-                    <div className="p-2.5 rounded-xl bg-[#060B1E] border border-slate-400/15">
+                    <div className="p-2.5 rounded-xl bg-[var(--pb-surface)] border border-slate-400/15">
                       <strong className="text-yellow-400">Smart OS:</strong> {product.projectorSpec.os}
                     </div>
-                    <div className="p-2.5 rounded-xl bg-[#060B1E] border border-slate-400/15">
+                    <div className="p-2.5 rounded-xl bg-[var(--pb-surface)] border border-slate-400/15">
                       <strong className="text-yellow-400">Chipset:</strong> {product.projectorSpec.cpu} ({product.projectorSpec.ramRom})
                     </div>
                   </div>
@@ -534,7 +534,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
                   <div className="space-y-3">
                     {/* Summary */}
                     {reviewSummary && reviewSummary.count > 0 && (
-                      <div className="flex items-center gap-3 p-3 rounded-xl bg-[#060B1E] border border-slate-400/15">
+                      <div className="flex items-center gap-3 p-3 rounded-xl bg-[var(--pb-surface)] border border-slate-400/15">
                         <div className="text-2xl font-extrabold font-mono text-white">{reviewSummary.avg}</div>
                         <div>
                           <div className="flex text-amber-400 mb-0.5">
@@ -553,13 +553,13 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
                         <Loader2 className="w-4 h-4 animate-spin" /> Loading reviews…
                       </div>
                     ) : reviews.length === 0 ? (
-                      <div className="p-3 rounded-xl bg-[#060B1E] border border-slate-400/15 text-[11px] text-slate-400">
+                      <div className="p-3 rounded-xl bg-[var(--pb-surface)] border border-slate-400/15 text-[11px] text-slate-400">
                         No approved reviews yet — be the first verified buyer to share your experience.
                       </div>
                     ) : (
                       <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
                         {reviews.map((r) => (
-                          <div key={r.id} className="p-3 rounded-xl bg-[#060B1E] border border-slate-400/15">
+                          <div key={r.id} className="p-3 rounded-xl bg-[var(--pb-surface)] border border-slate-400/15">
                             <div className="flex items-center justify-between mb-1">
                               <span className="font-bold text-white text-[11px]">
                                 {r.userName}
@@ -584,7 +584,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
 
                     {/* Write review */}
                     {reviewFormOpen ? (
-                      <div className="p-3 rounded-xl bg-[#060B1E] border border-yellow-400/25 space-y-2">
+                      <div className="p-3 rounded-xl bg-[var(--pb-surface)] border border-yellow-400/25 space-y-2">
                         <div className="flex items-center gap-1.5">
                           {[1, 2, 3, 4, 5].map((n) => (
                             <button key={n} onClick={() => setReviewRating(n)} title={`${n} star${n > 1 ? 's' : ''}`}>
@@ -596,20 +596,20 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
                           value={reviewTitle}
                           onChange={(e) => setReviewTitle(e.target.value.slice(0, 120))}
                           placeholder="Title (optional)"
-                          className="w-full px-3 py-2 rounded-lg bg-[#040711] border border-slate-400/20 text-[11px] text-white placeholder:text-slate-500 focus:outline-none focus:border-yellow-400/50"
+                          className="w-full px-3 py-2 rounded-lg bg-[var(--pb-deep)] border border-slate-400/20 text-[11px] text-white placeholder:text-slate-500 focus:outline-none focus:border-yellow-400/50"
                         />
                         <textarea
                           value={reviewBody}
                           onChange={(e) => setReviewBody(e.target.value.slice(0, 2000))}
                           placeholder="Share your experience (min 10 characters)…"
                           rows={3}
-                          className="w-full px-3 py-2 rounded-lg bg-[#040711] border border-slate-400/20 text-[11px] text-white placeholder:text-slate-500 focus:outline-none focus:border-yellow-400/50 resize-none"
+                          className="w-full px-3 py-2 rounded-lg bg-[var(--pb-deep)] border border-slate-400/20 text-[11px] text-white placeholder:text-slate-500 focus:outline-none focus:border-yellow-400/50 resize-none"
                         />
                         <div className="flex items-center gap-2">
                           <button
                             onClick={submitReview}
                             disabled={reviewSubmitting}
-                            className="px-4 py-2 rounded-lg bg-[#FFC107] text-[#0b1020] text-[11px] font-bold disabled:opacity-50 hover:bg-[#ffd54d] transition"
+                            className="px-4 py-2 rounded-lg bg-[#FFC107] text-[var(--pb-surface)] text-[11px] font-bold disabled:opacity-50 hover:bg-[#ffd54d] transition"
                           >
                             {reviewSubmitting ? 'Submitting…' : 'Submit Review'}
                           </button>
@@ -647,7 +647,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
                 className={`p-3 rounded-xl border transition ${
                   isWishlisted
                     ? 'bg-rose-500/10 border-rose-500/40 text-rose-400'
-                    : 'bg-[#060B1E] border-slate-400/20 text-slate-400 hover:text-rose-400 hover:border-rose-500/40'
+                    : 'bg-[var(--pb-surface)] border-slate-400/20 text-slate-400 hover:text-rose-400 hover:border-rose-500/40'
                 }`}
                 title="Wishlist"
               >

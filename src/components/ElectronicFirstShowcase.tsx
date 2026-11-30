@@ -44,7 +44,7 @@ export const ElectronicFirstShowcase: React.FC<ElectronicFirstShowcaseProps> = (
   return (
     <section
       id="electronic-first-collection"
-      className="w-full py-8 bg-[#1A2129] border-y border-white/[0.06]"
+      className="w-full py-8 bg-[var(--pb-canvas)] border-y border-white/[0.06]"
     >
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
