@@ -1,17 +1,141 @@
 /* ============================================================
-   PLAYBEAT ADMIN — 14-THEME SYSTEM + CUSTOM BUILDER
+   PLAYBEAT ADMIN — 15-THEME SYSTEM + CUSTOM BUILDER
    Each theme ONLY redefines tokens (declared in admin-theme.css
    .pbadmin base). Components consume variables — zero duplicated
    stylesheets. Scoped under .pbadmin; the storefront receives
    none of it. The Theme Studio's custom builder supplies its full
    token layer inline on the root (data-pb-theme="custom").
-   Presets: enterprise-light · midnight-navy · obsidian-black ·
-   aurora-glass · slate-professional · executive-gold · platinum ·
-   arctic · ocean · royal · minimal · graphite · midnight-pro ·
-   dark-exec  (+ custom via Theme Studio)
+   Presets: black-dashboard-pro · enterprise-light · midnight-navy ·
+   obsidian-black · aurora-glass · slate-professional · executive-gold ·
+   platinum · arctic · ocean · royal · minimal · graphite ·
+   midnight-pro · dark-exec  (+ custom via Theme Studio)
    ============================================================ */
 
+/* ============================================================
+   THEME 0 — BLACK DASHBOARD PRO (Creative Tim reference)
+   ------------------------------------------------------------
+   The admin dashboard reference for PlayBeat is Creative Tim's
+   Black Dashboard PRO (Bootstrap 5 / Django edition). Its palette
+   is reproduced here token-for-token so the admin reads as the
+   same product without forking the (Django) template:
+
+     body/canvas ....... #1a222c
+     card / sidebar .... #212c38
+     control surface ... #1f2837
+     hairline border ... #2f3546
+     body text ......... #ffffff
+     muted text ........ #a7b0c0
+     primary (pink) .... #e14eca
+     info (orange) ..... #fd7e14
+     success (teal) .... #1bc7bd
+     warning (yellow) ... #f9c74f
+     danger (red) ...... #ea433f
+     typeface .......... Montserrat
+
+   Every panel consumes these tokens, so switching to this theme
+   restyles the whole admin without touching component markup.
+   ============================================================ */
+.pbadmin[data-pb-theme="black-dashboard-pro"] {
+  --pa-bg: #1a222c;
+  --pa-side: #212c38;
+  --pa-side-solid: #212c38;
+  --pa-card-a: #212c38;
+  --pa-card-b: #1a222c;
+  --pa-inset: #1f2837;
+  --pa-line: #2f3546;
+  --pa-primary: #e14eca;
+  --pa-primary-dark: #c730a1;
+  --pa-ring: rgba(225, 78, 202, 0.3);
+  --pa-gold: #e14eca;
+  --pa-gold-soft: rgba(225, 78, 202, 0.16);
+  --pa-text: #FFFFFF;
+  --pa-muted: #a7b0c0;
+  --pa-ink: #ffffff;
+  --pa-ink-soft: #d7dce5;
+
+  /* status hues mapped to the canonical Black Dashboard PRO palette */
+  --pa-success: #1bc7bd;
+  --pa-warning: #f9c74f;
+  --pa-danger: #ea433f;
+  --pa-info: #fd7e14;
+
+  /* dark-era Tailwind utilities → Black Dashboard PRO equivalents */
+  --rm-white: #f4f6fb;
+  --rm-zinc-100: #eceff5;
+  --rm-zinc-200: #dde3ec;
+  --rm-zinc-300: #c3cbd9;
+  --rm-zinc-400: #a7b0c0;
+  --rm-zinc-600: #7b8494;
+  --rm-amber-300: #f9c74f;
+  --rm-amber-400: #f9c74f;
+  --rm-emerald-300: #1bc7bd;
+  --rm-emerald-400: #1bc7bd;
+  --rm-sky-300: #00b5d8;
+  --rm-sky-400: #00b5d8;
+  --rm-rose-300: #ea433f;
+  --rm-rose-400: #ea433f;
+  --rm-fuchsia-300: #e14eca;
+  --rm-fuchsia-400: #e14eca;
+  --rm-teal: #20c997;
+  --rm-indigo: #6610f2;
+  --rm-blue-400: #e14eca;
+  --rm-soft-ink: #a7b0c0;
+  --rm-placeholder: #7b8494;
+  --rm-row-line: rgba(47, 53, 70, 0.9);
+  --rm-hover-solid: rgba(255, 255, 255, 0.05);
+  --rm-border-strong: #2f3546;
+  --rm-scrollbar: rgba(167, 176, 192, 0.3);
+  --rm-scrollbar-hover: rgba(167, 176, 192, 0.5);
+  --rm-card-hover: rgba(225, 78, 202, 0.4);
+
+  /* washes */
+  --wash-a: rgba(225, 78, 202, 0.07);
+  --wash-b: rgba(225, 78, 202, 0.14);
+  --wash-row: rgba(255, 255, 255, 0.035);
+
+  /* surfaces */
+  --pa-card-shadow: 0 0.25rem 1.5rem 0 rgba(0, 0, 0, 0.35);
+  --pa-card-shadow-hover: 0 0.35rem 2rem 0 rgba(0, 0, 0, 0.45);
+  --pa-topbar-bg: rgba(26, 34, 44, 0.92);
+  --pa-primary-border: rgba(225, 78, 202, 0.45);
+  --pa-input-bg: #1f2837;
+  --pa-glass-blur: 0px;
+  --pa-glass-border: var(--pa-line);
+  --pa-canvas-fx: none;
+  --pa-glow: none;
+  --pa-backdrop: none;
+  --radius-sm: 0.35rem;
+  --radius-md: 0.55rem;
+  --radius-lg: 0.85rem;
+
+  color-scheme: dark;
+  font-family: 'Montserrat', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Black Dashboard PRO sets its own table-header typeface. */
+.pbadmin[data-pb-theme="black-dashboard-pro"] .pa-table thead th {
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Canonical Black Dashboard PRO primary button: flat pink, no gradient. */
+.pbadmin[data-pb-theme="black-dashboard-pro"] .pa-btn-gold {
+  background: #e14eca;
+  box-shadow: none;
+}
+.pbadmin[data-pb-theme="black-dashboard-pro"] .pa-btn-gold:hover {
+  background: #c730a1;
+  box-shadow: none;
+}
+
+/* Active nav: pink wash + pink rail, matching the BDP sidenav. */
+.pbadmin[data-pb-theme="black-dashboard-pro"] :is(.pa-nav-item--active-gold, .pa-nav-item--active) {
+  background: rgba(225, 78, 202, 0.16);
+  color: #ffffff;
+  box-shadow: inset 3px 0 0 #e14eca;
+}
+
 /* ---------- shared dark remap (dark-era utilities → dark-native) ---------- */
+.pbadmin[data-pb-theme="black-dashboard-pro"],
 .pbadmin[data-pb-theme="midnight-navy"],
 .pbadmin[data-pb-theme="obsidian-black"],
 .pbadmin[data-pb-theme="executive-gold"],

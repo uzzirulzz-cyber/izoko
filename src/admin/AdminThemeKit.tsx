@@ -19,7 +19,7 @@ import {
 
 // ---------------- Theme registry ----------------
 export type ThemeId =
-  | 'enterprise-light' | 'midnight-navy' | 'obsidian-black'
+  | 'black-dashboard-pro' | 'enterprise-light' | 'midnight-navy' | 'obsidian-black'
   | 'aurora-glass' | 'slate-professional' | 'executive-gold'
   | 'platinum' | 'arctic' | 'ocean' | 'royal' | 'minimal'
   | 'graphite' | 'midnight-pro' | 'dark-exec'
@@ -39,6 +39,7 @@ export interface ThemeMeta {
 }
 
 export const ADMIN_THEMES: ThemeMeta[] = [
+  { id: 'black-dashboard-pro', name: 'Black Dashboard Pro', desc: 'Creative Tim reference · pink & slate', canvas: '#1a222c', side: '#212c38', card: '#212c38', accent: '#e14eca', line: '#2f3546', dark: true, pair: 'enterprise-light' },
   { id: 'enterprise-light', name: 'Enterprise Light', desc: 'Bright · reports & daytime ops', canvas: '#f8f9fc', side: 'linear-gradient(180deg,#4e73df,#224abe)', card: '#ffffff', accent: '#4e73df', line: '#c9cede', dark: false, pair: 'midnight-navy' },
   { id: 'midnight-navy', name: 'Midnight Navy', desc: 'Executive dark · glass & glow', canvas: '#0b1322', side: 'linear-gradient(180deg,#0f1d3a,#0a1428)', card: '#12203a', accent: '#4c8dff', line: '#33456b', dark: true, pair: 'enterprise-light' },
   { id: 'obsidian-black', name: 'Obsidian Black', desc: 'Command center · amber highlights', canvas: '#08090b', side: 'linear-gradient(180deg,#121316,#08090b)', card: '#141519', accent: '#f59e0b', line: '#2a2c33', dark: true, pair: 'minimal' },
@@ -256,9 +257,11 @@ export interface AdminPrefs {
 const LS_KEY = 'playbeat_admin_prefs'
 
 const DEFAULT_PREFS: AdminPrefs = {
-  theme: 'enterprise-light',
+  theme: 'black-dashboard-pro',
   density: 'comfortable',
-  mode: 'auto',
+  // "auto" would pair-swap away from the dark Black Dashboard Pro default
+  // on light-OS machines, so the admin opens on its intended dark skin.
+  mode: 'dark',
   custom: null,
   widgets: { kpi: true, revenue: true, funnel: true, topProducts: true, recentOrders: true, activity: true, traffic: true },
 }
