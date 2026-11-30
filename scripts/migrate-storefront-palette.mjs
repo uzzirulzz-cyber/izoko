@@ -46,6 +46,12 @@ const MAP = {
   // the approved primary background — canonicalise literals to the token
   '1a2129': '--pb-canvas',
 
+  // NOT MIGRATED ON PURPOSE: #000b1d — the hero artwork (hero_header_v3.webp)
+  // is one pixel-perfect image whose left/right edges are painted #000b1d.
+  // The wrapper behind it must stay that exact colour or the image shows a
+  // seam on ultrawide screens. It is an art-locked colour, not a legacy
+  // surface tone, so it is deliberately absent from this map.
+
   // deep tier — voids, hero tails, footer, scrolled nav
   '050814': '--pb-deep',
   '040816': '--pb-deep',
@@ -65,7 +71,6 @@ const MAP = {
   '091026': '--pb-deep',
   '05111b': '--pb-deep',
   '050c22': '--pb-deep',
-  '000b1d': '--pb-deep',
 
   // surface tier — inset panels, dropdowns, nav bars
   '060b1e': '--pb-surface',

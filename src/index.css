@@ -907,7 +907,10 @@
    container-query units so overlays scale with the artwork.
    Stage caps at the artifact's native 1672px .page width so the
    art always renders 1:1 or downscaled — never upscaled/soft;
-   wrapper bg #000b1d blends ultrawide gutters into the edges.)
+   wrapper bg #000b1d blends ultrawide gutters into the edges.
+   NOTE: #000b1d is ART-LOCKED — it is the painted edge colour of
+   hero_header_v3.webp, so it must NOT be rewritten to a --pb-* token
+   (a token swap would leave a visible seam on ultrawide screens).)
    ============================================================ */
 .pbhs-stage {
   position: relative;

@@ -164,7 +164,7 @@ export const HeroHeaderStage = forwardRef<HTMLDivElement, HeroHeaderStageProps>(
     const selectedCategory = CATEGORY_OPTIONS.find((o) => o.value === category)
 
     return (
-      <div className="pbhs-scroll relative w-full overflow-x-auto bg-[var(--pb-deep)] [scrollbar-width:none]">
+      <div className="pbhs-scroll relative w-full overflow-x-auto bg-[#000b1d] [scrollbar-width:none]">
         <main
           ref={stageRef}
           className="pbhs-stage relative"
