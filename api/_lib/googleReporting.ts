@@ -85,6 +85,37 @@ export interface Ga4Report {
 
 const GA4_SCOPE = "https://www.googleapis.com/auth/analytics.readonly";
 const GA4_ENDPOINT = "https://analyticsdata.googleapis.com/v1beta";
+const GA4_ADMIN_ENDPOINT = "https://analyticsadmin.googleapis.com/v1beta";
+
+// Lists every GA4 property the service account can see (Analytics Admin API).
+// Used to auto-select the property when GA4_PROPERTY_ID is not set.
+export async function ga4AccountSummaries(): Promise<{ accountSummaries: any[] }> {
+  const { email, key, configured } = serviceAccountEnv();
+  if (!configured) throw new Error("Google service account is not configured.");
+  const token = await serviceAccountToken(email, key, GA4_SCOPE);
+  const res = await fetch(`${GA4_ADMIN_ENDPOINT}/accountSummaries?pageSize=200`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  const data: any = await res.json().catch(() => null);
+  if (!res.ok) throw new Error(data?.error?.message || `GA4 Admin API ${res.status}`);
+  return { accountSummaries: data?.accountSummaries ?? [] };
+}
+
+function ga4PropertiesFromSummaries(summaries: any[]): { id: string; displayName: string; account: string }[] {
+  const out: { id: string; displayName: string; account: string }[] = [];
+  for (const acc of summaries) {
+    for (const prop of acc.propertySummaries ?? []) {
+      if (prop?.property) {
+        out.push({
+          id: String(prop.property).replace(/^properties\//, ""),
+          displayName: String(prop.displayName ?? prop.property),
+          account: String(acc.displayName ?? acc.account ?? ""),
+        });
+      }
+    }
+  }
+  return out;
+}
 
 type Ga4Cell = string | number | null;
 
@@ -108,12 +139,31 @@ function metricValue(row: any, headers: any[], name: string): number {
 
 export async function ga4Report(days: number): Promise<Ga4Report | GoogleReportFailure> {
   const syncedAt = new Date().toISOString();
-  const property = (process.env.GA4_PROPERTY_ID || "").replace(/^properties\//, "").trim();
+  let property = (process.env.GA4_PROPERTY_ID || "").replace(/^properties\//, "").trim();
   const { email, key, configured } = serviceAccountEnv();
-  if (!property) return fail("GA4 property is not configured — set GA4_PROPERTY_ID (the numeric property id from the GA4 admin panel).");
   if (!configured) return fail("Google service account is not configured — set GOOGLE_SERVICE_ACCOUNT_EMAIL and GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY, then grant the service account Viewer access on the GA4 property.");
   try {
     const token = await serviceAccountToken(email, key, GA4_SCOPE);
+
+    // Auto-discovery: when no property is pinned, ask the Admin API which GA4
+    // properties the service account can see. One property → use it; several →
+    // surface the list so the owner can pin one; none → say exactly that.
+    if (!property) {
+      try {
+        const { accountSummaries } = await ga4AccountSummaries();
+        const props = ga4PropertiesFromSummaries(accountSummaries);
+        if (props.length === 1) {
+          property = props[0].id;
+        } else if (props.length === 0) {
+          return fail("No GA4 property is visible to the service account — add it as a Viewer in GA4 (Admin → Property access management), or set GA4_PROPERTY_ID.");
+        } else {
+          const list = props.slice(0, 20).map((p) => `${p.id} (${p.displayName})`).join(", ");
+          return fail(`Multiple GA4 properties visible — set GA4_PROPERTY_ID to one of: ${list}.`);
+        }
+      } catch (discErr: any) {
+        return fail(`GA4 property is not set and auto-discovery failed: ${discErr?.message || "unknown error"}`);
+      }
+    }
     const dateRange = { startDate: isoDaysAgo(days), endDate: todayIso() };
 
     const [daily, pages, sources, devices] = await Promise.all([
