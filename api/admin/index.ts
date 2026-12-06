@@ -41,6 +41,7 @@
 //   DELETE /api/admin/documents/:id            (vault delete — manager+ or uploader)
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { liveDashboardSummary } from '../_lib/playbeatLive.js';
+import { ga4Report, adsenseReport } from "../_lib/googleReporting.js";
 import { approvedVerifiedReviews, verifiedReviews } from "../_lib/reviewMetrics.js";
 import crypto from "crypto";
 import { importSupplierLicenses, findLicenseProduct, allocateOrderLicenses, isPlaceholderLicense } from "../_lib/licenses.js";
@@ -469,6 +470,23 @@ export default async function handler(req: AuthenticatedRequest, res: VercelResp
     if (!requirePermission(req, res, 'inventory')) return;
     try { return jsonOk(res, { success: true, dashboard: await liveDashboardSummary(db, req.query.days) }); }
     catch { return jsonError(res, 'Live dashboard could not be loaded.', 503); }
+  }
+
+  // ============ GOOGLE REPORTING (GA4 + AdSense, service-account backed) ============
+  // Real Google metrics for the admin Analytics page. Unconfigured or failing
+  // integrations return { available: false, reason } — placeholder numbers are
+  // never substituted (admin data policy).
+  if (route === "google/ga4" && req.method === "GET") {
+    if (!requirePermission(req, res, "analytics")) return;
+    const q = new URL(req.url || "", "http://localhost").searchParams;
+    const days = Math.min(90, Math.max(7, parseInt(String(q.get("days") || "28"), 10) || 28));
+    return jsonOk(res, { success: true, ga4: await ga4Report(days) });
+  }
+  if (route === "google/adsense" && req.method === "GET") {
+    if (!requirePermission(req, res, "analytics")) return;
+    const q = new URL(req.url || "", "http://localhost").searchParams;
+    const days = Math.min(90, Math.max(7, parseInt(String(q.get("days") || "28"), 10) || 28));
+    return jsonOk(res, { success: true, adsense: await adsenseReport(days) });
   }
 
   // Supplier license inventory: persisted keys only; catalog stock is not a key pool.
