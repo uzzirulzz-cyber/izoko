@@ -885,135 +885,57 @@
 }
 
 /* ============================================================
-   Hero Header Stage v3 — image-based header+hero with hotspots
-   ("playb11eat-screenshot-exact" artifact; 1672×941 grid,
-   container-query units so overlays scale with the artwork.
-   Stage caps at the artifact's native 1672px .page width so the
-   art always renders 1:1 or downscaled — never upscaled/soft;
-   wrapper bg #000b1d blends ultrawide gutters into the edges.)
+   Hero Header Stage v2 — real-DOM header + hero (2026-12-10).
+   The 3-section restructure (digital products via Electronic First,
+   pricing, live streaming global) replaced the baked artwork hero:
+   the old hero_header_v3.webp had projector/services pills painted
+   into the pixels. The stage is now genuine markup — approved pills
+   only, functional search/cart controls, CSS glow artwork, no
+   aspect-locked artwork grid.
    ============================================================ */
 .pbhs-stage {
   position: relative;
   min-width: 1000px;
   max-width: 1672px;
   margin: auto;
-  aspect-ratio: 1672 / 941;
-  background-position: center;
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
   container-type: inline-size;
 }
-.pbhs-h {
-  position: absolute;
-  display: block;
-  transition: background 0.2s, box-shadow 0.2s;
-}
-.pbhs-h:hover {
-  background: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 0 1.4cqw rgba(61, 139, 255, 0.4);
-}
-.pbhs-h:focus-visible {
-  outline: 2px solid #12d3ff;
-}
-/* Text zone between the baked magnifier (ends 24.28%) and the baked
-   "All Categories" select (starts 53.828%). The artwork bakes the
-   placeholder, so the input is transparent while idle (design shows
-   1:1) and only masks with the pill's own sampled gradient when
-   focused/typing — no double text, no flat patch. Box insets avoid
-   the pill's baked border strokes (y=90 top, y=146-147 bottom). */
+/* search input wrapper — flex child inside the header row */
 .pbhs-s {
-  position: absolute;
-  left: 24.4%;
-  top: 9.777%;
-  width: 29.428%;
-  height: 5.74%;
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 220px;
 }
 .pbhs-s input {
   width: 100%;
-  height: 100%;
-  background: transparent;
-  border: 0;
+  height: 42px;
+  background: #0A122E;
+  border: 1px solid rgba(148, 163, 184, 0.25);
   outline: 0;
+  border-radius: 12px 0 0 12px;
   color: #fff;
-  font: 500 0.92cqw Montserrat, system-ui, sans-serif;
-  padding-left: 2.1cqw;
+  font: 500 13px Montserrat, system-ui, sans-serif;
+  padding: 0 12px;
 }
 .pbhs-s input::placeholder {
-  color: transparent;
-  opacity: 1;
+  color: rgba(148, 163, 184, 0.75);
 }
-.pbhs-s input:focus,
-.pbhs-s input:not(:placeholder-shown) {
-  background: linear-gradient(90deg, #001231 0%, #01173a 22%, #021b42 45%, #021e48 66%, #021f4b 82%, #022250 100%);
+.pbhs-s input:focus {
+  border-color: rgba(255, 194, 28, 0.55);
 }
-.pbhs-sb {
-  position: absolute;
-  left: 61.962%;
-  top: 9.352%;
-  width: 4.187%;
-  height: 6.589%;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  border-radius: 0 40px 40px 0;
-  transition: 0.2s;
-  display: grid;
-  place-items: center;
-}
-.pbhs-sb:hover {
-  background: rgba(255, 255, 255, 0.09);
-  box-shadow: 0 0 1.4cqw rgba(31, 134, 255, 0.67);
-}
-.pbhs-c {
-  position: absolute;
-  left: 53.828%;
-  top: 10.627%;
-  width: 7.057%;
-  height: 4.038%;
-  border-radius: 8px;
-}
-/* Rendered only when a category is picked — masks the baked
-   "All Categories" label with the select zone's own bg (#012253). */
-.pbhs-c span {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  padding-left: 6%;
-  background: #012253;
-  border-radius: 8px;
-  font: 600 0.96cqw Montserrat, system-ui, sans-serif;
-  color: #fff;
-  pointer-events: none;
-  white-space: nowrap;
-  overflow: hidden;
-}
-.pbhs-c select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-  font-size: 16px;
-}
-.pbhs-c:hover {
-  background: rgba(255, 255, 255, 0.06);
-}
-/* Gold live badges matching the design's baked cart "0" (17px on the
-   1672 grid ≈ 1.02cqw): slightly larger so they fully cover it. */
 .pbhs-badge {
   position: absolute;
-  translate: -50% -50%;
-  min-width: 1.4cqw;
-  height: 1.4cqw;
-  padding: 0 0.3cqw;
+  top: -6px;
+  right: -6px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
   border-radius: 999px;
   background: #ffc21c;
   color: #201600;
-  font: 800 0.72cqw/1.4cqw Montserrat, system-ui, sans-serif;
+  font: 800 10px/17px Montserrat, system-ui, sans-serif;
   text-align: center;
-  box-shadow: 0 0 0.5cqw rgba(255, 194, 28, 0.45);
+  box-shadow: 0 0 8px rgba(255, 194, 28, 0.45);
   z-index: 5;
   pointer-events: none;
 }

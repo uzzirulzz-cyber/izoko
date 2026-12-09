@@ -40,16 +40,16 @@ export const LiveTVSection: React.FC<LiveTVSectionProps> = ({ onWatchNow }) => {
               </div>
               <span className="inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-[0.2em] text-amber-400/90">
                 <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-                Live TV
+                Live Streaming
               </span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-              PlayBeat <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-blue-400">Live TV</span>
+              Live Streaming <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-blue-400">Global</span>
             </h2>
             <p className="text-sm text-slate-400 mt-2 max-w-xl">
-              7,985+ free-to-air live channels — news, sports, cinema, music,
-              kids and more. No account, no subscription, no ads. Stream directly
-              in your browser through PlayBeat TV.
+              7,985+ free-to-air live channels from around the world — news,
+              sports, cinema, music, kids and more. No account, no subscription,
+              no ads. Stream directly in your browser through PlayBeat TV.
             </p>
           </div>
 
@@ -58,7 +58,7 @@ export const LiveTVSection: React.FC<LiveTVSectionProps> = ({ onWatchNow }) => {
             className="flex items-center gap-2 px-6 py-3 rounded-xl btn-gold-gradient text-slate-950 font-bold text-sm shadow-lg hover:shadow-amber-500/40 active:scale-95 transition-all shrink-0"
           >
             <Tv className="w-4 h-4" />
-            Watch Live TV
+            Watch Global Channels
             <Link className="w-3.5 h-3.5 ml-1 transition-transform group-hover:translate-x-1" />
           </button>
         </div>

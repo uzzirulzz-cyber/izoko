@@ -79,26 +79,16 @@ const HOMEPAGE_BLOCK = (withAnnouncement) => `
            Lighthouse measured it as CLS. This block is replaced by the React
            app within ~1s, so the transitional typeface is imperceptible. -->
       <div style="min-height:100vh;background:#050814;color:#e5e7eb;font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding:24px 16px;box-sizing:border-box"><div style="max-width:920px;margin:0 auto">
-      <h1 style="color:#fff;font-size:26px;line-height:1.25;margin:10px 0 14px;font-weight:800">Premium Digital Marketplace &amp; Smart Projectors</h1>
-      <p style="line-height:1.7;color:#c7ccd6;margin:0 0 14px;font-size:15px">Instant digital keys, gaming accounts, subscriptions, AI tools, SaaS licenses, and high-performance 4K Smart Projectors with 24/7 automated delivery.</p>
+      <h1 style="color:#fff;font-size:26px;line-height:1.25;margin:10px 0 14px;font-weight:800">Genuine Digital Products — Delivered Instantly</h1>
+      <p style="line-height:1.7;color:#c7ccd6;margin:0 0 14px;font-size:15px">Game keys, gift cards, gaming subscriptions and security software sourced directly from Electronic First — instant worldwide delivery, PKR-friendly pricing, plus PlayBeat live streaming global with 7,985+ free channels.</p>
       <h2 style="color:#fff;font-size:18px;margin:6px 0 10px;font-weight:700">Browse by category</h2>
       <ul style="list-style:disc;padding-left:20px;margin:0 0 14px;color:#c7ccd6">
-        <li><a href="/streaming" style="color:#7dd3fc">Streaming</a></li>
-        <li><a href="/subscriptions" style="color:#7dd3fc">Subscriptions</a></li>
         <li><a href="/gift-cards" style="color:#7dd3fc">Gift Cards</a></li>
         <li><a href="/gaming" style="color:#7dd3fc">Gaming</a></li>
-        <li><a href="/software" style="color:#7dd3fc">Software</a></li>
-        <li><a href="/smart-projectors" style="color:#7dd3fc">Smart Projectors</a></li>
-        <li><a href="/smart-4k-projectors" style="color:#7dd3fc">Smart 4K Projectors</a></li>
-        <li><a href="/ai-subscriptions" style="color:#7dd3fc">AI Subscriptions</a></li>
-        <li><a href="/steam-game-keys" style="color:#7dd3fc">Steam &amp; Game Keys</a></li>
-        <li><a href="/windows-office" style="color:#7dd3fc">Windows &amp; Office</a></li>
-        <li><a href="/creative-software" style="color:#7dd3fc">Creative Software</a></li>
-        <li><a href="/digital-services" style="color:#7dd3fc">Digital Services</a></li>
-        <li><a href="/social-media" style="color:#7dd3fc">Social Media</a></li>
-        <li><a href="/web-hosting" style="color:#7dd3fc">Web Hosting</a></li>
-        <li><a href="/digital-marketing" style="color:#7dd3fc">Digital Marketing</a></li>
-        <li><a href="/web3" style="color:#7dd3fc">Web3</a></li>
+        <li><a href="/pc-games" style="color:#7dd3fc">PC Games</a></li>
+        <li><a href="/vpn-security" style="color:#7dd3fc">VPN &amp; Security</a></li>
+        <li><a href="/pricing" style="color:#7dd3fc">Pricing</a></li>
+        <li><a href="/live-tv" style="color:#7dd3fc">Live Streaming Global</a></li>
       </ul>
       </div></div>`;
 

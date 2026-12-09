@@ -189,38 +189,26 @@ export const Footer: React.FC<{ cms?: FooterCms | null }> = ({ cms }) => {
                   </a>
                 </li>
                 <li>
-                  <a href="/streaming" className="inline-flex items-center gap-1.5 hover:text-yellow-300 transition group">
+                  <a href="/gift-cards" className="inline-flex items-center gap-1.5 hover:text-yellow-300 transition group">
                     Categories
+                    <ArrowRight className="w-3 h-3 opacity-0 -ml-1 group-hover:opacity-100 group-hover:ml-0 transition-all" />
+                  </a>
+                </li>
+                <li>
+                  <a href="/pricing" className="inline-flex items-center gap-1.5 hover:text-yellow-300 transition group">
+                    Pricing
+                    <ArrowRight className="w-3 h-3 opacity-0 -ml-1 group-hover:opacity-100 group-hover:ml-0 transition-all" />
+                  </a>
+                </li>
+                <li>
+                  <a href="/live-tv" className="inline-flex items-center gap-1.5 hover:text-yellow-300 transition group">
+                    Live Streaming Global
                     <ArrowRight className="w-3 h-3 opacity-0 -ml-1 group-hover:opacity-100 group-hover:ml-0 transition-all" />
                   </a>
                 </li>
                 <li>
                   <a href="/about" className="inline-flex items-center gap-1.5 hover:text-yellow-300 transition group">
                     About &amp; Business Model
-                    <ArrowRight className="w-3 h-3 opacity-0 -ml-1 group-hover:opacity-100 group-hover:ml-0 transition-all" />
-                  </a>
-                </li>
-                <li>
-                  <a href="/compare" className="inline-flex items-center gap-1.5 hover:text-yellow-300 transition group">
-                    Projector Comparison
-                    <ArrowRight className="w-3 h-3 opacity-0 -ml-1 group-hover:opacity-100 group-hover:ml-0 transition-all" />
-                  </a>
-                </li>
-                <li>
-                  <a href="/services" className="inline-flex items-center gap-1.5 hover:text-yellow-300 transition group">
-                    Business Solutions
-                    <ArrowRight className="w-3 h-3 opacity-0 -ml-1 group-hover:opacity-100 group-hover:ml-0 transition-all" />
-                  </a>
-                </li>
-                <li>
-                  <a href="/services/request" className="inline-flex items-center gap-1.5 hover:text-yellow-300 transition group">
-                    Request a Project
-                    <ArrowRight className="w-3 h-3 opacity-0 -ml-1 group-hover:opacity-100 group-hover:ml-0 transition-all" />
-                  </a>
-                </li>
-                <li>
-                  <a href="/services/portfolio" className="inline-flex items-center gap-1.5 hover:text-yellow-300 transition group">
-                    Case Studies
                     <ArrowRight className="w-3 h-3 opacity-0 -ml-1 group-hover:opacity-100 group-hover:ml-0 transition-all" />
                   </a>
                 </li>
@@ -481,7 +469,7 @@ export const Footer: React.FC<{ cms?: FooterCms | null }> = ({ cms }) => {
                     href: '/shipping-policy',
                     icon: <Truck className="w-4 h-4" />,
                     title: 'Shipping Policy',
-                    subtitle: 'Digital & hardware delivery',
+                    subtitle: 'Instant digital delivery',
                     chip: 'bg-orange-500/15 border-orange-400/30 text-orange-300',
                     glow: 'hover:border-orange-400/60 hover:shadow-[0_0_28px_rgba(251,146,60,0.25)]',
                   },

@@ -10,9 +10,9 @@ export const SEO_SHELL_HTML = `<!doctype html>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary SEO -->
-    <title>PlayBeat Digital — Premium Digital Marketplace & Smart Projectors</title>
-    <meta name="description" content="Instant digital keys, gaming accounts, subscriptions, AI tools, SaaS licenses, and high-performance 4K Smart Projectors with 24/7 automated delivery." />
-    <meta name="keywords" content="playbeat digital, digital marketplace pakistan, netflix subscription, chatgpt plus, windows 11 key, office 365, steam gift card, xbox game pass, smart 4k projector, magcubic projector, iptv" />
+    <title>PlayBeat Digital — Genuine Digital Products, Delivered Instantly</title>
+    <meta name="description" content="Genuine digital products sourced directly from Electronic First — game keys, gift cards, gaming subscriptions and security software delivered instantly worldwide, plus PlayBeat live streaming global." />
+    <meta name="keywords" content="digital products, game keys, gift cards, gaming subscriptions, playstation, xbox, steam, vpn, electronic first, live streaming" />
     <meta name="author" content="PlayBeat Digital" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow" />
@@ -35,19 +35,19 @@ export const SEO_SHELL_HTML = `<!doctype html>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PlayBeat Digital" />
     <meta property="og:url" content="https://playbeat.digital/" />
-    <meta property="og:title" content="PlayBeat Digital — Premium Digital Marketplace & Smart Projectors" />
-    <meta property="og:description" content="Instant digital keys, gaming accounts, subscriptions, AI tools, SaaS licenses, and high-performance 4K Smart Projectors with 24/7 automated delivery." />
+    <meta property="og:title" content="PlayBeat Digital — Genuine Digital Products, Delivered Instantly" />
+    <meta property="og:description" content="Game keys, gift cards, gaming subscriptions and security software — sourced directly from Electronic First and delivered instantly. PlayBeat live streaming global included." />
     <meta property="og:image" content="https://playbeat.digital/assets/images/playbeat/hero-marketplace.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="PlayBeat Digital — Premium Digital Marketplace" />
+    <meta property="og:image:alt" content="PlayBeat Digital — Genuine Digital Products" />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://playbeat.digital/" />
-    <meta name="twitter:title" content="PlayBeat Digital — Premium Digital Marketplace & Smart Projectors" />
-    <meta name="twitter:description" content="Instant digital keys, gaming accounts, subscriptions, AI tools, SaaS licenses, and high-performance 4K Smart Projectors with 24/7 automated delivery." />
+    <meta name="twitter:title" content="PlayBeat Digital — Genuine Digital Products, Delivered Instantly" />
+    <meta name="twitter:description" content="Genuine digital products from Electronic First — instant worldwide delivery. PlayBeat live streaming global included." />
     <meta name="twitter:image" content="https://playbeat.digital/assets/images/playbeat/hero-marketplace.png" />
 
     <!-- Structured data: Organization + WebSite (helps Google index the brand) -->
@@ -128,6 +128,7 @@ export const SEO_SHELL_HTML = `<!doctype html>
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-5TYLQD0J2N');
+      gtag('config', 'G-WPHS88GRJS');
     </script>
 
     <!-- Meta Pixel stub (queues calls until the deferred loader below) -->
@@ -155,7 +156,7 @@ export const SEO_SHELL_HTML = `<!doctype html>
           // GA4 (gtag.js) — queued dataLayer commands replay on arrival
           var g = document.createElement('script');
           g.async = true;
-          g.src = 'https://www.googletagmanager.com/gtag/js?id=G-5TYLQD0J2N';
+          g.src = 'https://www.googletagmanager.com/gtag/js?id=G-WPHS88GRJS';
           document.head.appendChild(g);
           // AdSense
           var a = document.createElement('script');
@@ -178,9 +179,9 @@ export const SEO_SHELL_HTML = `<!doctype html>
       setTimeout(loadThirdParty, 8000); // absolute cap — tags always load
     })();
     </script>
-    <script type="module" crossorigin src="/assets/index-B3A1RzB8.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/vendor-react--0c04lxM.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DWAH5Bfv.css">
+    <script type="module" crossorigin src="/assets/index-BUN1Gb8G.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-DK8qyRKZ.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-hbFyoBiU.css">
       <script>window.__PB_ANNOUNCEMENT__={"enabled":true,"text":"🔥 Global Best Prices 🌍 | ⚡ Instant Delivery 🚀 | 🔒 Secure Payments 💳 | 🌎 Available Worldwide ✨ | 💎 Trusted Premium Products⭐","link":""};</script>
   </head>
   <body class="bg-[#0A0A0B] text-[#E0E0E0] antialiased selection:bg-emerald-500 selection:text-black">
@@ -201,28 +202,19 @@ export const SEO_SHELL_HTML = `<!doctype html>
            Lighthouse measured it as CLS. This block is replaced by the React
            app within ~1s, so the transitional typeface is imperceptible. -->
       <div style="min-height:100vh;background:#050814;color:#e5e7eb;font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding:24px 16px;box-sizing:border-box"><div style="max-width:920px;margin:0 auto">
-      <h1 style="color:#fff;font-size:26px;line-height:1.25;margin:10px 0 14px;font-weight:800">Premium Digital Marketplace &amp; Smart Projectors</h1>
-      <p style="line-height:1.7;color:#c7ccd6;margin:0 0 14px;font-size:15px">Instant digital keys, gaming accounts, subscriptions, AI tools, SaaS licenses, and high-performance 4K Smart Projectors with 24/7 automated delivery.</p>
+      <h1 style="color:#fff;font-size:26px;line-height:1.25;margin:10px 0 14px;font-weight:800">Genuine Digital Products — Delivered Instantly</h1>
+      <p style="line-height:1.7;color:#c7ccd6;margin:0 0 14px;font-size:15px">Game keys, gift cards, gaming subscriptions and security software sourced directly from Electronic First — instant worldwide delivery, PKR-friendly pricing, plus PlayBeat live streaming global with 7,985+ free channels.</p>
       <h2 style="color:#fff;font-size:18px;margin:6px 0 10px;font-weight:700">Browse by category</h2>
       <ul style="list-style:disc;padding-left:20px;margin:0 0 14px;color:#c7ccd6">
-        <li><a href="/streaming" style="color:#7dd3fc">Streaming</a></li>
-        <li><a href="/subscriptions" style="color:#7dd3fc">Subscriptions</a></li>
         <li><a href="/gift-cards" style="color:#7dd3fc">Gift Cards</a></li>
         <li><a href="/gaming" style="color:#7dd3fc">Gaming</a></li>
-        <li><a href="/software" style="color:#7dd3fc">Software</a></li>
-        <li><a href="/smart-projectors" style="color:#7dd3fc">Smart Projectors</a></li>
-        <li><a href="/smart-4k-projectors" style="color:#7dd3fc">Smart 4K Projectors</a></li>
-        <li><a href="/ai-subscriptions" style="color:#7dd3fc">AI Subscriptions</a></li>
-        <li><a href="/steam-game-keys" style="color:#7dd3fc">Steam &amp; Game Keys</a></li>
-        <li><a href="/windows-office" style="color:#7dd3fc">Windows &amp; Office</a></li>
-        <li><a href="/creative-software" style="color:#7dd3fc">Creative Software</a></li>
-        <li><a href="/digital-services" style="color:#7dd3fc">Digital Services</a></li>
-        <li><a href="/social-media" style="color:#7dd3fc">Social Media</a></li>
-        <li><a href="/web-hosting" style="color:#7dd3fc">Web Hosting</a></li>
-        <li><a href="/digital-marketing" style="color:#7dd3fc">Digital Marketing</a></li>
-        <li><a href="/web3" style="color:#7dd3fc">Web3</a></li>
+        <li><a href="/pc-games" style="color:#7dd3fc">PC Games</a></li>
+        <li><a href="/vpn-security" style="color:#7dd3fc">VPN &amp; Security</a></li>
+        <li><a href="/pricing" style="color:#7dd3fc">Pricing</a></li>
+        <li><a href="/live-tv" style="color:#7dd3fc">Live Streaming Global</a></li>
       </ul>
       </div></div></div>
+  
   </body>
 </html>
 `;
@@ -233,9 +225,9 @@ export const SEO_HOME_SHELL_HTML = `<!doctype html>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary SEO -->
-    <title>PlayBeat Digital — Premium Digital Marketplace & Smart Projectors</title>
-    <meta name="description" content="Instant digital keys, gaming accounts, subscriptions, AI tools, SaaS licenses, and high-performance 4K Smart Projectors with 24/7 automated delivery." />
-    <meta name="keywords" content="playbeat digital, digital marketplace pakistan, netflix subscription, chatgpt plus, windows 11 key, office 365, steam gift card, xbox game pass, smart 4k projector, magcubic projector, iptv" />
+    <title>PlayBeat Digital — Genuine Digital Products, Delivered Instantly</title>
+    <meta name="description" content="Genuine digital products sourced directly from Electronic First — game keys, gift cards, gaming subscriptions and security software delivered instantly worldwide, plus PlayBeat live streaming global." />
+    <meta name="keywords" content="digital products, game keys, gift cards, gaming subscriptions, playstation, xbox, steam, vpn, electronic first, live streaming" />
     <meta name="author" content="PlayBeat Digital" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow" />
@@ -258,19 +250,19 @@ export const SEO_HOME_SHELL_HTML = `<!doctype html>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PlayBeat Digital" />
     <meta property="og:url" content="https://playbeat.digital/" />
-    <meta property="og:title" content="PlayBeat Digital — Premium Digital Marketplace & Smart Projectors" />
-    <meta property="og:description" content="Instant digital keys, gaming accounts, subscriptions, AI tools, SaaS licenses, and high-performance 4K Smart Projectors with 24/7 automated delivery." />
+    <meta property="og:title" content="PlayBeat Digital — Genuine Digital Products, Delivered Instantly" />
+    <meta property="og:description" content="Game keys, gift cards, gaming subscriptions and security software — sourced directly from Electronic First and delivered instantly. PlayBeat live streaming global included." />
     <meta property="og:image" content="https://playbeat.digital/assets/images/playbeat/hero-marketplace.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="PlayBeat Digital — Premium Digital Marketplace" />
+    <meta property="og:image:alt" content="PlayBeat Digital — Genuine Digital Products" />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://playbeat.digital/" />
-    <meta name="twitter:title" content="PlayBeat Digital — Premium Digital Marketplace & Smart Projectors" />
-    <meta name="twitter:description" content="Instant digital keys, gaming accounts, subscriptions, AI tools, SaaS licenses, and high-performance 4K Smart Projectors with 24/7 automated delivery." />
+    <meta name="twitter:title" content="PlayBeat Digital — Genuine Digital Products, Delivered Instantly" />
+    <meta name="twitter:description" content="Genuine digital products from Electronic First — instant worldwide delivery. PlayBeat live streaming global included." />
     <meta name="twitter:image" content="https://playbeat.digital/assets/images/playbeat/hero-marketplace.png" />
 
     <!-- Structured data: Organization + WebSite (helps Google index the brand) -->
@@ -351,6 +343,7 @@ export const SEO_HOME_SHELL_HTML = `<!doctype html>
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-5TYLQD0J2N');
+      gtag('config', 'G-WPHS88GRJS');
     </script>
 
     <!-- Meta Pixel stub (queues calls until the deferred loader below) -->
@@ -378,7 +371,7 @@ export const SEO_HOME_SHELL_HTML = `<!doctype html>
           // GA4 (gtag.js) — queued dataLayer commands replay on arrival
           var g = document.createElement('script');
           g.async = true;
-          g.src = 'https://www.googletagmanager.com/gtag/js?id=G-5TYLQD0J2N';
+          g.src = 'https://www.googletagmanager.com/gtag/js?id=G-WPHS88GRJS';
           document.head.appendChild(g);
           // AdSense
           var a = document.createElement('script');
@@ -401,9 +394,9 @@ export const SEO_HOME_SHELL_HTML = `<!doctype html>
       setTimeout(loadThirdParty, 8000); // absolute cap — tags always load
     })();
     </script>
-    <script type="module" crossorigin src="/assets/index-B3A1RzB8.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/vendor-react--0c04lxM.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-DWAH5Bfv.css">
+    <script type="module" crossorigin src="/assets/index-BUN1Gb8G.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-DK8qyRKZ.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-hbFyoBiU.css">
       <script>window.__PB_ANNOUNCEMENT__={"enabled":true,"text":"🔥 Global Best Prices 🌍 | ⚡ Instant Delivery 🚀 | 🔒 Secure Payments 💳 | 🌎 Available Worldwide ✨ | 💎 Trusted Premium Products⭐","link":""};</script>
   </head>
   <body class="bg-[#0A0A0B] text-[#E0E0E0] antialiased selection:bg-emerald-500 selection:text-black">
@@ -412,7 +405,7 @@ export const SEO_HOME_SHELL_HTML = `<!doctype html>
     src="https://www.facebook.com/tr?id=1971402550484565&ev=PageView&noscript=1"
     /></noscript>
     <!-- End Meta Pixel Code -->
-    <div id="hero-root"><div class="w-full bg-gradient-to-r from-amber-400/15 via-[#0A122E] to-amber-400/15 border-b border-amber-400/25 text-center py-2 px-4 cursor-pointer group"><span class="text-[11px] sm:text-xs font-semibold text-amber-300 group-hover:text-amber-200 transition font-mono">🔥 Global Best Prices 🌍 | ⚡ Instant Delivery 🚀 | 🔒 Secure Payments 💳 | 🌎 Available Worldwide ✨ | 💎 Trusted Premium Products⭐</span></div><div class="pbhs-scroll relative w-full overflow-x-auto bg-[#000b1d] [scrollbar-width:none]"><main class="pbhs-stage relative" style="background-image:url(/hero_header_v3.webp)"><form role="search" class="contents"><div class="pbhs-s"><input id="header-search-input" type="search" placeholder=" " aria-label="Search products" autoComplete="off" value=""/></div><label class="pbhs-c"><select aria-label="Category"><option value="" selected="">All Categories</option><option value="ai-productivity">AI &amp; Productivity</option><option value="video-editing">Video Editing</option><option value="gift-cards">Gift Cards</option><option value="streaming-accounts">Streaming Accounts</option><option value="iptv">IPTV</option><option value="smart-projectors">Smart Projectors</option><option value="business-services">Business Services</option></select></label><button class="pbhs-sb" type="submit" aria-label="Search"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search w-[55%] h-[55%] text-white" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></button></form><button type="button" class="pbhs-h" style="left:1.675%;top:18.916%;width:7.596%;height:8.714%;border-radius:14px" aria-label="Home" title="Home"></button><button type="button" class="pbhs-h" style="left:9.27%;top:18.916%;width:9.39%;height:8.714%;border-radius:14px" aria-label="AI &amp; Productivity" title="AI &amp; Productivity"></button><button type="button" class="pbhs-h" style="left:18.66%;top:18.916%;width:8.612%;height:8.714%;border-radius:14px" aria-label="Video Editing" title="Video Editing"></button><button type="button" class="pbhs-h" style="left:27.273%;top:18.916%;width:7.715%;height:8.714%;border-radius:14px" aria-label="Gift Cards" title="Gift Cards"></button><button type="button" class="pbhs-h" style="left:34.988%;top:18.916%;width:10.167%;height:8.714%;border-radius:14px" aria-label="Streaming Accounts" title="Streaming Accounts"></button><button type="button" class="pbhs-h" style="left:45.156%;top:18.916%;width:6.4%;height:8.714%;border-radius:14px" aria-label="IPTV" title="IPTV"></button><button type="button" class="pbhs-h" style="left:51.555%;top:18.916%;width:9.749%;height:8.714%;border-radius:14px" aria-label="Smart Projectors" title="Smart Projectors"></button><button type="button" class="pbhs-h" style="left:61.304%;top:18.916%;width:7.775%;height:8.714%;border-radius:14px" aria-label="All Products" title="All Products"></button><button type="button" class="pbhs-h" style="left:69.079%;top:18.916%;width:7.237%;height:8.714%;border-radius:14px" aria-label="Services" title="Services"></button><button type="button" class="pbhs-h" style="left:76.316%;top:18.916%;width:7.536%;height:8.714%;border-radius:14px" aria-label="Trending" title="Trending"></button><button type="button" class="pbhs-h" style="left:83.852%;top:18.916%;width:7.237%;height:8.714%;border-radius:14px" aria-label="Deals" title="Deals"></button><button type="button" class="pbhs-h" style="left:91.089%;top:18.916%;width:7.177%;height:8.714%;border-radius:14px" aria-label="Best Value" title="Best Value"></button><button type="button" class="pbhs-h" style="left:66.388%;top:0.85%;width:6.1%;height:3.826%;border-radius:14px" aria-label="Help Center" title="Help Center"></button><button type="button" class="pbhs-h" style="left:73.206%;top:0.85%;width:5.861%;height:3.826%;border-radius:14px" aria-label="Track Order" title="Track Order"></button><button type="button" class="pbhs-h" style="left:79.665%;top:0.85%;width:4.545%;height:3.826%;border-radius:14px" aria-label="Contact" title="Contact"></button><button type="button" class="pbhs-h" style="left:1.794%;top:7.439%;width:16.268%;height:8.714%;border-radius:14px" aria-label="PlayBeat Digital home" title="PlayBeat Digital home"></button><button type="button" class="pbhs-h" style="left:69.079%;top:9.564%;width:3.768%;height:5.951%;border-radius:14px" aria-label="Wishlist" title="Wishlist"></button><button type="button" class="pbhs-h" style="left:74.88%;top:9.777%;width:5.981%;height:5.101%;border-radius:14px" aria-label="Sign In" title="Sign In"></button><button type="button" class="pbhs-h" style="left:82.536%;top:9.352%;width:9.569%;height:6.376%;border-radius:999px" aria-label="Sign Up" title="Sign Up"></button><button type="button" class="pbhs-h" style="left:93.66%;top:9.352%;width:4.426%;height:5.313%;border-radius:14px" aria-label="Cart" title="Cart"></button><button type="button" class="pbhs-h" style="left:2.153%;top:77.258%;width:14.474%;height:5.845%;border-radius:50px" aria-label="Shop Now" title="Shop Now"></button><button type="button" class="pbhs-h" style="left:18.301%;top:77.258%;width:16.388%;height:5.845%;border-radius:50px" aria-label="Explore Categories" title="Explore Categories"></button><button type="button" class="pbhs-h" style="left:95.096%;top:90.648%;width:3.589%;height:6.376%;border-radius:999px" aria-label="Support" title="Support"></button></main></div></div>
+    <div id="hero-root"><link rel="preload" as="image" href="/playbeat-logo-800.webp"/><div class="w-full bg-gradient-to-r from-amber-400/15 via-[#0A122E] to-amber-400/15 border-b border-amber-400/25 text-center py-2 px-4 cursor-pointer group"><span class="text-[11px] sm:text-xs font-semibold text-amber-300 group-hover:text-amber-200 transition font-mono">🔥 Global Best Prices 🌍 | ⚡ Instant Delivery 🚀 | 🔒 Secure Payments 💳 | 🌎 Available Worldwide ✨ | 💎 Trusted Premium Products⭐</span></div><div class="pbhs-scroll relative w-full overflow-x-auto bg-[#000b1d] [scrollbar-width:none]"><main class="pbhs-stage relative w-full overflow-hidden bg-gradient-to-b from-[#020817] via-[#04102b] to-[#000b1d]"><div aria-hidden="true" class="pointer-events-none absolute inset-0"><div class="absolute -top-28 left-[6%] h-80 w-80 rounded-full bg-amber-400/10 blur-3xl"></div><div class="absolute top-4 right-[4%] h-96 w-96 rounded-full bg-sky-500/10 blur-3xl"></div><div class="absolute bottom-[-40px] left-[38%] h-72 w-72 rounded-full bg-blue-600/10 blur-3xl"></div></div><div class="relative z-20 mx-auto flex max-w-[1600px] flex-wrap items-center justify-end gap-x-4 gap-y-1 px-4 pt-2.5 text-[11px] font-medium text-slate-400 sm:px-6"><button type="button" class="transition hover:text-amber-300">Help Center</button><button type="button" class="transition hover:text-amber-300">Track Order</button><button type="button" class="transition hover:text-amber-300">Contact</button><span class="text-slate-600">|</span><span>PKR</span><span>English</span></div><div class="relative z-20 mx-auto flex max-w-[1600px] items-center gap-3 px-4 py-3 sm:gap-4 sm:px-6"><button type="button" aria-label="PlayBeat Digital home" class="flex shrink-0 items-center gap-2.5"><img src="/playbeat-logo-800.webp" alt="PlayBeat Digital logo" class="h-10 w-10 object-contain"/><span class="hidden text-lg font-extrabold tracking-tight text-white sm:block">Playbeat<span class="text-amber-400">Digital</span></span></button><form role="search" class="flex min-w-0 flex-1 items-stretch"><div class="pbhs-s"><input id="header-search-input" type="search" placeholder="Search game keys, gift cards, subscriptions…" aria-label="Search products" autoComplete="off" value=""/></div><label class="pbhs-c relative hidden shrink-0 items-center md:flex"><select aria-label="Category" class="h-[42px] w-[150px] appearance-none rounded-none border-y-1 border-r-1 border-slate-400/25 bg-[#0A122E] px-3 text-xs font-semibold text-slate-200 outline-none transition hover:border-slate-300/40"><option value="" selected="">All Categories</option><option value="gift-cards">Gift Cards</option><option value="gaming">Gaming</option><option value="pc-games">PC Games</option><option value="vpn-security">VPN &amp; Security</option></select></label><button type="submit" aria-label="Search" class="grid w-12 shrink-0 place-items-center rounded-r-xl bg-amber-400 text-slate-950 transition hover:bg-amber-300"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search h-4 w-4" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></button></form><div class="flex shrink-0 items-center gap-1.5 sm:gap-2"><button type="button" aria-label="Wishlist" class="relative grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-slate-300 transition hover:text-amber-300"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart h-4.5 w-4.5" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg></button><button type="button" class="flex h-10 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 text-xs font-semibold text-slate-200 transition hover:border-amber-300/40 hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user h-4 w-4" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span class="hidden sm:inline">Sign In</span></button><button type="button" aria-label="Cart" class="relative grid h-10 w-10 place-items-center rounded-xl bg-amber-400/15 text-amber-300 transition hover:bg-amber-400/25"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart h-4.5 w-4.5" aria-hidden="true"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg></button></div></div><nav aria-label="Store sections" class="relative z-20 mx-auto flex max-w-[1600px] items-center gap-2 overflow-x-auto px-4 pb-2 sm:px-6 [scrollbar-width:none]"><button type="button" class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-amber-300/40 hover:bg-white/[0.09] hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house h-3.5 w-3.5" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><span>Home</span></button><button type="button" class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-amber-300/40 hover:bg-white/[0.09] hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gift h-3.5 w-3.5" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path></svg><span>Gift Cards</span></button><button type="button" class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-amber-300/40 hover:bg-white/[0.09] hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gamepad2 lucide-gamepad-2 h-3.5 w-3.5" aria-hidden="true"><line x1="6" x2="10" y1="11" y2="11"></line><line x1="8" x2="8" y1="9" y2="13"></line><line x1="15" x2="15.01" y1="12" y2="12"></line><line x1="18" x2="18.01" y1="10" y2="10"></line><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"></path></svg><span>Gaming</span></button><button type="button" class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-amber-300/40 hover:bg-white/[0.09] hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor h-3.5 w-3.5" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg><span>PC Games</span></button><button type="button" class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-amber-300/40 hover:bg-white/[0.09] hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield h-3.5 w-3.5" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg><span>VPN &amp; Security</span></button><button type="button" class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-amber-300/40 hover:bg-white/[0.09] hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tv h-3.5 w-3.5" aria-hidden="true"><path d="m17 2-5 5-5-5"></path><rect width="20" height="15" x="2" y="7" rx="2"></rect></svg><span>Live Streaming Global</span></button><button type="button" class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-amber-300/40 hover:bg-white/[0.09] hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tag h-3.5 w-3.5" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle></svg><span>Pricing</span></button><button type="button" class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-amber-300/40 hover:bg-white/[0.09] hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-grid h-3.5 w-3.5" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg><span>All Products</span></button><button type="button" class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-amber-300/40 hover:bg-white/[0.09] hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flame h-3.5 w-3.5" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"></path></svg><span>Trending</span></button><button type="button" class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-amber-300/40 hover:bg-white/[0.09] hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-badge-percent h-3.5 w-3.5" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m15 9-6 6"></path><path d="M9 9h.01"></path><path d="M15 15h.01"></path></svg><span>Deals</span></button><button type="button" class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:border-amber-300/40 hover:bg-white/[0.09] hover:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-3.5 w-3.5" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg><span>Best Value</span></button></nav><div class="relative z-20 mx-auto grid max-w-[1600px] items-center gap-6 px-4 pb-9 pt-4 sm:px-6 lg:grid-cols-[1.5fr_1fr]"><div><span class="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-400/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-amber-300"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap h-3 w-3" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg>Electronic First · Direct supplier</span><h2 class="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-4xl">Premium digital products, <span class="bg-gradient-to-r from-amber-300 to-sky-400 bg-clip-text text-transparent">delivered instantly</span></h2><p class="mt-3 max-w-xl text-sm text-slate-400 sm:text-base">Game keys, gift cards, gaming subscriptions and security software — sourced directly from Electronic First and delivered to your inbox in seconds. Genuine products, worldwide support, PKR-friendly pricing.</p><div class="mt-5 flex flex-wrap items-center gap-3"><button type="button" class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 px-6 py-2.5 text-sm font-bold text-slate-950 shadow-[0_8px_24px_rgba(255,193,7,0.35)] transition hover:from-amber-300 hover:to-amber-400">Shop Now<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right h-4 w-4" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button><button type="button" class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-6 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-sky-400/40 hover:text-white">Explore Categories</button></div><div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-medium text-slate-500"><span>Instant delivery</span><span class="text-slate-700">·</span><span>Secure payments</span><span class="text-slate-700">·</span><span>Worldwide keys</span><span class="text-slate-700">·</span><span>Warranty on every order</span></div></div><div class="hidden justify-end lg:flex"><div aria-label="Technology ecosystem: Amazon Web Services, Amazon Bedrock and OpenAI" class="flex items-center gap-2.5 rounded-2xl border border-amber-300/25 bg-[#071329]/90 px-4 py-3 shadow-[0_8px_30px_rgba(0,0,0,0.4)] backdrop-blur-md"><span class="pr-1 text-[8px] font-bold uppercase tracking-[0.16em] text-amber-200/80">Powered by technology</span><a href="https://aws.amazon.com/" target="_blank" rel="noopener noreferrer" aria-label="Amazon Web Services official website" title="Amazon Web Services" class="flex items-center gap-1.5 rounded-md px-1.5 py-1 hover:bg-white/10"><img src="https://cdn.simpleicons.org/amazonaws/FF9900" alt="" class="h-4 w-4 object-contain" loading="lazy"/><span class="text-[10px] font-extrabold tracking-tight text-white">AWS</span></a><span class="h-5 w-px bg-white/15"></span><a href="https://aws.amazon.com/bedrock/" target="_blank" rel="noopener noreferrer" aria-label="Amazon Bedrock official website" title="Amazon Bedrock" class="flex items-center gap-1.5 rounded-md px-1.5 py-1 hover:bg-white/10"><span class="grid h-4 w-4 place-items-center rounded bg-amber-400/15 text-[10px] font-black text-amber-300">B</span><span class="text-[10px] font-bold text-white">Bedrock</span></a><span class="h-5 w-px bg-white/15"></span><a href="https://openai.com/" target="_blank" rel="noopener noreferrer" aria-label="OpenAI official website" title="OpenAI" class="flex items-center gap-1.5 rounded-md px-1.5 py-1 hover:bg-white/10"><img src="https://cdn.simpleicons.org/openai/FFFFFF" alt="" class="h-4 w-4 object-contain" loading="lazy"/><span class="text-[10px] font-bold text-white">OpenAI</span></a></div></div></div></main></div></div>
     <div id="root">
       <!-- Perf (task §5/§10): transitional SEO content inside #root. Replaced
            by the React app on mount (createRoot). The announcement bar + hero
@@ -424,28 +417,19 @@ export const SEO_HOME_SHELL_HTML = `<!doctype html>
            Lighthouse measured it as CLS. This block is replaced by the React
            app within ~1s, so the transitional typeface is imperceptible. -->
       <div style="min-height:100vh;background:#050814;color:#e5e7eb;font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding:24px 16px;box-sizing:border-box"><div style="max-width:920px;margin:0 auto">
-      <h1 style="color:#fff;font-size:26px;line-height:1.25;margin:10px 0 14px;font-weight:800">Premium Digital Marketplace &amp; Smart Projectors</h1>
-      <p style="line-height:1.7;color:#c7ccd6;margin:0 0 14px;font-size:15px">Instant digital keys, gaming accounts, subscriptions, AI tools, SaaS licenses, and high-performance 4K Smart Projectors with 24/7 automated delivery.</p>
+      <h1 style="color:#fff;font-size:26px;line-height:1.25;margin:10px 0 14px;font-weight:800">Genuine Digital Products — Delivered Instantly</h1>
+      <p style="line-height:1.7;color:#c7ccd6;margin:0 0 14px;font-size:15px">Game keys, gift cards, gaming subscriptions and security software sourced directly from Electronic First — instant worldwide delivery, PKR-friendly pricing, plus PlayBeat live streaming global with 7,985+ free channels.</p>
       <h2 style="color:#fff;font-size:18px;margin:6px 0 10px;font-weight:700">Browse by category</h2>
       <ul style="list-style:disc;padding-left:20px;margin:0 0 14px;color:#c7ccd6">
-        <li><a href="/streaming" style="color:#7dd3fc">Streaming</a></li>
-        <li><a href="/subscriptions" style="color:#7dd3fc">Subscriptions</a></li>
         <li><a href="/gift-cards" style="color:#7dd3fc">Gift Cards</a></li>
         <li><a href="/gaming" style="color:#7dd3fc">Gaming</a></li>
-        <li><a href="/software" style="color:#7dd3fc">Software</a></li>
-        <li><a href="/smart-projectors" style="color:#7dd3fc">Smart Projectors</a></li>
-        <li><a href="/smart-4k-projectors" style="color:#7dd3fc">Smart 4K Projectors</a></li>
-        <li><a href="/ai-subscriptions" style="color:#7dd3fc">AI Subscriptions</a></li>
-        <li><a href="/steam-game-keys" style="color:#7dd3fc">Steam &amp; Game Keys</a></li>
-        <li><a href="/windows-office" style="color:#7dd3fc">Windows &amp; Office</a></li>
-        <li><a href="/creative-software" style="color:#7dd3fc">Creative Software</a></li>
-        <li><a href="/digital-services" style="color:#7dd3fc">Digital Services</a></li>
-        <li><a href="/social-media" style="color:#7dd3fc">Social Media</a></li>
-        <li><a href="/web-hosting" style="color:#7dd3fc">Web Hosting</a></li>
-        <li><a href="/digital-marketing" style="color:#7dd3fc">Digital Marketing</a></li>
-        <li><a href="/web3" style="color:#7dd3fc">Web3</a></li>
+        <li><a href="/pc-games" style="color:#7dd3fc">PC Games</a></li>
+        <li><a href="/vpn-security" style="color:#7dd3fc">VPN &amp; Security</a></li>
+        <li><a href="/pricing" style="color:#7dd3fc">Pricing</a></li>
+        <li><a href="/live-tv" style="color:#7dd3fc">Live Streaming Global</a></li>
       </ul>
       </div></div></div>
+  
   </body>
 </html>
 `;

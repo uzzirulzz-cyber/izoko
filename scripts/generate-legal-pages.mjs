@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const PUBLIC = join(ROOT, 'public')
 const SITE = 'https://playbeat.digital'
-const UPDATED = 'August 2026'
+const UPDATED = 'December 2026'
 
 const CONTACT = {
   email: 'support@playbeat.digital',
@@ -28,17 +28,17 @@ const PAGES = [
     subtitle: 'How PlayBeat Digital collects, uses, and protects your personal data.',
     sections: [
       ['1. Who We Are', [
-        'PlayBeat Digital Pvt Ltd ("PlayBeat", "we", "us") operates an online marketplace for digital licenses, subscriptions, and smart hardware at playbeat.digital. This Privacy Policy explains what personal data we collect when you browse, register, purchase, or contact us, the legal basis on which we process it, and the rights you can exercise over it. By using the storefront you accept the practices described here, so please read it carefully alongside our Terms of Service.',
+        'PlayBeat Digital Pvt Ltd ("PlayBeat", "we", "us") operates an online marketplace for digital products at playbeat.digital — game keys, gift cards, gaming subscriptions and security software sourced directly from our authorised fulfilment partner Electronic First, plus the PlayBeat live streaming global service. This Privacy Policy explains what personal data we collect when you browse, register, purchase, or contact us, the legal basis on which we process it, and the rights you can exercise over it. By using the storefront you accept the practices described here, so please read it carefully alongside our Terms of Service.',
       ]],
       ['2. Data We Collect', [
-        'When you create an account or complete a purchase we collect your full name, email address, optional contact number, and payment method metadata (such as the gateway used and transaction reference). We never store full credit or debit card numbers — all card processing is handled by PCI-DSS compliant gateways including Visa, Mastercard, EasyPaisa, JazzCash, Binance Pay, and Apple Pay. If you sign up using a social provider (Google or Facebook) we receive your name, email, and provider account identifier from that platform, nothing more.',
+        'When you create an account or complete a purchase we collect your full name, email address, optional contact number, and payment method metadata (such as the gateway used and transaction reference). We never store full credit or debit card numbers — all card processing is handled by PCI-DSS compliant payment providers (Visa and Mastercard through our secure checkout), alongside EasyPaisa, JazzCash, bank transfer and Binance Pay for PKR and crypto rails. If you sign up using a social provider (Google or Facebook) we receive your name, email, and provider account identifier from that platform, nothing more.',
         'We also collect technical data automatically: device type, browser, approximate region, referring page, and on-site activity such as pages viewed and products opened. This analytics data is aggregate and is used to improve page performance and product placement.',
       ]],
       ['3. How We Use Your Data', [
         'Your data is used to fulfil orders (including instant automated delivery of digital license keys to your email), provide warranty and replacement tracking, prevent fraudulent transactions, offer customer support through your preferred channel, and display your order history inside your account dashboard. Marketing emails are only sent when you explicitly opt in, and every campaign carries a one-click unsubscribe link.',
       ]],
       ['4. Data Sharing', [
-        'We do not sell or rent personal data to anyone. We share the minimum data necessary with payment processors to approve transactions, with courier partners (name, address, phone) for physical hardware shipments, and with social providers when you choose to authenticate through them. We may disclose data where required by Pakistani law enforcement under valid legal process.',
+        'We do not sell or rent personal data to anyone. We share the minimum data necessary with payment processors to approve transactions, with our fulfilment partner Electronic First to source and deliver your digital products, and with social providers when you choose to authenticate through them. We may disclose data where required by Pakistani law enforcement under valid legal process.',
       ]],
       ['5. Storage & Retention', [
         'Account and order records are retained for as long as your account is active plus five years, to satisfy tax and audit requirements in Pakistan. Analytics events are retained in aggregate for 24 months. Passwords are stored only as bcrypt hashes, and administrative sessions use signed, expiring tokens — we never store your password in plain text anywhere.',
@@ -68,11 +68,8 @@ const PAGES = [
       ['3. Digital License Usage', [
         'All digital license keys, subscription accounts, and access credentials delivered by PlayBeat are licensed for the buyer\'s personal use only unless a product is explicitly marked as a "Commercial License". Reselling, sharing, redistributing, or publicly posting keys is strictly prohibited and will result in immediate account termination without refund. License warranties are void if activation instructions included with your delivery email are not followed.',
       ]],
-      ['4. Hardware Orders', [
-        'Smart projectors and other hardware are sold brand-new with a manufacturer warranty of one year unless stated otherwise on the product page. Hardware prices include standard courier dispatch within Pakistan. Risk of loss passes to you on courier hand-over; warranty claims are processed through our support channels described on the Contact page.',
-      ]],
       ['5. Pricing, Payment & Availability', [
-        'Prices are listed in Pakistani Rupees (PKR) by default and can be viewed in other currencies using indicative conversion rates; your bank may apply its own rate. We accept Visa, Mastercard, EasyPaisa, JazzCash, Binance Pay, and Apple Pay. Products may be withdrawn or restocked at any time; if an item becomes unavailable after payment we issue a full refund or an equivalent replacement of your choice.',
+        'Prices are listed in Pakistani Rupees (PKR) by default and can be viewed in other currencies using indicative conversion rates; your bank may apply its own rate. We accept Visa and Mastercard through our secure checkout gateway, plus EasyPaisa, JazzCash, bank transfer and Binance Pay. Digital products are sourced through our authorised fulfilment partner Electronic First; products may be withdrawn or restocked at any time, and if an item becomes unavailable after payment we issue a full refund or an equivalent replacement of your choice.',
       ]],
       ['6. Acceptable Use', [
         'You agree not to scrape, reverse engineer, or disrupt the storefront, attempt unauthorised access to administrative systems, upload malicious content, or use purchased products for any unlawful purpose. We reserve the right to refuse service, cancel orders, and freeze accounts where abuse, chargeback fraud, or reseller activity is detected.',
@@ -86,21 +83,18 @@ const PAGES = [
     slug: 'refund-policy',
     title: 'Refund Policy',
     description:
-      'PlayBeat Digital Refund Policy — eligibility, exclusions, request process, refund timeframes for digital keys, subscriptions, and hardware.',
+      'PlayBeat Digital Refund Policy — eligibility, exclusions, request process and refund timeframes for digital keys, gift cards, gaming subscriptions and security software.',
     heading: 'Refund Policy',
     subtitle: 'When refunds and replacements are available, and how to request one.',
     sections: [
       ['1. Our Guarantee', [
-        'PlayBeat offers a 24-hour satisfaction guarantee on every digital license purchase. If a key fails to activate, is already redeemed, or proves invalid, we will issue a replacement key or a full refund within 24 hours of verifying your complaint. Hardware purchases are covered separately by the one-year warranty described in our Warranty Policy.',
+        'PlayBeat offers a 24-hour satisfaction guarantee on every digital product purchase. If a key fails to activate, is already redeemed, or proves invalid, we will issue a replacement key or a full refund within 24 hours of verifying your complaint. Products sourced through Electronic First follow the same replacement-first resolution path.',
       ]],
       ['2. Eligible for Refund or Replacement', [
         'You are entitled to a refund or free replacement when: the license key is invalid or already activated by someone else; delivery of a digital product does not arrive within 15 minutes of a successful payment; you were charged twice for the same product; or you cancel an order before the digital key has been generated and dispatched. Video proof or screenshots of the activation failure speed up verification considerably.',
       ]],
       ['3. Not Eligible for Refund', [
-        'Refunds cannot be issued where: the key has been successfully activated by you; the warranty window on a subscription account has expired; the product was marked "Final Sale"; your account was banned by the upstream provider for activity unrelated to product validity; or delivery failed because you supplied an incorrect email address. Hardware that has been physically damaged, opened, or used beyond testing is not refundable but may be repairable under warranty.',
-      ]],
-      ['4. Hardware Warranty Claims', [
-        'Smart projectors carry a one-year manufacturer warranty. For claims, contact support with your order number and a short video of the fault. Approved hardware claims receive courier pickup instructions; repaired or replaced units are dispatched within 7-14 working days of receiving the faulty unit at our service centre.',
+        'Refunds cannot be issued where: the key has been successfully activated by you; the warranty window on a subscription account has expired; the product was marked "Final Sale"; your account was banned by the upstream provider for activity unrelated to product validity; or delivery failed because you supplied an incorrect email address.',
       ]],
       ['5. How to Request a Refund', [
         'Email ' + CONTACT.email + ' (or message us on WhatsApp at ' + CONTACT.whatsapp + ') with your order number, a description of the issue, and any screenshots. Refund requests should be submitted within 7 days of the delivery date. Approved refunds are credited back to the original payment method within 5-7 business days of approval. Wallet and cryptocurrency refunds are returned to the source wallet within 48 hours. If a refund is refused you will always receive a written explanation and the option to escalate.',
@@ -111,21 +105,18 @@ const PAGES = [
     slug: 'shipping-policy',
     title: 'Shipping & Digital Delivery Policy',
     description:
-      'PlayBeat Digital Shipping & Delivery Policy — instant email delivery for digital keys, courier timelines for smart projectors, tracking and lost parcels.',
+      'PlayBeat Digital Shipping & Delivery Policy — instant email delivery for digital keys, gift cards and subscriptions worldwide.',
     heading: 'Shipping & Digital Delivery Policy',
-    subtitle: 'Instant digital delivery and courier timelines for hardware orders.',
+    subtitle: 'Instant digital delivery for every product, worldwide.',
     sections: [
       ['1. Digital Products — Instant Delivery', [
         'Digital licenses, subscriptions, and game keys are delivered automatically to the email address on your order, typically within 15 seconds of payment confirmation and never later than 15 minutes during gateway incidents. The delivery email includes your license key, activation instructions, and warranty terms. If the email does not arrive, check spam first, then contact support — we can re-issue any delivery instantly from the order log.',
       ]],
-      ['2. Hardware — Courier Dispatch', [
-        'Smart projectors and bundled hardware ship free of charge anywhere in Pakistan via tracked courier. Orders confirmed before 2:00 PM PKT are dispatched the same working day; later orders dispatch the next business day. Typical transit times are 1-3 working days for major cities (Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan) and 2-4 working days for remote districts. Every hardware order ships with a tracking number sent by SMS and email.',
+      ['2. International Delivery', [
+        'Digital products are delivered worldwide instantly at no shipping cost — your license key or account activation instructions arrive by email regardless of where you are.',
       ]],
-      ['3. International Orders', [
-        'Digital products are delivered worldwide instantly at no shipping cost. Hardware shipped outside Pakistan is quoted individually — contact us with your delivery city for a freight quote that includes customs handling. Import duties, if any, are payable by the recipient.',
-      ]],
-      ['4. Failed or Delayed Deliveries', [
-        'If a courier parcel is delayed beyond the estimated window, contact us and we will open a trace with the courier immediately. Parcels lost in transit are replaced or refunded in full at our cost. Incorrect delivery details supplied by the customer are re-dispatched at the customer\'s expense once corrected. Deliveries sent to a valid address submitted by the customer are considered fulfilled; please double-check your contact details at checkout.',
+      ['3. Failed or Delayed Deliveries', [
+        'If a delivery email does not arrive, contact us and we will re-issue it instantly from the order log. Incorrect contact details supplied by the customer are re-dispatched at no cost once corrected. Deliveries sent to a valid email address submitted by the customer are considered fulfilled; please double-check your contact details at checkout.',
       ]],
     ],
   },
@@ -138,22 +129,19 @@ const PAGES = [
     subtitle: 'Coverage, warranty periods, and how to claim a replacement or repair.',
     sections: [
       ['1. Warranty Coverage Overview', [
-        'Every product sold on PlayBeat Digital is covered by a written warranty. Digital license keys, subscriptions, and accounts carry a full-duration stability warranty — meaning your purchase is protected from the moment of activation until the exact end date of the plan you paid for. Smart projectors and other hardware carry a one-year manufacturer warranty from the date of delivery, covering manufacturing defects, component failures, and dead-pixel issues beyond the threshold stated on the product page.',
+        'Every product sold on PlayBeat Digital is covered by a written warranty. Digital license keys, subscriptions, and accounts carry a full-duration stability warranty — meaning your purchase is protected from the moment of activation until the exact end date of the plan you paid for.',
       ]],
       ['2. Digital Products — What Is Covered', [
         'If a license key fails to activate, is flagged as already redeemed, is disabled by the upstream provider without cause, or an account loses access before the paid period ends, PlayBeat will repair, replace, or re-issue the product at no cost. Claims are verified against our fulfilment logs and your order number, so always keep your delivery email. Warranty on digital products is void only when activation instructions were not followed, the key was used on a device or region explicitly marked as unsupported, or the account was suspended for terms violations unrelated to product validity.',
       ]],
-      ['3. Smart Projectors — What Is Covered', [
-        'Hardware warranty covers optical engine faults, mainboard and power failures, speaker defects, remote control malfunction, and WiFi/Bluetooth module failures that occur under normal household use. It does not cover accidental drops, liquid damage, unauthorized opening of the chassis, firmware modification, or electrical damage from non-standard power sources. Accessories such as stands, cables, and lens caps are covered for 90 days against manufacturing defects only.',
-      ]],
       ['4. How to Claim', [
-        'Start a claim within your warranty period by contacting support with your order number and a short description (photos or video help enormously). For digital items we verify and re-issue within 24 hours in most cases. For hardware, approved claims receive courier pickup instructions; our technicians test the unit and either repair it on site or dispatch a replacement within 7-14 working days of receiving the faulty item at our service centre. Return shipping for approved warranty claims is paid by PlayBeat.',
+        'Start a claim within your warranty period by contacting support with your order number and a short description (photos or video help enormously). For digital items we verify and re-issue within 24 hours in most cases.',
       ]],
       ['5. Replacement vs Refund', [
         'Within the first 24 hours after purchase you may choose between a replacement or a full refund. After that window, warranty claims are fulfilled as replacements or repairs first; a pro-rata refund is offered only when no equivalent replacement is available in stock. Refund processing timelines and exclusions are described in detail in our Refund Policy, which works together with this document.',
       ]],
       ['6. Warranty Extensions', [
-        'Selected projector bundles include an extended 24-month warranty, shown on the product page and printed on your invoice. Extended warranty claims follow the same process described above. If you are unsure what coverage applies to your order, message our team through the live chat widget, email ' + CONTACT.email + ', or WhatsApp ' + CONTACT.whatsapp + ' — include your order number and we will confirm your coverage instantly.',
+        'If you are unsure what coverage applies to your order, message our team through the live chat widget, email ' + CONTACT.email + ', or WhatsApp ' + CONTACT.whatsapp + ' — include your order number and we will confirm your coverage instantly.',
       ]],
     ],
   },
@@ -334,7 +322,7 @@ ${related}
     </div>
   </main>
   <footer>
-    &copy; ${new Date().getFullYear()} <a href="/">PlayBeat Digital</a> &mdash; Premium Digital Marketplace &amp; Smart Projectors
+    &copy; ${new Date().getFullYear()} <a href="/">PlayBeat Digital</a> &mdash; Premium Digital Products Marketplace
   </footer>
 </body>
 </html>

@@ -51,14 +51,14 @@ export const ElectronicFirstShowcase: React.FC<ElectronicFirstShowcaseProps> = (
           <div>
             <span className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.18em] text-amber-300/90">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_currentColor]" />
-              Electronic First Collection
+              Digital Products · Electronic First
             </span>
             <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight mt-1.5 text-white">
-              Supplier-Direct <span className="pb-blue-heading">Digital Keys</span>
+              Genuine <span className="pb-blue-heading">Digital Products</span>
             </h2>
             <p className="text-sm text-slate-400 mt-1.5 max-w-2xl">
-              Software, gaming and subscription keys sourced directly from Electronic First — synced live,
-              priced in your currency, and delivered automatically after payment.
+              Game keys, gift cards, gaming subscriptions and security software sourced directly from
+              Electronic First — synced live, priced in PKR, and delivered automatically after payment.
             </p>
           </div>
           <button

@@ -93,9 +93,6 @@ const ProjectorSpecMatrix = lazy(() =>
   import('./components/ProjectorSpecMatrix').then((m) => ({ default: m.ProjectorSpecMatrix }))
 )
 // --- below-the-fold homepage sections (lazy code + deferred mount) ---
-const SmartProjectorShowcase = lazy(() =>
-  import('./components/SmartProjectorShowcase').then((m) => ({ default: m.SmartProjectorShowcase }))
-)
 const CmsHomepageSections = lazy(() =>
   import('./components/CmsHomepageSections').then((m) => ({ default: m.CmsHomepageSections }))
 )
@@ -123,12 +120,6 @@ const LevelUpCta = lazy(() =>
 
 const ElectronicFirstShowcase = lazy(() =>
   import('./components/ElectronicFirstShowcase').then((m) => ({ default: m.ElectronicFirstShowcase }))
-)
-const DigitalSubscriptionsSection = lazy(() =>
-  import('./components/DigitalSubscriptionsSection').then((m) => ({ default: m.DigitalSubscriptionsSection }))
-)
-const BusinessProductsSection = lazy(() =>
-  import('./components/BusinessProductsSection').then((m) => ({ default: m.BusinessProductsSection }))
 )
 const LiveTVSection = lazy(() =>
   import('./components/LiveTVSection').then((m) => ({ default: m.LiveTVSection }))
@@ -269,25 +260,14 @@ import { initGoogleTracking, trackAddToCart, trackSearch, trackViewItem } from '
 // Route → SEO preset lookup (admin routes noindex themselves)
 const SEO_PRESET_BY_ROUTE: Record<string, (typeof SEO_PRESETS)[string]> = {
   storefront: SEO_PRESETS.storefront,
-  streaming: SEO_PRESETS.streaming,
-  subscriptions: SEO_PRESETS.subscriptions,
   giftcards: SEO_PRESETS.giftcards,
   'gift-cards': SEO_PRESETS['gift-cards'],
   gaming: SEO_PRESETS.gaming,
-  software: SEO_PRESETS.software,
-  'digital-services': SEO_PRESETS.services,
-  'social-media': SEO_PRESETS['social-media'],
-  'web-hosting': SEO_PRESETS['web-hosting'],
-  'digital-marketing': SEO_PRESETS['digital-marketing'],
-  web3: SEO_PRESETS.web3,
-  'live-tv': SEO_PRESETS['live-tv'],
-  'smart-projectors': SEO_PRESETS['smart-projectors'],
-  'smart-4k-projectors': SEO_PRESETS['smart-4k-projectors'],
-  'ai-subscriptions': SEO_PRESETS['ai-subscriptions'],
+  'pc-games': SEO_PRESETS['pc-games'],
+  'vpn-security': SEO_PRESETS['vpn-security'],
   'steam-game-keys': SEO_PRESETS['steam-game-keys'],
-  'windows-office': SEO_PRESETS['windows-office'],
-  'creative-software': SEO_PRESETS['creative-software'],
-  compare: SEO_PRESETS.compare,
+  pricing: SEO_PRESETS.pricing,
+  'live-tv': SEO_PRESETS['live-tv'],
   download: SEO_PRESETS.download,
   warranty: SEO_PRESETS.warranty,
   privacy: SEO_PRESETS.privacy,
@@ -411,6 +391,8 @@ type Route =
   | 'subscriptions'
   | 'giftcards'
   | 'gaming'
+  | 'pc-games'
+  | 'vpn-security'
   | 'software'
   | 'smart-projectors'
   | 'smart-4k-projectors'
@@ -449,13 +431,11 @@ const POLICY_ROUTES: Route[] = ['privacy', 'terms', 'refund-policy', 'shipping-p
 // Category routes — each maps a URL slug to a product category name.
 // `gift-cards` is the canonical DB-registry slug (/giftcards stays as an alias).
 const CATEGORY_ROUTES: Record<string, string> = {
-  'streaming': 'Streaming',
-  'subscriptions': 'Subscriptions',
   'giftcards': 'Gift Cards',
   'gift-cards': 'Gift Cards',
   'gaming': 'Gaming',
-  'software': 'Software',
-  'smart-projectors': 'Smart Projectors',
+  'pc-games': 'PC Games',
+  'vpn-security': 'VPN & Security',
 }
 const CATEGORY_ROUTE_KEYS = Object.keys(CATEGORY_ROUTES) as Route[]
 
@@ -464,31 +444,14 @@ const CATEGORY_TO_SLUG: Record<string, string> = Object.entries(CATEGORY_ROUTES)
   (acc, [slug, name]) => { acc[name] = slug; return acc },
   {} as Record<string, string>
 )
-// Section 3 target categories live in SUBCATEGORY_ROUTES — make them
-// navigable from the category cards too (real indexable URLs)
-Object.assign(CATEGORY_TO_SLUG, {
-  'Services': 'digital-services',
-  'Social Media': 'social-media',
-  'Web Hosting': 'web-hosting',
-  'Digital Marketing': 'digital-marketing',
-  'Web3': 'web3',
-})
-
 // /category/:slug deep links (legacy + API-style slugs) → category name.
 // Covers both the site route slugs (giftcards) and slugified names (gift-cards).
 const CATEGORY_URL_SLUG_TO_NAME: Record<string, string> = {
-  streaming: 'Streaming',
-  subscriptions: 'Subscriptions',
   'gift-cards': 'Gift Cards',
   giftcards: 'Gift Cards',
   gaming: 'Gaming',
-  software: 'Software',
-  'smart-projectors': 'Smart Projectors',
-  services: 'all', // registry-matched below via SUBCATEGORY_ROUTES overlay
-  'social-media': 'all',
-  'web-hosting': 'all',
-  'digital-marketing': 'all',
-  web3: 'all',
+  'pc-games': 'PC Games',
+  'vpn-security': 'VPN & Security',
   all: 'all',
 }
 
@@ -501,85 +464,10 @@ const SUBCATEGORY_ROUTES: Record<
   string,
   { label: string; match: (p: Product) => boolean }
 > = {
-  'smart-4k-projectors': {
-    label: 'Smart 4K Projectors',
-    match: (p) =>
-      p.category === 'Smart Projectors' &&
-      (/4k/i.test(p.name) ||
-        /4k/i.test(p.projectorSpec?.nativeResolution || '') ||
-        (p.tags || []).some((t) => /4k/i.test(t)) ||
-        /4k/i.test(p.description || '')),
-  },
-  'ai-subscriptions': {
-    label: 'AI Subscriptions',
-    match: (p) =>
-      /chatgpt|gpt-?5|perplexity|leonardo|elevenlabs|eleven ?labs|google ?veo|hailio|grammarly|quillbot|turnitin|helium ?10|copilot|midjourney|claude|gemini|\bai\b/i.test(
-        `${p.name} ${(p.tags || []).join(' ')} ${p.category}`
-      ),
-  },
   'steam-game-keys': {
     label: 'Steam & Game Keys',
     match: (p) =>
       /steam|game ?pass|game ?key|xbox|playstation|psn|razer gold|nintendo|gta|valorant/i.test(
-        `${p.name} ${(p.tags || []).join(' ')} ${p.category}`
-      ),
-  },
-  'windows-office': {
-    label: 'Windows & Office',
-    match: (p) =>
-      /windows|office|microsoft 365|microsoft365/i.test(`${p.name} ${(p.tags || []).join(' ')}`),
-  },
-  'creative-software': {
-    label: 'Creative Software',
-    match: (p) =>
-      /adobe|creative cloud|photoshop|illustrator|premiere|capcut|freepik|canva|envato/i.test(
-        `${p.name} ${(p.tags || []).join(' ')} ${p.description || ''}`
-      ),
-  },
-  // ---- Section 3 core decision: the new target categories --------------
-  // DB-registry keys (see api/categories.ts) mirrored client-side so the
-  // catalog renders them instantly; the API remains the source of truth for
-  // counts and copy. Old routes (/ai-subscriptions, /subscriptions) keep
-  // working — /services overlays them as sub-collections.
-  // Digital Services catalog collection (moved off /services — now the
-  // Business Solutions hub) — same matcher, new indexable URL.
-  'digital-services': {
-    label: 'Digital Services',
-    match: (p) =>
-      ['Subscriptions', 'IPTV & Services', 'AI & Productivity', 'Bundles'].includes(p.category) ||
-      /iptv|subscription|managed service|ai|chatgpt|perplexity|grammarly/i.test(
-        `${p.name} ${(p.tags || []).join(' ')} ${p.category}`
-      ),
-  },
-  'social-media': {
-    label: 'Social Media',
-    match: (p) =>
-      p.category === 'Social Media' ||
-      /social media|instagram|tiktok|facebook page|followers|youtube shorts/i.test(
-        `${p.name} ${(p.tags || []).join(' ')} ${p.category}`
-      ),
-  },
-  'web-hosting': {
-    label: 'Web Hosting',
-    match: (p) =>
-      p.category === 'Web Hosting' ||
-      /hosting|domain|vps|ssl|cpanel|web server/i.test(
-        `${p.name} ${(p.tags || []).join(' ')} ${p.category}`
-      ),
-  },
-  'digital-marketing': {
-    label: 'Digital Marketing',
-    match: (p) =>
-      p.category === 'Digital Marketing' ||
-      /digital marketing|seo|semrush|ahrefs|marketing/i.test(
-        `${p.name} ${(p.tags || []).join(' ')} ${p.category}`
-      ),
-  },
-  'web3': {
-    label: 'Web3',
-    match: (p) =>
-      p.category === 'Web3' ||
-      /web3|crypto|usdt|binance|nft|wallet connect/i.test(
         `${p.name} ${(p.tags || []).join(' ')} ${p.category}`
       ),
   },
@@ -613,7 +501,7 @@ function parseRoute(): Route {
   if (pathParts.length === 2) {
     const catSlug = pathParts[0]
     const prodSlug = pathParts[1]
-    const CATEGORY_SLUGS_SET = new Set(['streaming', 'subscriptions', 'gift-cards', 'gaming', 'software', 'smart-projectors'])
+    const CATEGORY_SLUGS_SET = new Set(['gift-cards', 'gaming', 'pc-games', 'vpn-security'])
     if (CATEGORY_SLUGS_SET.has(catSlug) && prodSlug) {
       // Treat as a product deep link — the storefront will match the slug
       return 'product'
@@ -1943,7 +1831,7 @@ export function App() {
 
   // Electronic First collection — only real synced supplier products.
   const electronicFirstProducts = useMemo(
-    () => visibleProducts.filter((p) => p.supplier === 'electronic_first').slice(0, 12),
+    () => visibleProducts.filter((p) => p.supplier === 'electronic_first').slice(0, 20),
     [visibleProducts]
   )
 
@@ -2645,20 +2533,6 @@ export function App() {
             />
           )}
 
-          {/* Smart Projector Showcase Section (right under Browse Top Categories)
-              — below the fold: code-split + deferred mount (perf §4) */}
-          {selectedCategory === 'all' && !searchQuery && (
-            <DeferredSection>
-              <SmartProjectorShowcase
-                projectors={projectorProducts}
-                currency={selectedCurrency}
-                onAddToCart={handleAddToCart}
-                onQuickView={handleQuickViewWithTracking}
-                onExploreAll={() => setSelectedCategory('Smart Projectors')}
-              />
-            </DeferredSection>
-          )}
-
           {/* Popular Products Row (Matching Screenshot 3 & 2) */}
           {selectedCategory === 'all' && !searchQuery && (
             <section id="popular-products-section" className="w-full py-8 bg-[#070B12]">
@@ -2729,57 +2603,6 @@ export function App() {
                 currency={selectedCurrency}
                 onQuickView={handleQuickViewWithTracking}
                 onAddToCart={handleAddToCart}
-              />
-            </LazySection>
-          )}
-
-          {/* Digital Subscriptions section */}
-          {selectedCategory === 'all' && !searchQuery && (
-            <LazySection>
-              <DigitalSubscriptionsSection
-                products={visibleProducts.filter((p) =>
-                  ['Streaming', 'Subscriptions', 'AI & Productivity'].includes(p.category) ||
-                  /netflix|spotify|chatgpt|perplexity|grammarly|adobe|canva|nordvpn|expressvpn|disney|prime|hulu|apple|xbox|playstation|steam/i.test(
-                    `${p.name} ${(p.tags || []).join(' ')} ${p.category}`
-                  )
-                ).slice(0, 12)}
-                currency={selectedCurrency}
-                onAddToCart={handleAddToCart}
-                onQuickView={handleQuickViewWithTracking}
-                onToggleWishlist={handleToggleWishlist}
-                isWishlisted={isWishlisted}
-                onInstantBuy={handleInstantBuy}
-                onViewAll={() => {
-                  setSelectedCategory('Subscriptions')
-                  const el = document.getElementById('subscriptions')
-                  el?.scrollIntoView({ behavior: 'smooth' })
-                }}
-              />
-            </LazySection>
-          )}
-
-          {/* Business Products section */}
-          {selectedCategory === 'all' && !searchQuery && (
-            <LazySection>
-              <BusinessProductsSection
-                products={visibleProducts.filter((p) =>
-                  p.category === 'Software' ||
-                  p.category === 'Business' ||
-                  /microsoft|office|adobe|creative|cloud|vps|hosting|domain|ssl|cpanel/i.test(
-                    `${p.name} ${(p.tags || []).join(' ')} ${p.category}`
-                  )
-                ).slice(0, 12)}
-                currency={selectedCurrency}
-                onAddToCart={handleAddToCart}
-                onQuickView={handleQuickViewWithTracking}
-                onToggleWishlist={handleToggleWishlist}
-                isWishlisted={isWishlisted}
-                onInstantBuy={handleInstantBuy}
-                onViewAll={() => {
-                  setSelectedCategory('Software')
-                  const el = document.getElementById('business-products')
-                  el?.scrollIntoView({ behavior: 'smooth' })
-                }}
               />
             </LazySection>
           )}

@@ -84,73 +84,29 @@ interface HeaderProps {
   floatedVisible?: boolean
 }
 
-// Business Solutions mega menu — internal routes only (brief rule: strict
-// external link policy). Grouped per the navigation spec.
-const BS_MENU: { group: string; items: { label: string; path: string; icon: React.ComponentType<{ className?: string }> }[] }[] = [
-  {
-    group: 'Development',
-    items: [
-      { label: 'Websites', path: '/services/web-development', icon: Globe },
-      { label: 'Web Applications', path: '/services/web-applications', icon: AppWindow },
-      { label: 'E-Commerce', path: '/services/ecommerce', icon: ShoppingCart },
-      { label: 'Custom Software', path: '/services/custom-software', icon: Code2 },
-    ],
-  },
-  {
-    group: 'Business Systems',
-    items: [
-      { label: 'CRM', path: '/services/crm', icon: Users },
-      { label: 'Admin Panels', path: '/services/admin-panels', icon: LayoutDashboard },
-      { label: 'Automation', path: '/services/automation', icon: Workflow },
-      { label: 'Digital Archive', path: '/services/digital-archive', icon: Archive },
-    ],
-  },
-  {
-    group: 'Creative',
-    items: [
-      { label: 'UI/UX', path: '/services/ui-ux', icon: PenTool },
-      { label: 'Graphic Design', path: '/services/design', icon: Palette },
-      { label: 'Business Documents', path: '/services/document-design', icon: FileText },
-    ],
-  },
-  {
-    group: 'Advanced Solutions',
-    items: [
-      { label: 'AI-Assisted Solutions', path: '/services/ai-solutions', icon: Sparkles },
-      { label: 'Mobile Business Apps', path: '/services/business-apps', icon: Smartphone },
-    ],
-  },
-]
-
 // Main category links (SEO-friendly URL slugs)
 const NAV_CATEGORIES = [
-  { name: 'Streaming', path: '/streaming', icon: PlaySquare },
-  { name: 'Subscriptions', path: '/subscriptions', icon: Repeat },
   { name: 'Gift Cards', path: '/gift-cards', icon: Gift },
   { name: 'Gaming', path: '/gaming', icon: Gamepad2 },
-  { name: 'Software', path: '/software', icon: CreditCard },
-  { name: 'Smart Projectors', path: '/smart-projectors', icon: FolderOpen },
+  { name: 'PC Games', path: '/pc-games', icon: FolderOpen },
+  { name: 'VPN & Security', path: '/vpn-security', icon: FolderLock },
 ]
 
 // Curated subcategory collections
 const NAV_SUBCATEGORIES = [
-  { name: 'Smart 4K Projectors', path: '/smart-4k-projectors', icon: Sparkles },
-  { name: 'AI Subscriptions', path: '/ai-subscriptions', icon: Sparkles },
   { name: 'Steam & Game Keys', path: '/steam-game-keys', icon: Sparkles },
-  { name: 'Windows & Office', path: '/windows-office', icon: Sparkles },
-  { name: 'Creative Software', path: '/creative-software', icon: Sparkles },
 ]
 
 // Design category pill-nav (PlayBeat Digital — Hero Header) mapped to real
 // storefront routes / catalog actions
 const HERO_NAV = [
   { label: 'Home', icon: Home, action: 'home' },
-  { label: 'AI & Productivity', icon: Bot, path: '/ai-subscriptions', tint: '#8fb8ff' },
-  { label: 'Video Editing', icon: Film, path: '/creative-software', tint: '#5fe0c0' },
   { label: 'Gift Cards', icon: Gift, path: '/gift-cards', tint: '#ff6a8a' },
-  { label: 'Streaming Accounts', icon: PlaySquare, path: '/streaming', tint: '#4aa8ff' },
-  { label: 'IPTV', icon: Tv, path: '/subscriptions', tint: '#4aa8ff' },
-  { label: 'Smart Projectors', icon: Projector, path: '/smart-projectors', tint: '#cfe0ff' },
+  { label: 'Gaming', icon: Gamepad2, path: '/gaming', tint: '#8fb8ff' },
+  { label: 'PC Games', icon: LayoutGrid, path: '/pc-games', tint: '#5fe0c0' },
+  { label: 'VPN & Security', icon: FolderLock, path: '/vpn-security', tint: '#4aa8ff' },
+  { label: 'Live Streaming Global', icon: Tv, path: '/live-tv', tint: '#cfe0ff' },
+  { label: 'Pricing', icon: Tag, path: '/pricing', tint: '#ffd66b' },
   { label: 'All Products', icon: LayoutGrid, action: 'all', tint: '#4aa8ff' },
 ] as const
 
@@ -423,7 +379,7 @@ export const Header: React.FC<HeaderProps> = ({
             onChange={(e) => onSearchChange(e.target.value)}
             onFocus={() => setSearchFocused(true)}
             onBlur={() => setSearchFocused(false)}
-            placeholder="Search for Netflix, ChatGPT, YouTube, Games, Software..."
+            placeholder="Search gift cards, game keys, subscriptions..."
             className="flex-1 min-w-0 bg-transparent border-0 outline-none text-[#eef2ff] placeholder-[#8ea3d6] text-sm font-medium px-3.5"
           />
           {searchQuery ? (
@@ -647,7 +603,7 @@ export const Header: React.FC<HeaderProps> = ({
             onChange={(e) => onSearchChange(e.target.value)}
             onFocus={() => setSearchFocused(true)}
             onBlur={() => setSearchFocused(false)}
-            placeholder="Search Netflix, ChatGPT, Games…"
+            placeholder="Search gift cards, game keys…"
             className="w-full bg-transparent px-3 text-sm text-[#eef2ff] placeholder-[#8ea3d6] focus:outline-none"
           />
           {searchQuery && (
@@ -714,83 +670,13 @@ export const Header: React.FC<HeaderProps> = ({
           <Star className="w-4 h-4" /> Best Value
         </button>
 
-        {/* Business Solutions mega menu — grouped internal service routes.
-            Panel renders position:fixed (see bsMenuPos) so no ancestor
-            overflow container can ever clip the dropdown. */}
-        <div className="relative" ref={bsMenuRef}>
-          <button
-            onClick={() => {
-              if (!bsMenuOpen && bsMenuRef.current) {
-                const r = bsMenuRef.current.getBoundingClientRect()
-                setBsMenuPos({
-                  left: Math.max(12, Math.min(r.left, window.innerWidth - 740)),
-                  top: r.bottom + 8,
-                })
-              }
-              setBsMenuOpen(!bsMenuOpen)
-            }}
-            className={`flex items-center justify-center gap-2 min-w-[92px] px-3.5 py-2.5 rounded-full border text-[13.5px] font-semibold transition whitespace-nowrap ${
-              bsMenuOpen
-                ? 'border-[#3d8bff]/60 bg-[#13275a] text-[#7db4ff]'
-                : 'border-[#2a3c6e] bg-[#0a1634] text-[#5db3ff] hover:bg-[#13275a]'
-            }`}
-          >
-            <Briefcase className="w-4 h-4" /> Business Solutions
-            <ChevronDown className={`w-3.5 h-3.5 transition-transform ${bsMenuOpen ? 'rotate-180' : ''}`} />
-          </button>
-
-          {bsMenuOpen && (
-            <div
-              className="fixed w-[min(720px,88vw)] rounded-2xl bg-[#091330] border border-[#1b2f63] shadow-2xl backdrop-blur-2xl p-5 z-[80] animate-in fade-in zoom-in-95 duration-150"
-              style={{ left: bsMenuPos.left, top: bsMenuPos.top }}
-            >
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
-                {BS_MENU.map((col) => (
-                  <div key={col.group}>
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#5db3ff] font-semibold mb-2">
-                      {col.group}
-                    </div>
-                    <div className="space-y-1">
-                      {col.items.map((item) => (
-                        <button
-                          key={item.path}
-                          onClick={() => {
-                            setBsMenuOpen(false)
-                            onNavigate(item.path)
-                          }}
-                          className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-[#c9d5fa] hover:bg-white/5 hover:text-white transition text-left"
-                        >
-                          <item.icon className="w-3.5 h-3.5 text-[#5db3ff] shrink-0" />
-                          {item.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <div className="mt-4 pt-3 border-t border-[#1b2f63] flex items-center justify-between gap-2">
-                <button
-                  onClick={() => {
-                    setBsMenuOpen(false)
-                    onNavigate('/services')
-                  }}
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-[#5db3ff] hover:bg-white/5 hover:text-white transition"
-                >
-                  View All Services
-                </button>
-                <button
-                  onClick={() => {
-                    setBsMenuOpen(false)
-                    onNavigate('/services/request')
-                  }}
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-gradient-to-r from-[#2563eb] to-[#3d8bff] text-white hover:shadow-[0_6px_20px_rgba(61,139,255,.35)] transition"
-                >
-                  Request a Project <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
+        {/* Pricing — one click from every page */}
+        <button
+          onClick={() => onNavigate('/pricing')}
+          className="flex items-center justify-center gap-2 min-w-[92px] px-3.5 py-2.5 rounded-full border border-[#2a3c6e] bg-[#0a1634] text-[13.5px] font-semibold text-[#ffd66b] hover:bg-[#13275a] transition whitespace-nowrap"
+        >
+          <Tag className="w-4 h-4" /> Pricing
+        </button>
         </nav>
       </div>
 
@@ -805,9 +691,9 @@ export const Header: React.FC<HeaderProps> = ({
             {[
               { label: 'Home', icon: <Home className="w-4 h-4" />, action: onNavigateHome, active: homeActive },
               { label: 'All Products', icon: <ShoppingBag className="w-4 h-4" />, action: () => onSelectCategory('all'), active: selectedCategory === 'all' && !!searchQuery },
-              { label: 'Subscriptions / IPTV', icon: <Repeat className="w-4 h-4" />, action: () => onSelectCategory('Subscriptions'), active: selectedCategory === 'Subscriptions' },
               { label: 'Offers / Deals', icon: <BadgePercent className="w-4 h-4" />, action: onOpenOffers, active: false },
-              { label: 'Services / Business', icon: <Briefcase className="w-4 h-4" />, action: () => onNavigate('/services'), active: false },
+              { label: 'Pricing', icon: <Tag className="w-4 h-4" />, action: () => onNavigate('/pricing'), active: false },
+              { label: 'Live Streaming Global', icon: <Tv className="w-4 h-4" />, action: () => onNavigate('/live-tv'), active: false },
               { label: 'Support / Contact', icon: <Mail className="w-4 h-4" />, action: () => onNavigate('/contact'), active: false },
             ].map((item) => (
               <button
@@ -827,66 +713,26 @@ export const Header: React.FC<HeaderProps> = ({
               </button>
             ))}
 
-            {/* Business Solutions — collapsible grouped menu (brief §29: do not
-                dump 12+ links into the first navigation level on mobile) */}
-            <div className="pt-3 pb-1">
+            {/* Quick utility links */}
+            <div className="grid grid-cols-2 gap-1.5 pt-3 pb-1">
               <button
-                onClick={() => setBsMobileOpen(!bsMobileOpen)}
-                className={`w-full flex items-center justify-between gap-3 px-3.5 py-3 rounded-xl text-sm font-medium transition ${
-                  bsMobileOpen
-                    ? 'bg-sky-400/10 text-sky-300 border border-sky-400/25'
-                    : 'text-slate-300 hover:bg-white/5 hover:text-white border border-transparent'
-                }`}
+                onClick={() => {
+                  setMobileMenuOpen(false)
+                  onNavigate('/pricing')
+                }}
+                className="px-3 py-2.5 rounded-xl bg-[#0A122E] border border-slate-400/10 text-xs font-semibold text-amber-300 hover:border-amber-400/40 transition"
               >
-                <span className="flex items-center gap-3">
-                  <Briefcase className="w-4 h-4" /> Business Solutions
-                </span>
-                <ChevronDown className={`w-4 h-4 transition-transform ${bsMobileOpen ? 'rotate-180' : ''}`} />
+                Pricing
               </button>
-              {bsMobileOpen && (
-                <div className="mt-1.5 space-y-2">
-                  {BS_MENU.map((col) => (
-                    <div key={col.group} className="rounded-xl bg-[#0A122E] border border-slate-400/10 p-2">
-                      <div className="px-2 pt-1 pb-1.5 text-[10px] font-mono uppercase tracking-wider text-sky-300/90 font-semibold">
-                        {col.group}
-                      </div>
-                      {col.items.map((item) => (
-                        <button
-                          key={item.path}
-                          onClick={() => {
-                            setMobileMenuOpen(false)
-                            onNavigate(item.path)
-                          }}
-                          className="w-full flex items-center gap-2 px-2 py-2 rounded-lg text-xs text-slate-300 hover:bg-white/5 hover:text-white transition text-left"
-                        >
-                          <item.icon className="w-3.5 h-3.5 text-sky-400 shrink-0" />
-                          {item.label}
-                        </button>
-                      ))}
-                    </div>
-                  ))}
-                  <div className="grid grid-cols-2 gap-1.5">
-                    <button
-                      onClick={() => {
-                        setMobileMenuOpen(false)
-                        onNavigate('/services')
-                      }}
-                      className="px-3 py-2.5 rounded-xl bg-[#0A122E] border border-slate-400/10 text-xs font-semibold text-sky-300 hover:border-sky-400/40 transition"
-                    >
-                      View All Services
-                    </button>
-                    <button
-                      onClick={() => {
-                        setMobileMenuOpen(false)
-                        onNavigate('/services/request')
-                      }}
-                      className="px-3 py-2.5 rounded-xl bg-gradient-to-r from-[#2563eb] to-[#3d8bff] text-xs font-semibold text-white transition"
-                    >
-                      Request a Project
-                    </button>
-                  </div>
-                </div>
-              )}
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false)
+                  onNavigate('/live-tv')
+                }}
+                className="px-3 py-2.5 rounded-xl bg-[#0A122E] border border-slate-400/10 text-xs font-semibold text-sky-300 hover:border-sky-400/40 transition"
+              >
+                Live Streaming Global
+              </button>
             </div>
 
             <div className="pt-3 pb-1 px-1 text-[10px] font-mono uppercase tracking-wider text-[#ffc21a]/90 font-semibold">
@@ -976,12 +822,10 @@ export const Header: React.FC<HeaderProps> = ({
 function pillActiveForPath(path: string, selectedCategory: string): boolean {
   const slug = path.replace(/^\//, '')
   const map: Record<string, string> = {
-    'ai-subscriptions': 'AI Subscriptions',
-    'creative-software': 'Creative Software',
     'gift-cards': 'Gift Cards',
-    streaming: 'Streaming',
-    subscriptions: 'Subscriptions',
-    'smart-projectors': 'Smart Projectors',
+    gaming: 'Gaming',
+    'pc-games': 'PC Games',
+    'vpn-security': 'VPN & Security',
   }
   return map[slug] === selectedCategory
 }

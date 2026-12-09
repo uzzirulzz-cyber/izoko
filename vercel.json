@@ -84,6 +84,16 @@
       "source": "/legal",
       "destination": "/terms",
       "permanent": false
+    },
+    {
+      "source": "/refund",
+      "destination": "/refund-policy",
+      "permanent": true
+    },
+    {
+      "source": "/refund-policy.html",
+      "destination": "/refund-policy",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -276,58 +286,6 @@
       "destination": "/api/products?pbRender=1&pbPath=/gift-cards"
     },
     {
-      "source": "/services",
-      "destination": "/api/products?pbRender=1&pbPath=/services"
-    },
-    {
-      "source": "/services/request",
-      "destination": "/api/products?pbRender=1&pbPath=/services/request"
-    },
-    {
-      "source": "/services/portfolio",
-      "destination": "/api/products?pbRender=1&pbPath=/services/portfolio"
-    },
-    {
-      "source": "/services/:slug",
-      "destination": "/api/products?pbRender=1&pbPath=/services/:slug"
-    },
-    {
-      "source": "/services/build",
-      "destination": "/api/products?pbRender=1&pbPath=/services/build"
-    },
-    {
-      "source": "/services/demos",
-      "destination": "/api/products?pbRender=1&pbPath=/services/demos"
-    },
-    {
-      "source": "/services/company",
-      "destination": "/api/products?pbRender=1&pbPath=/services/company"
-    },
-    {
-      "source": "/services/package/:slug",
-      "destination": "/api/products?pbRender=1&pbPath=/services/package/:slug"
-    },
-    {
-      "source": "/services/demo/:slug",
-      "destination": "/api/products?pbRender=1&pbPath=/services/demo/:slug"
-    },
-    {
-      "source": "/social-media",
-      "destination": "/api/products?pbRender=1&pbPath=/social-media"
-    },
-    {
-      "source": "/web-hosting",
-      "destination": "/api/products?pbRender=1&pbPath=/web-hosting"
-    },
-    {
-      "source": "/digital-marketing",
-      "destination": "/api/products?pbRender=1&pbPath=/digital-marketing"
-    },
-    {
-      "source": "/web3",
-      "destination": "/api/products?pbRender=1&pbPath=/web3"
-    },
-    {
       "source": "/invoice/:path*",
       "destination": "/index.html"
     },
@@ -338,34 +296,6 @@
     {
       "source": "/software",
       "destination": "/api/products?pbRender=1&pbPath=/software"
-    },
-    {
-      "source": "/smart-projectors",
-      "destination": "/api/products?pbRender=1&pbPath=/smart-projectors"
-    },
-    {
-      "source": "/smart-4k-projectors",
-      "destination": "/api/products?pbRender=1&pbPath=/smart-4k-projectors"
-    },
-    {
-      "source": "/ai-subscriptions",
-      "destination": "/api/products?pbRender=1&pbPath=/ai-subscriptions"
-    },
-    {
-      "source": "/steam-game-keys",
-      "destination": "/api/products?pbRender=1&pbPath=/steam-game-keys"
-    },
-    {
-      "source": "/windows-office",
-      "destination": "/api/products?pbRender=1&pbPath=/windows-office"
-    },
-    {
-      "source": "/creative-software",
-      "destination": "/api/products?pbRender=1&pbPath=/creative-software"
-    },
-    {
-      "source": "/digital-services",
-      "destination": "/api/products?pbRender=1&pbPath=/digital-services"
     },
     {
       "source": "/privacy",
@@ -430,10 +360,6 @@
     {
       "source": "/software/:path*",
       "destination": "/api/products?pbRender=1&pbPath=/software/:path*"
-    },
-    {
-      "source": "/smart-projectors/:path*",
-      "destination": "/api/products?pbRender=1&pbPath=/smart-projectors/:path*"
     },
     {
       "source": "/category/:path*",

@@ -1,12 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import {
-  PlaySquare,
-  Layers,
-  CreditCard,
+  Gift,
   Gamepad2,
-  Smartphone,
+  Monitor,
   Shield,
-  Briefcase,
   LayoutGrid,
   ArrowRight,
 } from 'lucide-react'
@@ -28,25 +25,19 @@ const CATEGORY_PILLS: Array<{
   slug: string
   icon: any
 }> = [
-  { name: 'Streaming Products', slug: 'streaming', icon: PlaySquare },
-  { name: 'AI Tools', slug: 'subscriptions', icon: Layers },
-  { name: 'Software', slug: 'software', icon: CreditCard },
-  { name: 'Games & Credits', slug: 'gaming', icon: Gamepad2 },
-  { name: 'Gadgets & Devices', slug: 'smart-projectors', icon: Smartphone },
-  { name: 'Security & VPN', slug: 'security-vpn', icon: Shield },
-  { name: 'Productivity', slug: 'productivity', icon: Briefcase },
+  { name: 'Gift Cards', slug: 'gift-cards', icon: Gift },
+  { name: 'Gaming', slug: 'gaming', icon: Gamepad2 },
+  { name: 'PC Games', slug: 'pc-games', icon: Monitor },
+  { name: 'VPN & Security', slug: 'vpn-security', icon: Shield },
   { name: 'All Products', slug: 'all', icon: LayoutGrid },
 ]
 
 // Category name → canonical category-page route (real, indexable URLs).
 const ROUTE_BY_NAME: Record<string, string> = {
-  'Streaming Products': 'streaming',
-  'AI Tools': 'subscriptions',
-  Software: 'software',
-  'Games & Credits': 'gaming',
-  'Gadgets & Devices': 'smart-projectors',
-  'Security & VPN': 'security-vpn',
-  Productivity: 'productivity',
+  'Gift Cards': 'gift-cards',
+  Gaming: 'gaming',
+  'PC Games': 'pc-games',
+  'VPN & Security': 'vpn-security',
   'All Products': 'all',
 }
 
